@@ -2,7 +2,8 @@ interface ButtonProps {
   children?: React.ReactNode,
   className?: string,
   href?: string,
-  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void,
+  disabled?: boolean
 }
 
 function buttonHrefClick(href?: string) {
@@ -10,9 +11,10 @@ function buttonHrefClick(href?: string) {
   window.location.href = href;
 }
 
-const Button: React.FC<ButtonProps> = ({ children, className, href, onClick }) => {
+// TODO: replace ButtonProps and make it use the default button tag props
+const Button: React.FC<ButtonProps> = ({ children, className, href, onClick, disabled }) => {
   return (
-    <button onClick={(e) => onClick?.(e) ?? buttonHrefClick(href)} className={`text-black cursor-pointer dark:text-white ${className}`}>{children}</button>
+    <button disabled={disabled} onClick={(e) => onClick?.(e) ?? buttonHrefClick(href)} className={`text-black cursor-pointer disabled:cursor-default dark:text-white ${className}`}>{children}</button>
   );
 };
 
