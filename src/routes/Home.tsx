@@ -13,15 +13,15 @@ function Home() {
         <Button href="/signup" className="transition-transform text-lg rounded-md outline-dotted p-2 w-32 hover:scale-110">Sign Up</Button>
       </div>
       <div className="h-7" />
-      <Text className="text-3xl font-black p-3">Questions & Answers</Text>
-      <div className="flex flex-col space-y-2 p-4">
-        <Text className="text-lg font-semibold">Why FamilyStats?</Text>
+      <Text className="text-3xl font-black p-3 block text-center md:text-left">Questions & Answers</Text>
+      <div className="flex flex-col space-y-2 pl-4">
+        <Text className="text-lg font-bold">Why FamilyStats?</Text>
         <Text>Because FamilyStats allows you to monitor and note your children's behaviour without any struggle!</Text>
         
-        <Text className="text-lg font-semibold">Is this an application?</Text>
+        <Text className="text-lg font-bold">Is this an application?</Text>
         <Text>No, FamilyStats is a website that can be accessed through all devices (phones, tablets, computers, ...)</Text>
       
-        <Text className="text-lg font-semibold">How is the data saved?</Text>
+        <Text className="text-lg font-bold">How is the data saved?</Text>
         <Text>All the data in FamilyStats is saved through a database.</Text>
       </div>
     </div>
