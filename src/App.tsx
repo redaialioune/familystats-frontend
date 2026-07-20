@@ -1,10 +1,15 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import NavigationBar from "./components/NavigationBar";
+import Home from "./routes/Home";
 
 function App() {
   return (
-    <div>
+    <BrowserRouter>
       <NavigationBar />
-    </div>
+      <Routes>
+        <Route path="/" element={<Home/>} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 
