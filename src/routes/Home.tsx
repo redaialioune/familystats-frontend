@@ -13,7 +13,7 @@ function Home() {
         <Button href="/signup" className="transition-transform text-lg w-32 h-11 hover:scale-105" style="dotted">Sign Up</Button>
       </div>
       <div className="h-7" />
-      <Text className="text-3xl font-black p-3 block text-center md:text-left">Questions & Answers</Text>
+      <Text className="text-2xl md:text-3xl font-black p-3 block text-center md:text-left">Questions & Answers</Text>
       <div className="flex flex-col space-y-2 pl-4">
         <Text className="text-lg font-bold">Why FamilyStats?</Text>
         <Text>Because FamilyStats allows you to monitor and note your children's behaviour without any struggle!</Text>
