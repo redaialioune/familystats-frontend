@@ -1,12 +1,12 @@
-interface InputProps {
-  className?: string;
-  placeholder?: string;
-  ref?: React.Ref<HTMLInputElement>
-}
+import type { ComponentPropsWithoutRef } from "react";
 
-const Input: React.FC<InputProps> = ({ className, placeholder, ref }) => {
+type InputProps = ComponentPropsWithoutRef<"input"> & {
+  ref?: React.RefObject<HTMLInputElement>
+};
+
+const Input: React.FC<InputProps> = ({ className, ref, ...props }) => {
   return (
-    <input ref={ref} placeholder={placeholder} className={`text-black focus:outline-black dark:text-white dark:focus:outline-white p-2 outline rounded-md ${className}`} />
+    <input ref={ref} className={`text-black focus:outline-black dark:text-white dark:focus:outline-white p-2 outline rounded-md ${className}`} {...props} />
   );
 };
 
