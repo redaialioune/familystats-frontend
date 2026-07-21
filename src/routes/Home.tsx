@@ -5,12 +5,12 @@ function Home() {
   return (
     <div>
       <div className="flex flex-col space-y-3 items-center mt-12 mb-10">
-        <Text className="text-7xl font-black">FamilyStats</Text>
+        <Text className="text-6xl md:ext-7xl font-black">FamilyStats</Text>
         <Text>The best way to monitor your family's behaviour.</Text>
       </div>
       <div className="flex flex-row space-x-5 justify-center">
-        <Button href="/signin" className="transition-transform text-lg rounded-md bg-sky-300 dark:bg-sky-600 p-2 w-32 hover:scale-105">Sign In</Button>
-        <Button href="/signup" className="transition-transform text-lg rounded-md outline-dotted p-2 w-32 hover:scale-110">Sign Up</Button>
+        <Button href="/signin" className="transition-transform text-lg w-32 h-11 hover:scale-105" style="sky">Sign In</Button>
+        <Button href="/signup" className="transition-transform text-lg w-32 h-11 hover:scale-105" style="dotted">Sign Up</Button>
       </div>
       <div className="h-7" />
       <Text className="text-3xl font-black p-3 block text-center md:text-left">Questions & Answers</Text>

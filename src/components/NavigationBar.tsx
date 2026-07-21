@@ -8,7 +8,7 @@ function NavigationBar() {
         <Button href="/" className="font-bold text-2xl leading-none">FamilyStats</Button>
         <div className="flex flex-row space-x-6 leading-none">
           <Button className="p-1 h-7" href="/signin">Sign In</Button>
-          <Button className="outline-dotted rounded-md p-1 h-7" href="/signup">Sign Up</Button>
+          <Button className="p-1 h-7" style="dotted" href="/signup">Sign Up</Button>
         </div>
       </div>
     </nav>

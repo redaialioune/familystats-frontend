@@ -14,6 +14,9 @@ function SignIn() {
   const [disabled, setDisabled] = useState(true);
   const [error, setError] = useState("");
 
+  const itemWidth = "w-[86vw] md:w-[43vw]";
+  const signInStyle = `${itemWidth} h-10`;
+
   function reset() {
     setDisabled(false);
     setLoading(false);
@@ -74,18 +77,18 @@ function SignIn() {
   }
 
   return (
-    <div className="flex flex-col items-center rounded-lg w-[47vw] mt-10 m-auto bg-black/10 dark:bg-white/10">
+    <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-black/10 dark:bg-white/10">
       <Text className="font-black text-3xl mb-8 mt-3">Sign In</Text>
       <div className="flex flex-col items-center space-y-3">
-        <Input placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className="w-[43vw]" onBlur={() => handleBlur(username, validateUsername)} />
-        <Input placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className="w-[43vw]" onBlur={() => handleBlur(password, validatePassword)} type="password" />
-        <Button className="bg-sky-300 dark:bg-sky-600 disabled:bg-sky-500 disabled:dark:bg-sky-800 rounded-md h-10 w-[43vw]" disabled={disabled} onClick={onSignInClick}>Sign In</Button>
+        <Input placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={() => handleBlur(username, validateUsername)} />
+        <Input placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={() => handleBlur(password, validatePassword)} type="password" />
+        <Button style="sky" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>
       <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
-        <Button href={GOOGLE_OAUTH_URl} className="bg-sky-300 dark:bg-sky-600 rounded-md h-10 w-[43vw]">Sign In With Google</Button>
+        <Button href={GOOGLE_OAUTH_URl} style="sky" className={signInStyle}>Sign In With Google</Button>
       </div>
       <div className="h-5" />
     </div>

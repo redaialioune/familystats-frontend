@@ -1,9 +1,9 @@
-interface ButtonProps {
-  children?: React.ReactNode,
-  className?: string,
+import type { ComponentPropsWithoutRef } from "react";
+
+type ButtonStyle = "sky" | "dotted";
+type ButtonProps = ComponentPropsWithoutRef<"button"> & {
   href?: string,
-  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void,
-  disabled?: boolean
+  style?: ButtonStyle;
 }
 
 function buttonHrefClick(href?: string) {
@@ -11,10 +11,26 @@ function buttonHrefClick(href?: string) {
   window.location.href = href;
 }
 
-// TODO: replace ButtonProps and make it use the default button tag props
-const Button: React.FC<ButtonProps> = ({ children, className, href, onClick, disabled }) => {
+// STYLES //
+const defaultStyle = "text-black cursor-pointer disabled:cursor-default dark:text-white";
+const styles: Record<ButtonStyle, string> = {
+  "sky": "bg-sky-300 dark:bg-sky-600 disabled:bg-sky-500 disabled:dark:bg-sky-800 rounded-md",
+  "dotted": "rounded-md outline-dotted p-2"
+};
+
+function getStyle(style?: ButtonStyle): string {
+  if (style == null) {
+    return defaultStyle;
+  }
+
+  return `${defaultStyle} ${styles[style]}`;
+}
+//        //
+
+const Button: React.FC<ButtonProps> = ({ children, className, href, style, ...props }) => {
+  const styleClass = getStyle(style);
   return (
-    <button disabled={disabled} onClick={(e) => onClick?.(e) ?? buttonHrefClick(href)} className={`text-black cursor-pointer disabled:cursor-default dark:text-white ${className}`}>{children}</button>
+    <button onClick={(e) => props.onClick?.(e) ?? buttonHrefClick(href)} className={`${styleClass} ${className}`} {...props}>{children}</button>
   );
 };
 
