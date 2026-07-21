@@ -15,7 +15,7 @@ function SignIn() {
   const [error, setError] = useState("");
 
   const itemWidth = "w-[86vw] md:w-[43vw]";
-  const signInStyle = `${itemWidth} h-10`;
+  const signInStyle = `${itemWidth} transition h-10`;
 
   function reset() {
     setDisabled(false);
@@ -34,8 +34,6 @@ function SignIn() {
       setError(err);
       return null;
     });
-
-    // TODO: disable password and username inputs
 
     if (response == null) {
       reset();
@@ -58,30 +56,55 @@ function SignIn() {
     window.location.href = "/dashboard";
   }
 
-  function tryEnable() {
-    if (error != "") return;
-    if (password.length < 3) return;
-    if (username.length < 3) return;
-    setDisabled(false);
+  function canBeEnabled(_error: string, _username: string, _password: string) {
+    if (_error != "") return false;
+    if (_username.length < 3) return false;
+    if (_password.length < 3) return false;
+    return true;
   }
 
-  function handleBlur(value: string, fn: (z: string) => string[] | undefined) {
+  function changeDisableState(
+    _error: string = error,
+    _username: string = username,
+    _password: string = password
+  ) {
+    const allowed = canBeEnabled(_error, _username, _password);
+    setDisabled(!allowed);
+  }
+
+  function onUsernameChange(e: React.FocusEvent<HTMLInputElement, Element>) {
+    const newUsername = e.target.value;
+    const newError = checkIssues(username, validateUsername);
+    setUsername(newUsername);
+    setError(newError);
+
+    changeDisableState(newError, newUsername);
+  }
+
+  function onPasswordChange(e: React.FocusEvent<HTMLInputElement, Element>) {
+    const newPassword = e.target.value;
+    const newError = checkIssues(password, validatePassword);
+    setPassword(newPassword);
+    setError(newError);
+
+    changeDisableState(newError, username, newPassword);
+  }
+
+  function checkIssues(value: string, fn: (z: string) => string[] | undefined): string {
     const issues = fn(value);
     if (issues == null || issues.length == 0) {
-      setError("");
-      tryEnable();
-      return;
+      return "";
     }
 
-    setError(issues[0]);
+    return issues[0];
   }
 
   return (
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-black/10 dark:bg-white/10">
       <Text className="font-black text-3xl mb-8 mt-3">Sign In</Text>
       <div className="flex flex-col items-center space-y-3">
-        <Input placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={() => handleBlur(username, validateUsername)} />
-        <Input placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={() => handleBlur(password, validatePassword)} type="password" />
+        <Input disabled={loading} placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={onUsernameChange} />
+        <Input disabled={loading} placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={onPasswordChange} type="password" />
         <Button style="sky" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>

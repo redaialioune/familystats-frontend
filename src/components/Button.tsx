@@ -12,7 +12,7 @@ function buttonHrefClick(href?: string) {
 }
 
 // STYLES //
-const defaultStyle = "text-black cursor-pointer disabled:cursor-default dark:text-white";
+const defaultStyle = "text-black cursor-pointer disabled:cursor-not-allowed dark:text-white";
 const styles: Record<ButtonStyle, string> = {
   "sky": "bg-sky-300 dark:bg-sky-600 disabled:bg-sky-500 disabled:dark:bg-sky-800 rounded-md",
   "dotted": "rounded-md outline-dotted p-2"

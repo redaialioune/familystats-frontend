@@ -6,7 +6,7 @@ type InputProps = ComponentPropsWithoutRef<"input"> & {
 
 const Input: React.FC<InputProps> = ({ className, ref, ...props }) => {
   return (
-    <input ref={ref} className={`text-black focus:outline-black dark:text-white dark:focus:outline-white p-2 outline rounded-md ${className}`} {...props} />
+    <input ref={ref} className={`text-black focus:outline-black dark:text-white dark:focus:outline-white p-2 outline disabled:cursor-not-allowed disabled:bg-black/40 bg-black/20 rounded-md ${className}`} {...props} />
   );
 };
 
