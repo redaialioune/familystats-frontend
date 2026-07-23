@@ -111,7 +111,7 @@ function SignIn() {
       <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
-        <Button href={GOOGLE_OAUTH_URl} style="sky" className={signInStyle}>Sign In With Google</Button>
+        <Button disabled={loading} href={GOOGLE_OAUTH_URl} style="sky" className={signInStyle}>Sign In With Google</Button>
       </div>
       <div className="h-5" />
     </div>

@@ -3,6 +3,7 @@ import NavigationBar from "./components/NavigationBar";
 import Home from "./routes/Home";
 import FooterCard from "./components/FooterCard";
 import SignIn from "./routes/SignIn";
+import SignUp from "./routes/SignUp";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Home/>} />
         <Route path="/signin" element={<SignIn/>} />
+        <Route path="/signup" element={<SignUp/>} />
       </Routes>
       <FooterCard />
     </BrowserRouter>
