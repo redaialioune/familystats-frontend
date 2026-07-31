@@ -2,7 +2,10 @@ import type React from "react";
 import Card from "../components/Card";
 import Text from "../components/Text";
 import Button from "../components/Button";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios, { type AxiosResponse } from "axios";
+import { USER_URL } from "../constants";
+import type { User } from "../types";
 
 interface CardData {
   name: string;
@@ -21,14 +24,53 @@ function prettifyDate(date: Date): string {
   });
 }
 
+function defaultUser(): User {
+  return {
+    id: -1,
+    username: "guest",
+    email: "guest@guest.guest",
+    createdAt: new Date(),
+    photo: null
+  };
+}
+
 function Dashboard() {
   const [cards, setCards] = useState<CardData[]>([]);
-  function pushCard(data: CardData) {
-    setCards([...cards, data]);
-  }
-
+  // eslint-disable-next-line
+  const [_, setUser] = useState<User>(defaultUser());
+  const [loading, setLoading] = useState(true);
+  
+  const pushCard = (data: CardData) => setCards([...cards, data]);
   function onPlusClick() {
     pushCard({ name: "Name", age: 23, born: new Date(), behaviour: "Excellent", note: 19.85 });
+  }
+
+  async function getUser() {
+    const result: AxiosResponse | undefined = await axios.get(USER_URL, {
+      withCredentials: true
+    }).catch(() => {
+      return undefined;
+    });
+
+    if (result == undefined) {
+      window.location.href = "/signin";
+      return;
+    }
+
+    setUser(result.data);
+    setLoading(false);
+  }
+
+  useEffect(() => {
+    void (async() => { await getUser(); })();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="flex pt-10 h-[62vh] justify-center items-center">
+        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
+      </div>
+    );
   }
 
   return (
