@@ -32,7 +32,7 @@ function SignUp() {
       username: username,
       email: email,
       password: password
-    }, { withCredentials: true }).catch(err => {
+    }).catch(err => {
       setError(err);
       return null;
     });

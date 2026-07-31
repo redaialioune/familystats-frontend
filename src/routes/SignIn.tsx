@@ -30,7 +30,7 @@ function SignIn() {
     const response = await axios.post(SIGN_IN_URL, {
       username: username,
       password: password
-    }, { withCredentials: true }).catch(err => {
+    }).catch(err => {
       setError(err);
       return null;
     });
