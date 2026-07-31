@@ -4,6 +4,7 @@ import Home from "./routes/Home";
 import FooterCard from "./components/FooterCard";
 import SignIn from "./routes/SignIn";
 import SignUp from "./routes/SignUp";
+import Dashboard from "./routes/Dashboard";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <Route path="/" element={<Home/>} />
         <Route path="/signin" element={<SignIn/>} />
         <Route path="/signup" element={<SignUp/>} />
+        <Route path="/dashboard" element={<Dashboard/>} />
       </Routes>
       <FooterCard />
     </BrowserRouter>

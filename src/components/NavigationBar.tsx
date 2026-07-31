@@ -3,7 +3,7 @@ import Button from "./Button";
 // sign up = create new account
 function NavigationBar() {
   return (
-    <nav className="sticky top-0 z-50 bg-white/50 backdrop-opacity-95 w-full h-14 backdrop-blur-md dark:bg-black/50">
+    <nav className="sticky top-0 z-50 bg-black/20 backdrop-opacity-95 w-full h-14 backdrop-blur-lg">
       <div className="flex flex-row justify-between p-4">
         <Button href="/" className="font-bold text-2xl leading-none">FamilyStats</Button>
         <div className="flex flex-row space-x-6 leading-none">
