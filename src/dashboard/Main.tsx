@@ -22,8 +22,9 @@ function Dashboard() {
   const pushCard = (data: CardData) => setCards([...cards, data]);
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
-      .addInput("First Name", "The first name of the family member")
-      .addInput("Born", "The date when the family member was born", "date")
+      .addInput("fname", "First Name", "The first name of the family member")
+      .addInput("lname", "Last Name", "The last name of the family member")
+      .addInput("born", "Born", "The date when the family member was born", "date")
       .get();
 
     const data = await InputModal.show(options);
@@ -31,6 +32,7 @@ function Dashboard() {
       return;
     }
 
+    console.log(data);
     pushCard({ name: "Name", age: 23, born: new Date(), behaviour: "Excellent", note: 19.85 });
   }
 

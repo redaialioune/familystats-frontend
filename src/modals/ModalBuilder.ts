@@ -2,6 +2,7 @@ import type { HTMLInputTypeAttribute } from "react";
 
 export type ModalInput = {
   type: "input";
+  id: string;
   placeholder: string;
   description: string;
   inputType?: HTMLInputTypeAttribute;
@@ -17,13 +18,14 @@ export class ModalBuilder {
   private title: string;
   private content: ModalElement[];
 
-  public addInput(placeholder: string, description: string, type?: HTMLInputTypeAttribute, addEllipsis: boolean = true): ModalBuilder {
+  public addInput(id: string, placeholder: string, description: string, type?: HTMLInputTypeAttribute, addEllipsis: boolean = true): ModalBuilder {
     if (addEllipsis) {
       placeholder = `${placeholder}...`;
     }
 
     this.content.push({
       type: "input",
+      id: id,
       placeholder: placeholder,
       description: description,
       inputType: type
