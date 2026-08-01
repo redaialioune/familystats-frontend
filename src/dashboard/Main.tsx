@@ -13,6 +13,19 @@ function defaultUser(): User {
   return { id: -1, username: "", email: "", createdAt: new Date(), photo: null };
 }
 
+function convertToDate(data: string): Date {
+  const [sYear, sMonth, sDay] = data.split("-");
+  const year = parseInt(sYear);
+  const month = parseInt(sMonth);
+  const day = parseInt(sDay);
+
+  return new Date(year, month, day);
+}
+
+function getAge(born: Date): number {
+  return new Date().getFullYear() - born.getFullYear();
+}
+
 function Dashboard() {
   const [cards, setCards] = useState<CardData[]>([]);
   // eslint-disable-next-line
@@ -20,10 +33,11 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   
   const pushCard = (data: CardData) => setCards([...cards, data]);
+
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
-      .addInput("fname", "First Name", "The first name of the family member")
-      .addInput("lname", "Last Name", "The last name of the family member")
+      .addInput("first", "First Name", "The first name of the family member")
+      .addInput("family", "Last Name", "The last name of the family member")
       .addInput("born", "Born", "The date when the family member was born", "date")
       .get();
 
@@ -32,10 +46,17 @@ function Dashboard() {
       return;
     }
 
-    console.log(data);
-    pushCard({ name: "Name", age: 23, born: new Date(), behaviour: "Excellent", note: 19.85 });
+    const born = convertToDate(data.born);
+    pushCard({
+      name: `${data.first} ${data.family}`,
+      born: born,
+      age: getAge(born),
+      behaviour: "Excellent",
+      note: 20
+    });
   }
 
+  // TODO: might be a dashboard utility function
   async function getUser() {
     const result: AxiosResponse | undefined = await axios.get(USER_URL, {
       withCredentials: true

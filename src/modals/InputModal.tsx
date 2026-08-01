@@ -11,12 +11,7 @@ type InputModalProps = {
   onClose: (data?: ModalShowResult) => void
 }
 
-type ModalShowResult = InputModalData[] | undefined;
-type InputModalData = {
-  key: string;
-  value: string;
-};
-
+type ModalShowResult = Record<string, string> | undefined;
 type InputModalElementProps = {
   options: ModalInput;
   onChange: React.ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
@@ -55,11 +50,11 @@ function InputModal({ options, onClose }: InputModalProps) {
   }
 
   function onContinueClick() {
-    const result: ModalShowResult = [];
+    const result: ModalShowResult = {};
     for (let i = 0; i < values.length; i++) {
       const value = values[i];
       const key = inputElements[i].id;
-      result.push({ key, value });
+      result[key] = value;
     }
     onClose(result);
   }
