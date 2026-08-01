@@ -1,12 +1,13 @@
 import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
-import InputModal from "@modals/InputModal";
 import { useEffect, useState } from "react";
 import axios, { type AxiosResponse } from "axios";
 import { USER_URL } from "@constants";
 import type { User } from "@types";
 import type { CardData } from "@dashboard/types";
+import { ModalBuilder } from "@modals/ModalBuilder";
+import InputModal from "@modals/InputModal";
 
 function defaultUser(): User {
   return { id: -1, username: "", email: "", createdAt: new Date(), photo: null };
@@ -19,7 +20,17 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   
   const pushCard = (data: CardData) => setCards([...cards, data]);
-  function onPlusClick() {
+  async function onPlusClick() {
+    const options = new ModalBuilder("Add Member")
+      .addInput("First Name", "The first name of the family member")
+      .addInput("Born", "The date when the family member was born", "date")
+      .get();
+
+    const data = await InputModal.show(options);
+    if (data == undefined) {
+      return;
+    }
+
     pushCard({ name: "Name", age: 23, born: new Date(), behaviour: "Excellent", note: 19.85 });
   }
 
@@ -59,7 +70,6 @@ function Dashboard() {
         <MemberCard info={card} id={index} />
       ))}
       <PlusCard onClick={onPlusClick} />
-      <InputModal />
     </div>
   );
 }
