@@ -9,8 +9,8 @@ function Home() {
         <Text>The best way to monitor your family's behaviour.</Text>
       </div>
       <div className="flex flex-row space-x-5 justify-center">
-        <Button href="/signin" className="transition-transform text-lg w-32 h-11 hover:scale-105" style="sky">Sign In</Button>
-        <Button href="/signup" className="transition-transform text-lg w-32 h-11 hover:scale-105" style="dotted">Sign Up</Button>
+        <Button href="/signin" className="transition-transform text-lg w-32 h-11 hover:scale-110" style="accent">Sign In</Button>
+        <Button href="/signup" className="transition-transform text-lg w-32 h-11 hover:scale-105 scale-95" style="dotted">Sign Up</Button>
       </div>
       <div className="h-7" />
       <Text className="text-2xl md:text-3xl font-black p-3 block text-center md:text-left">Questions & Answers</Text>

@@ -2,8 +2,8 @@ import Text from "./Text";
 
 function FooterCard() {
   return (
-    <div className="flex flex-row justify-between mt-10 m-auto bg-black/5 dark:bg-white/5 rounded-md w-[99%] h-30 mb-2">
-      <div className="flex flex-row ml-2 h-full items-center">
+    <div className="flex flex-row justify-between mt-10 m-auto bg-neutral shadow-md rounded-md w-[99%] h-30 mb-2">
+      <div className="flex flex-col ml-2 h-full justify-center">
         <Text className="font-semibold">©2026 Reda Ialioune. All rights reserved.</Text>
       </div>
       <div className="flex flex-col mr-3 mt-2 text-right md:text-center"> 

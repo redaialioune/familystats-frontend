@@ -100,18 +100,18 @@ function SignIn() {
   }
 
   return (
-    <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-black/10 dark:bg-white/10">
+    <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
       <Text className="font-black text-3xl mb-8 mt-3">Sign In</Text>
       <div className="flex flex-col items-center space-y-3">
         <Input disabled={loading} placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={onUsernameChange} />
         <Input disabled={loading} placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={onPasswordChange} type="password" />
-        <Button style="sky" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
+        <Button style="accent" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>
       <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
-        <Button disabled={loading} href={GOOGLE_OAUTH_URl} style="sky" className={signInStyle}>Sign In With Google</Button>
+        <Button disabled={loading} href={GOOGLE_OAUTH_URl} style="accent" className={signInStyle}>Sign In With Google</Button>
       </div>
       <div className="h-5" />
     </div>
