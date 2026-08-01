@@ -4,7 +4,7 @@ import Home from "./routes/Home";
 import FooterCard from "./components/FooterCard";
 import SignIn from "./routes/SignIn";
 import SignUp from "./routes/SignUp";
-import Dashboard from "./routes/Dashboard";
+import Dashboard from "./dashboard/Main";
 
 function App() {
   return (
