@@ -30,6 +30,7 @@
       "@types": ["./src/types.ts"],
       "@constants": ["./src/constants.ts"],
       "@utils": ["./src/utils.ts"],
+      "@modals/*": ["./src/modals/*"]
     }
   },
   "include": ["src"]

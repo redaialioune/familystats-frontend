@@ -1,6 +1,7 @@
 import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
+import InputModal from "@modals/InputModal";
 import { useEffect, useState } from "react";
 import axios, { type AxiosResponse } from "axios";
 import { USER_URL } from "@constants";
@@ -58,6 +59,7 @@ function Dashboard() {
         <MemberCard info={card} id={index} />
       ))}
       <PlusCard onClick={onPlusClick} />
+      <InputModal />
     </div>
   );
 }
