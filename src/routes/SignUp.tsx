@@ -1,10 +1,10 @@
-import type { SignInServerResponse } from "../types";
-import { GOOGLE_OAUTH_URl, SIGN_UP_URL } from "../constants";
+import type { SignInServerResponse } from "@types";
+import { GOOGLE_AUTH_URL, SIGN_UP_URL } from "@constants";
 import { useState } from "react";
-import { validateEmail, validatePassword, validateUsername } from "../utils";
-import Button from "../components/Button";
-import Input from "../components/Input";
-import Text from "../components/Text";
+import { validateEmail, validatePassword, validateUsername } from "@utils";
+import Button from "@components/Button";
+import Input from "@components/Input";
+import Text from "@components/Text";
 import axios from "axios";
 
 function SignUp() {
@@ -128,7 +128,7 @@ function SignUp() {
       <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
-        <Button disabled={loading} href={GOOGLE_OAUTH_URl} style="accent" className={signUpStyle}>Sign Up With Google</Button>
+        <Button disabled={loading} href={GOOGLE_AUTH_URL} style="accent" className={signUpStyle}>Sign Up With Google</Button>
       </div>
       <div className="h-5" />
     </div>

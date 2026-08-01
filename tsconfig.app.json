@@ -20,7 +20,17 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+
+    /* Paths */
+    "paths": {
+      "@components/*": ["./src/components/*", "./src/dashboard/components/*"],
+      "@routes/*": ["./src/routes/*"],
+      "@dashboard/*": ["./src/dashboard/*"],
+      "@types": ["./src/types.ts"],
+      "@constants": ["./src/constants.ts"],
+      "@utils": ["./src/utils.ts"],
+    }
   },
   "include": ["src"]
 }
