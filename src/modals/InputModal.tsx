@@ -4,7 +4,7 @@ import Input from "@components/Input";
 import Subtext from "@components/Subtext";
 import type { ModalInput, ModalOptions } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type InputModalProps = {
   options: ModalOptions,
@@ -30,8 +30,10 @@ function InputModal({ options, onClose }: InputModalProps) {
   const inputElements = options.content.filter(x => x.type == "input");
   const [values, setValues] = useState<string[]>([]);
   const [disabled, setDisabled] = useState(true);
+  const [error, setError] = useState("");
 
   function getDisableState(updatedValues: string[]): boolean {
+    if (error != "") return true;
     if (updatedValues.length != inputElements.length) return true;
     for (const value of updatedValues) {
       if (value.length < 2) return true;
@@ -42,10 +44,23 @@ function InputModal({ options, onClose }: InputModalProps) {
 
   function handleChange(id: number, event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const updated = [...values];
+    const data = inputElements[id];
     updated[id] = event.target.value;
     setValues(updated);
 
+    if (data.regex && !data.regex.test(event.target.value)) {
+      const errData = options.errorMessages.find(x => x.id == data.id);
+      if (errData) {
+        setError(errData.message);
+        return;
+      }
+
+      setError(`Input with the id '${data.id}' has an error.`);
+      return;
+    }
+
     const shouldDisable = getDisableState(updated);
+    setError("");
     setDisabled(shouldDisable);
   }
 
@@ -59,8 +74,15 @@ function InputModal({ options, onClose }: InputModalProps) {
     onClose(result);
   }
 
+  useEffect(() => {
+    document.addEventListener("keydown", (e) => {
+      if (e.key != "Escape") return;
+      onClose();
+    });
+  }, [onClose]);
+
   return (
-    <div className="bg-neutral pl-2 pt-2 w-[80%] h-[90%] rounded-md outline-1 outline-primary shadow-lg">
+    <div className="bg-neutral pl-2 pt-2 w-[80%] h-[91%] rounded-md outline-1 outline-primary shadow-lg">
       <Text className="font-bold text-2xl">{options.title}</Text>
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
@@ -71,9 +93,10 @@ function InputModal({ options, onClose }: InputModalProps) {
             onChange={(e) => handleChange(id, e)} 
           />
         ))}
+        <span className="text-red-500 mt-1.5">{error == "" ? "" : `ⓘ ${error}`}</span>
       </div>
-      <div className="flex flex-row space-x-2 justify-end mr-5">
-        <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>
+      <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
+         <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>
         <Button style="dotted" className="w-25 h-10 scale-95" onClick={() => onClose()}>Cancel</Button>
       </div>
     </div>

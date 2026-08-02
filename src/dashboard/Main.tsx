@@ -36,19 +36,21 @@ function Dashboard() {
 
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
-      .addInput("first", "First Name", "The first name of the family member")
-      .addInput("family", "Last Name", "The last name of the family member")
-      .addInput("born", "Born", "The date when the family member was born", "date")
-      .get();
+      .addTextInput("first", "The first name of the family member", "First Name", /^[a-zA-Z]+$/)
+      .addTextInput("last", "The last name of the family member", "Last Name", /^[a-zA-Z]+$/)
+      .addDateInput("born", "The date when the family member was born");
 
-    const data = await InputModal.show(options);
+    options.addErrorMessage("first", "First name should only have alphabetical letters and no spaces.");
+    options.addErrorMessage("last", "Last name should only have alphabetical letters and no spaces.");
+
+    const data = await InputModal.show(options.get());
     if (data == undefined) {
       return;
     }
 
     const born = convertToDate(data.born);
     pushCard({
-      name: `${data.first} ${data.family}`,
+      name: `${data.first} ${data.last}`,
       born: born,
       age: getAge(born),
       behaviour: "Excellent",
@@ -56,7 +58,7 @@ function Dashboard() {
     });
   }
 
-  // TODO: might be a dashboard utility function
+  // TODO: might be a general utility function (also used for sign up and sign in)
   async function getUser() {
     const result: AxiosResponse | undefined = await axios.get(USER_URL, {
       withCredentials: true
