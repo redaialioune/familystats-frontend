@@ -7,9 +7,3 @@ export interface Member {
   behaviour: number;
   createdAt: Date;
 }
-
-export interface MemberPostRequest {
-  firstName: string;
-  familyName: string;
-  born: Date;
-}
