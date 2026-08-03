@@ -1,10 +1,11 @@
-export interface SignInServerResponseOK {
-  status: "ok"
+export type APIRespOk<T> = T & {
+  status: "ok";
 };
 
-export interface SignInServerResponseError {
+export type APIRespError = {
   status: "error";
+  error: string;
   message: string;
-};
+}
 
-export type SignInServerResponse = SignInServerResponseError | SignInServerResponseOK;
+export type APIResponse<T = Record<string, unknown>> = APIRespOk<T> | APIRespError;

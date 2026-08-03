@@ -4,10 +4,11 @@ import PlusCard from "@components/PlusCard";
 import { useEffect, useState } from "react";
 import axios, { type AxiosResponse } from "axios";
 import { USER_URL } from "@utils/constants";
-import type { User } from "@types/user";
+import type { User } from "@core/user";
 import type { CardData } from "@dashboard/types";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
+import { API } from "@api";
 
 function defaultUser(): User {
   return { id: -1, username: "", email: "", createdAt: new Date(), photo: null };
@@ -56,6 +57,14 @@ function Dashboard() {
       behaviour: "Excellent",
       note: 20
     });
+
+    const resp = await API.members.create({ 
+      firstName: data.first,
+      familyName: data.last,
+      born: born
+    });
+
+    console.log(resp.id);
   }
 
   // TODO: might be a general utility function (also used for sign up and sign in)

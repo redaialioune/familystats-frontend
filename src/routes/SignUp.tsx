@@ -1,7 +1,7 @@
-import type { SignInServerResponse } from "../types/response";
-import { GOOGLE_AUTH_URL, SIGN_UP_URL } from "../utils/constants";
+import type { APIResponse } from "@core/response";
+import { GOOGLE_AUTH_URL, SIGN_UP_URL } from "@utils/constants";
 import { useState } from "react";
-import { validateEmail, validatePassword, validateUsername } from "../utils/validator";
+import { validateEmail, validatePassword, validateUsername } from "@utils/validator";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
@@ -48,7 +48,7 @@ function SignUp() {
       return;
     }
 
-    const data: SignInServerResponse = response.data;
+    const data: APIResponse = response.data;
     if (data.status == "error") {
       reset();
       setError(data.message);
