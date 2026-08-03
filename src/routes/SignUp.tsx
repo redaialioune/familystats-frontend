@@ -1,11 +1,10 @@
-import type { APIResponse } from "@core/response";
-import { GOOGLE_AUTH_URL, SIGN_UP_URL } from "@utils/constants";
+import { GOOGLE_AUTH_URL } from "@utils/constants";
 import { useState } from "react";
 import { validateEmail, validatePassword, validateUsername } from "@utils/validator";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import axios from "axios";
+import { API } from "@api";
 
 function SignUp() {
   const [username, setUsername] = useState("");
@@ -23,35 +22,19 @@ function SignUp() {
     setLoading(false);
   }
 
-  async function onSignInClick() {
-    setLoading(true);
-    setDisabled(true);
+  async function onSignUpClick() {
+    reset();
     setError("");
 
-    const response = await axios.post(SIGN_UP_URL, {
+    const resp = await API.user.register({
       username: username,
       email: email,
       password: password
-    }).catch(err => {
-      setError(err);
-      return null;
     });
 
-    if (response == null) {
+    if (resp.status == "error") {
       reset();
-      return;
-    }
-
-    if (response.status != 200) {
-      reset();
-      setError(response.statusText);
-      return;
-    }
-
-    const data: APIResponse = response.data;
-    if (data.status == "error") {
-      reset();
-      setError(data.message);
+      setError(`${resp.error}: ${resp.message}`);
       return;
     }
 
@@ -122,7 +105,7 @@ function SignUp() {
         <Input disabled={loading} placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={onUsernameChange} />
         <Input disabled={loading} placeholder="Email..." value={email} onChange={(e) => setEmail(e.target.value)} className={itemWidth} onBlur={onEmailChange} type="email" />
         <Input disabled={loading} placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={onPasswordChange} type="password" />
-        <Button style="accent" className={signUpStyle} disabled={disabled} onClick={onSignInClick}>Sign Up</Button>
+        <Button style="accent" className={signUpStyle} disabled={disabled} onClick={onSignUpClick}>Sign Up</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>
       <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>

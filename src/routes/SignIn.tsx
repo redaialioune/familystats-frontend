@@ -1,11 +1,10 @@
-import type { APIResponse } from "@core/response";
-import { GOOGLE_AUTH_URL, SIGN_IN_URL } from "@utils/constants";
+import { GOOGLE_AUTH_URL } from "@utils/constants";
 import { useState } from "react";
 import { validatePassword, validateUsername } from "@utils/validator";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import axios from "axios";
+import { API } from "@api";
 
 function SignIn() {
   const [username, setUsername] = useState("");
@@ -23,33 +22,17 @@ function SignIn() {
   }
 
   async function onSignInClick() {
-    setLoading(true);
-    setDisabled(true);
+    reset();
     setError("");
 
-    const response = await axios.post(SIGN_IN_URL, {
+    const resp = await API.user.login({
       username: username,
       password: password
-    }).catch(err => {
-      setError(err);
-      return null;
     });
 
-    if (response == null) {
+    if (resp.status == "error") {
       reset();
-      return;
-    }
-
-    if (response.status != 200) {
-      reset();
-      setError(response.statusText);
-      return;
-    }
-
-    const data: APIResponse = response.data;
-    if (data.status == "error") {
-      reset();
-      setError(data.message);
+      setError(`${resp.error}: ${resp.message}`);
       return;
     }
 

@@ -2,18 +2,12 @@ import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import { useEffect, useState } from "react";
-import axios, { type AxiosResponse } from "axios";
-import { USER_URL } from "@utils/constants";
 import type { User } from "@core/user";
 import type { CardData } from "@dashboard/types";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
 import { API } from "@api";
 import type { Member } from "@core/member";
-
-function defaultUser(): User {
-  return { id: -1, username: "", email: "", createdAt: new Date(), photo: null };
-}
 
 function convertToDate(data: string): Date {
   const [sYear, sMonth, sDay] = data.split("-");
@@ -47,8 +41,6 @@ function getBehaviour(note: number): string {
 
 function Dashboard() {
   const [cards, setCards] = useState<CardData[]>([]);
-  // eslint-disable-next-line
-  const [_, setUser] = useState<User>(defaultUser());
   const [loading, setLoading] = useState(true);
   
   const pushCard = (data: CardData) => setCards([...cards, data]);
@@ -88,13 +80,11 @@ function Dashboard() {
       note: 20
     });
 
-    const resp = await API.members.create({ 
+    await API.members.create({ 
       firstName: data.first,
       familyName: data.last,
       born: born
     });
-
-    console.log(resp.id);
   }
 
   async function loadMembers() {
@@ -107,27 +97,20 @@ function Dashboard() {
     setCards(memCards);
   }
 
-  // TODO: might be a general utility function (also used for sign up and sign in)
-  async function getUser() {
-    const result: AxiosResponse | undefined = await axios.get(USER_URL, {
-      withCredentials: true
-    }).catch(() => {
-      return undefined;
-    });
-
-    if (result == undefined) {
+  // TODO: should be a general utility function (also used for sign up and sign in)
+  async function validateUser() {
+    const user = await API.user.get();
+    if (user.status == "error") {
       window.location.href = "/signin";
       return;
     }
 
-    setUser(result.data);
-    // TODO: might remove soon!
-    await new Promise((resolve) => setTimeout(resolve, 100));
     setLoading(false);
   }
 
+  // TODO: fix eslint(react-hooks/exhaustive-deps)
   useEffect(() => {
-    void (async() => { await getUser(); })();
+    void (async() => { await validateUser(); })();
     void (async() => { await loadMembers(); })();
   }, []);
 
