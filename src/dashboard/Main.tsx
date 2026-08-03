@@ -3,8 +3,8 @@ import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import { useEffect, useState } from "react";
 import axios, { type AxiosResponse } from "axios";
-import { USER_URL } from "@constants";
-import type { User } from "@types";
+import { USER_URL } from "@utils/constants";
+import type { User } from "@types/user";
 import type { CardData } from "@dashboard/types";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
@@ -36,12 +36,12 @@ function Dashboard() {
 
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
-      .addTextInput("first", "The first name of the family member", "First Name", /^[a-zA-Z]+$/)
-      .addTextInput("last", "The last name of the family member", "Last Name", /^[a-zA-Z]+$/)
+      .addTextInput("first", "The first name of the family member", "First Name", /^[A-Z][a-zA-Z]+$/)
+      .addTextInput("last", "The last name of the family member", "Last Name", /^[A-Z][a-zA-Z]+$/)
       .addDateInput("born", "The date when the family member was born");
 
-    options.addErrorMessage("first", "First name should only have alphabetical letters and no spaces.");
-    options.addErrorMessage("last", "Last name should only have alphabetical letters and no spaces.");
+    options.addErrorMessage("first", "First name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
+    options.addErrorMessage("last", "Last name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
 
     const data = await InputModal.show(options.get());
     if (data == undefined) {

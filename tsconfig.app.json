@@ -27,9 +27,9 @@
       "@components/*": ["./src/components/*", "./src/dashboard/components/*"],
       "@routes/*": ["./src/routes/*"],
       "@dashboard/*": ["./src/dashboard/*"],
-      "@types": ["./src/types.ts"],
-      "@constants": ["./src/constants.ts"],
-      "@utils": ["./src/utils.ts"],
+      "@types/*": ["./src/types/*"],
+      "@utils/*": ["./src/utils/*"],
+      "@api/*": ["./src/api/*"],
       "@modals/*": ["./src/modals/*"]
     }
   },

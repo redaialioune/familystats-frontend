@@ -36,7 +36,7 @@ function InputModal({ options, onClose }: InputModalProps) {
     if (error != "") return true;
     if (updatedValues.length != inputElements.length) return true;
     for (const value of updatedValues) {
-      if (value.length < 2) return true;
+      if (value.length < 4) return true;
     }
 
     return false;
@@ -49,13 +49,8 @@ function InputModal({ options, onClose }: InputModalProps) {
     setValues(updated);
 
     if (data.regex && !data.regex.test(event.target.value)) {
-      const errData = options.errorMessages.find(x => x.id == data.id);
-      if (errData) {
-        setError(errData.message);
-        return;
-      }
-
-      setError(`Input with the id '${data.id}' has an error.`);
+      const message = options.errorMessages.find(x => x.id == data.id)?.message;
+      setError(message ?? `Input with the id '${data.id}' has an error.`);
       return;
     }
 
