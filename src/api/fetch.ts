@@ -4,7 +4,7 @@ import { API_URL } from "@utils/constants";
 
 export class APIFetch {
   public static async fetch<T>(method: Method, route: string, data?: APIBody): Promise<APIResponse<T>> {
-    const response = await fetch(`${API_URL}/${route}`, {
+    const response = await fetch(`${API_URL}${route}`, {
       method: method,
       headers: { 'Content-Type': 'application/json' },
       credentials: "include",

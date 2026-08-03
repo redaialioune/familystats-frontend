@@ -9,6 +9,7 @@ import type { CardData } from "@dashboard/types";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
 import { API } from "@api";
+import type { Member } from "@core/member";
 
 function defaultUser(): User {
   return { id: -1, username: "", email: "", createdAt: new Date(), photo: null };
@@ -27,6 +28,23 @@ function getAge(born: Date): number {
   return new Date().getFullYear() - born.getFullYear();
 }
 
+function getBehaviour(note: number): string {
+  if (note < 5) {
+    return "Poor";
+  }
+  if (note < 10) {
+    return "Bad";
+  }
+  if (note < 14) {
+    return "Good";
+  }
+  if (note < 17) {
+    return "Better";
+  }
+
+  return "Excellent";
+}
+
 function Dashboard() {
   const [cards, setCards] = useState<CardData[]>([]);
   // eslint-disable-next-line
@@ -34,6 +52,18 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   
   const pushCard = (data: CardData) => setCards([...cards, data]);
+
+  function getCard(data: Member): CardData {
+    const card: CardData = {
+      name: `${data.firstName} ${data.familyName}`,
+      born: new Date(),
+      age: getAge(new Date()),
+      behaviour: getBehaviour(data.behaviour),
+      note: data.behaviour
+    };
+
+    return card;
+  }
 
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
@@ -67,6 +97,16 @@ function Dashboard() {
     console.log(resp.id);
   }
 
+  async function loadMembers() {
+    const members = await API.members.getAll();
+    const memCards: CardData[] = [];
+    for (const member of members) {
+      memCards.push(getCard(member));
+    }
+
+    setCards(memCards);
+  }
+
   // TODO: might be a general utility function (also used for sign up and sign in)
   async function getUser() {
     const result: AxiosResponse | undefined = await axios.get(USER_URL, {
@@ -88,6 +128,7 @@ function Dashboard() {
 
   useEffect(() => {
     void (async() => { await getUser(); })();
+    void (async() => { await loadMembers(); })();
   }, []);
 
   if (loading) {
