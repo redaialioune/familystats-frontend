@@ -31,7 +31,7 @@ function PromptModalElement({ options, onChange }: PromptModalElementProps) {
 }
 
 function PromptModal({ options, onClose }: PromptModalProps) {
-  const [values, setValues] = useState<ModalValues>({});
+  const [states, setStates] = useState<ModalValues>({});
   const [disabled, setDisabled] = useState(true);
   const errors = useError(options);
 
@@ -44,13 +44,13 @@ function PromptModal({ options, onClose }: PromptModalProps) {
     return data;
   }
 
-  function setValue(id: string, data: ModalValue): ModalValues {
+  function setState(id: string, data: ModalValue): ModalValues {
     const obj = {
-      ...values,
+      ...states,
       [id]: data
     };
 
-    setValues(obj);
+    setStates(obj);
     return obj;
   }
 
@@ -75,7 +75,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
 
   function handleChange(id: string, event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const data = getElementById(id);
-    const updated = setValue(id, event.target.value);
+    const updated = setState(id, event.target.value);
 
     if (data.type == "input") {
       handleInputChange(data, event.target.value);
@@ -86,7 +86,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
   }
 
   function onContinueClick() {
-    onClose(values);
+    onClose(states);
   }
 
   useEffect(() => {
