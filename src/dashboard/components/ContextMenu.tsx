@@ -27,9 +27,12 @@ function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
 
   return (
     <div className="flex flex-col w-100 h-auto p-2 rounded-md bg-neutral space-y-2 outline-1 outline-primary">
-      <div>
-        <Text className="font-bold text-2xl max-w-full inline-block truncate">{member.firstName} {member.familyName}</Text>
-        <hr className="mb-1 mr-2 text-zinc-500" />
+      <div className="flex flex-col space-y-2">
+        <div className="flex flex-row justify-between">
+          <Text className="font-bold text-2xl max-w-[90%] inline-block truncate">{member.firstName} {member.familyName}</Text>
+          <Button style="accent" className="w-8" onClick={onClose}>X</Button>
+        </div>
+        <hr className="mb-1 text-zinc-500" />
       </div>
       <div className="flex flex-col w-full">
         <ContextMenuButton action="Edit" onClose={onClose} onRemove={onRemove} member={member} />
