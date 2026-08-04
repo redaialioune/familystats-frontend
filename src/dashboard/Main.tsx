@@ -5,7 +5,7 @@ import { API } from "@api";
 import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
-import InputModal from "@modals/InputModal";
+import PromptModal from "@modals/PromptModal";
 
 function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
@@ -20,7 +20,7 @@ function Dashboard() {
     options.addErrorMessage("first", "First name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
     options.addErrorMessage("last", "Last name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
 
-    const data = await InputModal.show(options.get());
+    const data = await PromptModal.show(options.get());
     if (data == undefined) {
       return;
     }
@@ -52,7 +52,7 @@ function Dashboard() {
       .addTextInput("comment", "The comment of the mischief done", "Comment...")
       .addSlider("deduction", "The amount subtracted from the note", "Deduction", 1, 10);
     
-    const data = await InputModal.show(options.get());
+    const data = await PromptModal.show(options.get());
     if (data == undefined) {
       return;
     }

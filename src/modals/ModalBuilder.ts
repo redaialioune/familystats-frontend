@@ -14,15 +14,21 @@ export type ModalSlider = {
   max: number;
 }
 
+export type ModalElementLeaf =
+  "input" |
+  "slider"
+
 export type ModalElementTypes = 
   ModalInput |
   ModalSlider;
 
-export type ModalElement = {
+export type ModalElementBase<T extends { type: ModalElementLeaf }> = {
+  type: ModalElementLeaf;
   id: string;
   description: string;
-} & ModalElementTypes;
+} & T;
 
+export type ModalElement = ModalElementBase<ModalElementTypes>;
 export type ModalErrorMessage = {
   id: string;
   message: string;

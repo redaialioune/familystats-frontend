@@ -2,22 +2,23 @@ import Button from "@components/Button";
 import Text from "@components/Text";
 import Input from "@components/Input";
 import Subtext from "@components/Subtext";
-import type { ModalInput, ModalOptions } from "./ModalBuilder";
+import type { ModalElementBase, ModalInput, ModalOptions } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
+import { useError } from "./helpers/Error";
 
-type InputModalProps = {
+type PromptModalProps = {
   options: ModalOptions,
   onClose: (data?: ModalShowResult) => void
 }
 
 export type ModalShowResult = Record<string, string> | undefined;
-type InputModalElementProps = {
-  options: ModalInput;
+type PromptModalElementProps = {
+  options: ModalElementBase<ModalInput>;
   onChange: React.ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
 }
 
-function InputModalElement({ options, onChange }: InputModalElementProps) {
+function PromptModalElement({ options, onChange }: PromptModalElementProps) {
   return (
     <div className="flex flex-col space-y-1">
       <Subtext>{options.description}</Subtext>
@@ -26,40 +27,15 @@ function InputModalElement({ options, onChange }: InputModalElementProps) {
   );
 }
 
-function InputModal({ options, onClose }: InputModalProps) {
+function PromptModal({ options, onClose }: PromptModalProps) {
   const inputElements = options.content.filter(x => x.type == "input");
   const [values, setValues] = useState<string[]>([]);
   const [disabled, setDisabled] = useState(true);
-  const [errors, setErrors] = useState<string[]>([]);
-
-  function removeError(id: number) {
-    const err = [...errors];
-    err[id] = "";
-    setErrors(err);
-  }
-
-  function addError(id: number, msg: string) {
-    const err = [...errors];
-    err[id] = msg;
-    setErrors(err);
-  }
-
-  function getCurrentError(): string {
-    const data = errors.filter(x => x != "");
-    if (data.length < 1) {
-      return "";
-    }
-
-    return `ⓘ ${data[0]}`;
-  }
-
-  function hasErrors(): boolean {
-    return errors.some(x => x != "");
-  }
+  const errors = useError(options);
 
   function getDisableState(updatedValues: string[]): boolean {
     if (updatedValues.length != inputElements.length) return true;
-    if (hasErrors()) return true;
+    if (errors.hasErrors()) return true;
     for (const value of updatedValues) {
       if (value.length < 4) return true;
     }
@@ -74,13 +50,13 @@ function InputModal({ options, onClose }: InputModalProps) {
     setValues(updated);
 
     if (data.regex && !data.regex.test(event.target.value)) {
-      const message = options.errorMessages.find(x => x.id == data.id)?.message;
-      addError(id, message ?? `Input with the id '${data.id}' has an error.`);
+      console.log("Oh no");
+      errors.set(data.id);
       return;
     }
 
     const shouldDisable = getDisableState(updated);
-    removeError(id);
+    errors.remove(data.id);
     setDisabled(shouldDisable);
   }
 
@@ -107,13 +83,13 @@ function InputModal({ options, onClose }: InputModalProps) {
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
         {inputElements.map((options, id) => (
-          <InputModalElement 
+          <PromptModalElement 
             key={id}
             options={options}
             onChange={(e) => handleChange(id, e)} 
           />
         ))}
-        <span className="text-red-500 mt-1.5">{getCurrentError()}</span>
+        <span className="text-red-500 mt-1.5">{errors.getCurrent()}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
          <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>
@@ -134,15 +110,15 @@ function show(options: ModalOptions, resolve: (value: ModalShowResult) => void) 
 
   root.render(
     <div className="flex fixed bg-black/50 justify-center items-center inset-0 z-100">
-      <InputModal options={options} onClose={onClose} />
+      <PromptModal options={options} onClose={onClose} />
     </div>
   );
 };
 
-InputModal.show = (options: ModalOptions): Promise<ModalShowResult> => {
+PromptModal.show = (options: ModalOptions): Promise<ModalShowResult> => {
   return new Promise((resolve) => {
     return show(options, resolve);
   });
 };
 
-export default InputModal;
+export default PromptModal;
