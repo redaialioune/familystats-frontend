@@ -36,7 +36,13 @@ function getBehaviour(note: number): string {
   return "Excellent";
 }
 
-function MemberCard({ member, onRemove }: { member: Member, onRemove: RemoveMemberFn }) {
+type MemberCardProps = {
+  member: Member,
+  onRemove: RemoveMemberFn,
+  addMischief: () => void 
+}
+
+function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
   return (
     <Card key={member.id} className="flex flex-col pt-2 pl-3 pr-3">
       <div className="flex flex-row justify-between">
@@ -47,7 +53,7 @@ function MemberCard({ member, onRemove }: { member: Member, onRemove: RemoveMemb
       <Subtext>Born: {prettifyDate(member.born)}</Subtext>
       <Subtext>Behaviour: {getBehaviour(member.behaviour)}</Subtext>
       <Text className="pt-2">Behaviour Note: {member.behaviour}/20</Text>
-      <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg">+ Add Mischief</Button>
+      <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg" onClick={addMischief}>+ Add Mischief</Button>
     </Card>
   );
 }

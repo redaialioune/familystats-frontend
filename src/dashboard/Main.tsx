@@ -46,6 +46,20 @@ function Dashboard() {
     setMembers(mem => mem.toSpliced(member, 1));
   }
 
+  async function addMischief() {
+    // TODO: rename cost to deduction
+    const options = new ModalBuilder("Add Mischief")
+      .addTextInput("comment", "The comment of the mischief done", "Comment...")
+      .addSlider("deduction", "The amount subtracted from the note", "Deduction", 1, 10);
+    
+    const data = await InputModal.show(options.get());
+    if (data == undefined) {
+      return;
+    }
+
+    console.log(data);
+  }
+
   // TODO: should be a general utility function (also used for sign up and sign in)
   async function validateUser() {
     const user = await API.user.get();
@@ -73,7 +87,7 @@ function Dashboard() {
   return (
     <div className="flex flex-wrap gap-4 pt-4 justify-center">
       {members.map((member) => (
-        <MemberCard member={member} onRemove={onRemoveMember} />
+        <MemberCard member={member} onRemove={onRemoveMember} addMischief={addMischief} />
       ))}
       <PlusCard onClick={addMember} />
     </div>

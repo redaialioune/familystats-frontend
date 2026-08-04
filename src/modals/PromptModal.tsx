@@ -19,9 +19,9 @@ type InputModalElementProps = {
 
 function InputModalElement({ options, onChange }: InputModalElementProps) {
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col space-y-1">
       <Subtext>{options.description}</Subtext>
-      <Input onChange={onChange} placeholder={options.placeholder} type={options.inputType} />
+      <Input onChange={onChange} placeholder={options.placeholder} type={options.input} />
     </div>
   );
 }

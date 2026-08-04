@@ -2,19 +2,32 @@ import type { HTMLInputTypeAttribute } from "react";
 
 export type ModalInput = {
   type: "input";
-  id: string;
-  description: string;
-  inputType: HTMLInputTypeAttribute;
+  input: HTMLInputTypeAttribute;
   placeholder?: string;
   regex?: RegExp;
 };
+
+export type ModalSlider = {
+  type: "slider"
+  name: string;
+  min: number;
+  max: number;
+}
+
+export type ModalElementTypes = 
+  ModalInput |
+  ModalSlider;
+
+export type ModalElement = {
+  id: string;
+  description: string;
+} & ModalElementTypes;
 
 export type ModalErrorMessage = {
   id: string;
   message: string;
 }
 
-export type ModalElement = ModalInput;
 export type ModalOptions = {
   title: string;
   content: ModalElement[];
@@ -30,10 +43,10 @@ export class ModalBuilder {
   public addTextInput(id: string, description: string, placeholder: string, regexp?: RegExp): ModalBuilder {
     this.content.push({
       type: "input",
-      id: id,
-      placeholder: `${placeholder}...`,
       description: description,
-      inputType: "text",
+      id: id,
+      input: "text",
+      placeholder: `${placeholder}...`,
       regex: regexp
     });
     return this;
@@ -42,9 +55,21 @@ export class ModalBuilder {
   public addDateInput(id: string, description: string): ModalBuilder {
     this.content.push({
       type: "input",
-      id: id,
       description: description,
-      inputType: "date"
+      id: id,
+      input: "date",
+    });
+    return this;
+  }
+
+  public addSlider(id: string, description: string, name: string, min: number, max: number): ModalBuilder {
+    this.content.push({
+      type: "slider",
+      description: description,
+      id: id,
+      name: name,
+      min: min,
+      max: max
     });
     return this;
   }
