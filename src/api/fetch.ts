@@ -16,6 +16,10 @@ export class APIFetch {
       return error;
     }
 
+    if (response.status == 204) {
+      return {} as APIRespOk<void>;
+    }
+
     const resp: APIRespOk<T> = await response.json();
     return resp;
   }

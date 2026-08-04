@@ -46,7 +46,6 @@ function InputModal({ options, onClose }: InputModalProps) {
 
   function getCurrentError(): string {
     const data = errors.filter(x => x != "");
-    console.log(data);
     if (data.length < 1) {
       return "";
     }

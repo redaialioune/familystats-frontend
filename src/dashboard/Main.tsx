@@ -1,17 +1,17 @@
+import type { Member } from "@core/member";
+import { useEffect, useState } from "react";
+import { ModalBuilder } from "@modals/ModalBuilder";
+import { API } from "@api";
 import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
-import { useEffect, useState } from "react";
-import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
-import { API } from "@api";
-import type { Member } from "@core/member";
 
 function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
 
-  async function onPlusClick() {
+  async function addMember() {
     const options = new ModalBuilder("Add Member")
       .addTextInput("first", "The first name of the family member", "First Name", /^[A-Z][a-zA-Z]+$/)
       .addTextInput("last", "The last name of the family member", "Last Name", /^[A-Z][a-zA-Z]+$/)
@@ -38,6 +38,12 @@ function Dashboard() {
   async function loadMembers() {
     const members = await API.members.getAll();
     setMembers(members);
+  }
+
+  function onRemoveMember(id: number) {
+    const member = members.findIndex(x => x.id == id);
+    if (member <= -1) return;
+    setMembers(mem => mem.toSpliced(member, 1));
   }
 
   // TODO: should be a general utility function (also used for sign up and sign in)
@@ -67,9 +73,9 @@ function Dashboard() {
   return (
     <div className="flex flex-wrap gap-4 pt-4 justify-center">
       {members.map((member) => (
-        <MemberCard member={member} />
+        <MemberCard member={member} onRemove={onRemoveMember} />
       ))}
-      <PlusCard onClick={onPlusClick} />
+      <PlusCard onClick={addMember} />
     </div>
   );
 }

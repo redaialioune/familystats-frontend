@@ -1,0 +1,1 @@
+export type RemoveMemberFn = (id: number) => void;

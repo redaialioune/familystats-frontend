@@ -1,4 +1,5 @@
 import type { Member } from "@core/member";
+import type { RemoveMemberFn } from "@dashboard/types";
 import Card from "@components/Card";
 import Text from "@components/Text";
 import Subtext from "@components/Subtext";
@@ -35,12 +36,12 @@ function getBehaviour(note: number): string {
   return "Excellent";
 }
 
-function MemberCard({ member }: { member: Member }) {
+function MemberCard({ member, onRemove }: { member: Member, onRemove: RemoveMemberFn }) {
   return (
     <Card key={member.id} className="flex flex-col pt-2 pl-3 pr-3">
       <div className="flex flex-row justify-between">
         <Text className="text-xl font-bold text-black dark:text-white self-center md:self-start max-w-full inline-block truncate">{member.firstName} {member.familyName}</Text>
-        <EllipsisButton member={member} />
+        <EllipsisButton member={member} onRemove={onRemove} />
       </div>
       <Subtext>Age: {getAge(member.born)}</Subtext>
       <Subtext>Born: {prettifyDate(member.born)}</Subtext>
