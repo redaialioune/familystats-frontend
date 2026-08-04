@@ -1,16 +1,31 @@
 import type { MemberPostBody } from "@core/body";
-import type { APIRespOk } from "@core/response";
-import { APIFetch } from "./fetch";
 import type { Member } from "@core/member";
+import { APIFetch } from "./fetch";
 
 export class MemberAPI {
-  public async create(data: MemberPostBody): Promise<MemberPostResp> {
-    return APIFetch.fetchStrict("POST", "/member", data);
+  private convert(data: RecvAPIMember): Member {
+    return {
+      ...data,
+      born: new Date(data.born),
+      createdAt: new Date(data.createdAt)
+    };
+  }
+
+  public async create(data: MemberPostBody): Promise<Member> {
+    const resp: RecvAPIMember = await APIFetch.fetchStrict("POST", "/member", data);
+    return this.convert(resp);
   }
 
   public async getAll(): Promise<Member[]> {
-    return APIFetch.fetchStrict("GET", "/member/all");
+    const resp: RecvAPIMember[] = await APIFetch.fetchStrict("GET", "/member/all");
+    const data: Member[] = [];
+    for (const member of resp) {
+      data.push(this.convert(member));
+    }
+
+    return data;
   }
 }
 
-type MemberPostResp = APIRespOk<{ id: number }>;
+// received member object from backend
+type RecvAPIMember = Omit<Member, "born" | "createdAt"> & { born: string, createdAt: string };

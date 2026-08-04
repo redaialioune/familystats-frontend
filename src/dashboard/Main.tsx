@@ -2,60 +2,14 @@ import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import { useEffect, useState } from "react";
-import type { User } from "@core/user";
-import type { CardData } from "@dashboard/types";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import InputModal from "@modals/InputModal";
 import { API } from "@api";
 import type { Member } from "@core/member";
 
-function convertToDate(data: string): Date {
-  const [sYear, sMonth, sDay] = data.split("-");
-  const year = parseInt(sYear);
-  const month = parseInt(sMonth);
-  const day = parseInt(sDay);
-
-  return new Date(year, month, day);
-}
-
-function getAge(born: Date): number {
-  return new Date().getFullYear() - born.getFullYear();
-}
-
-function getBehaviour(note: number): string {
-  if (note < 5) {
-    return "Poor";
-  }
-  if (note < 10) {
-    return "Bad";
-  }
-  if (note < 14) {
-    return "Good";
-  }
-  if (note < 17) {
-    return "Better";
-  }
-
-  return "Excellent";
-}
-
 function Dashboard() {
-  const [cards, setCards] = useState<CardData[]>([]);
+  const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
-  
-  const pushCard = (data: CardData) => setCards([...cards, data]);
-
-  function getCard(data: Member): CardData {
-    const card: CardData = {
-      name: `${data.firstName} ${data.familyName}`,
-      born: new Date(),
-      age: getAge(new Date()),
-      behaviour: getBehaviour(data.behaviour),
-      note: data.behaviour
-    };
-
-    return card;
-  }
 
   async function onPlusClick() {
     const options = new ModalBuilder("Add Member")
@@ -71,30 +25,19 @@ function Dashboard() {
       return;
     }
 
-    const born = convertToDate(data.born);
-    pushCard({
-      name: `${data.first} ${data.last}`,
-      born: born,
-      age: getAge(born),
-      behaviour: "Excellent",
-      note: 20
-    });
-
-    await API.members.create({ 
+    const born = new Date(data.born);
+    const resp = await API.members.create({ 
       firstName: data.first,
       familyName: data.last,
       born: born
     });
+
+    setMembers([...members, resp]);
   }
 
   async function loadMembers() {
     const members = await API.members.getAll();
-    const memCards: CardData[] = [];
-    for (const member of members) {
-      memCards.push(getCard(member));
-    }
-
-    setCards(memCards);
+    setMembers(members);
   }
 
   // TODO: should be a general utility function (also used for sign up and sign in)
@@ -108,7 +51,6 @@ function Dashboard() {
     setLoading(false);
   }
 
-  // TODO: fix eslint(react-hooks/exhaustive-deps)
   useEffect(() => {
     void (async() => { await validateUser(); })();
     void (async() => { await loadMembers(); })();
@@ -124,8 +66,8 @@ function Dashboard() {
 
   return (
     <div className="flex flex-wrap gap-4 pt-4 justify-center">
-      {cards.map((card, index) => (
-        <MemberCard info={card} id={index} />
+      {members.map((member) => (
+        <MemberCard member={member} />
       ))}
       <PlusCard onClick={onPlusClick} />
     </div>

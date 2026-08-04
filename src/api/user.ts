@@ -4,8 +4,20 @@ import type { User } from "@core/user";
 import { APIFetch } from "./fetch";
 
 export class UserAPI {
-  public get(): Promise<APIResponse<User>> {
-    return APIFetch.fetch("GET", "/account/me");
+  private convert(data: APIResponse<RecvAPIUser>): APIResponse<User> {
+    if (data.status == "error") {
+      return data;
+    }
+
+    return {
+      ...data,
+      createdAt: new Date(data.createdAt)
+    };
+  }
+
+  public async get(): Promise<APIResponse<User>> {
+    const resp: APIResponse<RecvAPIUser> = await APIFetch.fetch("GET", "/account/me");
+    return this.convert(resp);
   }
 
   public register(data: UserRegisterBody): Promise<APIResponse> {
@@ -16,3 +28,6 @@ export class UserAPI {
     return APIFetch.fetch("POST", "/login", data);
   }
 }
+
+// received user object from backend
+type RecvAPIUser = Omit<User, "createdAt"> & { createdAt: string };

@@ -11,7 +11,7 @@ type InputModalProps = {
   onClose: (data?: ModalShowResult) => void
 }
 
-type ModalShowResult = Record<string, string> | undefined;
+export type ModalShowResult = Record<string, string> | undefined;
 type InputModalElementProps = {
   options: ModalInput;
   onChange: React.ChangeEventHandler<HTMLInputElement, HTMLInputElement>;
@@ -30,11 +30,37 @@ function InputModal({ options, onClose }: InputModalProps) {
   const inputElements = options.content.filter(x => x.type == "input");
   const [values, setValues] = useState<string[]>([]);
   const [disabled, setDisabled] = useState(true);
-  const [error, setError] = useState("");
+  const [errors, setErrors] = useState<string[]>([]);
+
+  function removeError(id: number) {
+    const err = [...errors];
+    err[id] = "";
+    setErrors(err);
+  }
+
+  function addError(id: number, msg: string) {
+    const err = [...errors];
+    err[id] = msg;
+    setErrors(err);
+  }
+
+  function getCurrentError(): string {
+    const data = errors.filter(x => x != "");
+    console.log(data);
+    if (data.length < 1) {
+      return "";
+    }
+
+    return `ⓘ ${data[0]}`;
+  }
+
+  function hasErrors(): boolean {
+    return errors.some(x => x != "");
+  }
 
   function getDisableState(updatedValues: string[]): boolean {
-    if (error != "") return true;
     if (updatedValues.length != inputElements.length) return true;
+    if (hasErrors()) return true;
     for (const value of updatedValues) {
       if (value.length < 4) return true;
     }
@@ -50,12 +76,12 @@ function InputModal({ options, onClose }: InputModalProps) {
 
     if (data.regex && !data.regex.test(event.target.value)) {
       const message = options.errorMessages.find(x => x.id == data.id)?.message;
-      setError(message ?? `Input with the id '${data.id}' has an error.`);
+      addError(id, message ?? `Input with the id '${data.id}' has an error.`);
       return;
     }
 
     const shouldDisable = getDisableState(updated);
-    setError("");
+    removeError(id);
     setDisabled(shouldDisable);
   }
 
@@ -88,7 +114,7 @@ function InputModal({ options, onClose }: InputModalProps) {
             onChange={(e) => handleChange(id, e)} 
           />
         ))}
-        <span className="text-red-500 mt-1.5">{error == "" ? "" : `ⓘ ${error}`}</span>
+        <span className="text-red-500 mt-1.5">{getCurrentError()}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
          <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>

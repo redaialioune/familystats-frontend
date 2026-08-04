@@ -1,9 +1,9 @@
-import type { CardData } from "@dashboard/types";
+import type { Member } from "@core/member";
 import Card from "@components/Card";
 import Text from "@components/Text";
 import Subtext from "@components/Subtext";
-import EditButton from "@components/EditButton";
 import Button from "@components/Button";
+import EllipsisButton from "./EllipsisButton";
 
 // DD/MM/YY
 function prettifyDate(date: Date): string {
@@ -14,17 +14,38 @@ function prettifyDate(date: Date): string {
   });
 }
 
-function MemberCard({ info, id }: { info: CardData, id: number }) {
+function getAge(born: Date): number {
+  return new Date().getFullYear() - born.getFullYear();
+}
+
+function getBehaviour(note: number): string {
+  if (note < 5) {
+    return "Poor";
+  }
+  if (note < 10) {
+    return "Bad";
+  }
+  if (note < 14) {
+    return "Good";
+  }
+  if (note < 17) {
+    return "Better";
+  }
+
+  return "Excellent";
+}
+
+function MemberCard({ member }: { member: Member }) {
   return (
-    <Card key={id} className="flex flex-col pt-2 pl-3 pr-3">
+    <Card key={member.id} className="flex flex-col pt-2 pl-3 pr-3">
       <div className="flex flex-row justify-between">
-        <Text className="text-xl font-bold text-black dark:text-white self-center md:self-start max-w-full inline-block truncate">{info.name}</Text>
-        <EditButton className="w-5 h-5" />
+        <Text className="text-xl font-bold text-black dark:text-white self-center md:self-start max-w-full inline-block truncate">{member.firstName} {member.familyName}</Text>
+        <EllipsisButton member={member} />
       </div>
-      <Subtext>Age: {info.age}</Subtext>
-      <Subtext>Born: {prettifyDate(info.born)}</Subtext>
-      <Subtext>Behaviour: {info.behaviour}</Subtext>
-      <Text className="pt-2">Behaviour Note: {info.note}/20</Text>
+      <Subtext>Age: {getAge(member.born)}</Subtext>
+      <Subtext>Born: {prettifyDate(member.born)}</Subtext>
+      <Subtext>Behaviour: {getBehaviour(member.behaviour)}</Subtext>
+      <Text className="pt-2">Behaviour Note: {member.behaviour}/20</Text>
       <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg">+ Add Mischief</Button>
     </Card>
   );
