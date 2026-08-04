@@ -2,10 +2,13 @@ import Button from "@components/Button";
 import Text from "@components/Text";
 import Input from "@components/Input";
 import Subtext from "@components/Subtext";
-import type { ModalElementBase, ModalInput, ModalOptions } from "./ModalBuilder";
+import type { ModalElement, ModalElementBase, ModalInput, ModalOptions } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { useError } from "./helpers/Error";
+
+type ModalValue = string;
+type ModalValues = Record<string, ModalValue>;
 
 type PromptModalProps = {
   options: ModalOptions,
@@ -28,46 +31,62 @@ function PromptModalElement({ options, onChange }: PromptModalElementProps) {
 }
 
 function PromptModal({ options, onClose }: PromptModalProps) {
-  const inputElements = options.content.filter(x => x.type == "input");
-  const [values, setValues] = useState<string[]>([]);
+  const [values, setValues] = useState<ModalValues>({});
   const [disabled, setDisabled] = useState(true);
   const errors = useError(options);
 
-  function getDisableState(updatedValues: string[]): boolean {
-    if (updatedValues.length != inputElements.length) return true;
+  function getElementById(id: string): ModalElement {
+    const data = options.content.find(x => x.id == id);
+    if (!data) {
+      throw new Error("what");
+    }
+
+    return data;
+  }
+
+  function setValue(id: string, data: ModalValue): ModalValues {
+    const obj = {
+      ...values,
+      [id]: data
+    };
+
+    setValues(obj);
+    return obj;
+  }
+
+  function getDisableState(updatedValues: ModalValues): boolean {
+    if (Object.keys(updatedValues).length != options.content.length) return true;
     if (errors.hasErrors()) return true;
-    for (const value of updatedValues) {
+    for (const value of Object.values(updatedValues)) {
       if (value.length < 4) return true;
     }
 
     return false;
   }
 
-  function handleChange(id: number, event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
-    const updated = [...values];
-    const data = inputElements[id];
-    updated[id] = event.target.value;
-    setValues(updated);
-
-    if (data.regex && !data.regex.test(event.target.value)) {
-      console.log("Oh no");
-      errors.set(data.id);
+  function handleInputChange(data: ModalElementBase<ModalInput>, value: string) {
+    if (!data.regex || data.regex.test(value)) {
+      errors.remove(data.id);
       return;
     }
 
+    errors.set(data.id);
+  }
+
+  function handleChange(id: string, event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    const data = getElementById(id);
+    const updated = setValue(id, event.target.value);
+
+    if (data.type == "input") {
+      handleInputChange(data, event.target.value);
+    }
+
     const shouldDisable = getDisableState(updated);
-    errors.remove(data.id);
     setDisabled(shouldDisable);
   }
 
   function onContinueClick() {
-    const result: ModalShowResult = {};
-    for (let i = 0; i < values.length; i++) {
-      const value = values[i];
-      const key = inputElements[i].id;
-      result[key] = value;
-    }
-    onClose(result);
+    onClose(values);
   }
 
   useEffect(() => {
@@ -82,11 +101,11 @@ function PromptModal({ options, onClose }: PromptModalProps) {
       <Text className="font-bold text-2xl">{options.title}</Text>
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
-        {inputElements.map((options, id) => (
+        {options.content.filter(x => x.type == "input").map((data, id) => (
           <PromptModalElement 
             key={id}
-            options={options}
-            onChange={(e) => handleChange(id, e)} 
+            options={data}
+            onChange={(e) => handleChange(data.id, e)} 
           />
         ))}
         <span className="text-red-500 mt-1.5">{errors.getCurrent()}</span>
