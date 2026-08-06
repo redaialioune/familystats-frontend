@@ -14,35 +14,44 @@ type ContextMenuProps = {
 }
 
 type ContextMenuButtonProps = ContextMenuProps & {
-  action: ActionType
+  action: ActionType,
+  setDisabled: React.Dispatch<React.SetStateAction<boolean>>
 }
 
 function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
+  const [disabled, setDisabled] = useState(false);
+
   useEffect(() => {
-    document.addEventListener("keydown", (e) => {
+    if (disabled) return;
+    const listener = (e: globalThis.KeyboardEvent) => {
       if (e.key != "Escape") return;
       onClose();
-    });
-  }, [onClose]);
+    };
+
+    document.addEventListener("keydown", listener);
+    return () => {
+      document.removeEventListener("keydown", listener);
+    };
+  }, [onClose, disabled]);
 
   return (
     <div className="flex flex-col w-100 h-auto p-2 rounded-md bg-neutral space-y-2 outline-1 outline-primary">
       <div className="flex flex-col space-y-2">
         <div className="flex flex-row justify-between">
           <Text className="font-bold text-2xl max-w-[90%] inline-block truncate">{member.firstName} {member.familyName}</Text>
-          <Button style="accent" className="w-8" onClick={onClose}>X</Button>
+          <Button disabled={disabled} style="accent" className="w-8" onClick={onClose}>X</Button>
         </div>
         <hr className="mb-1 text-zinc-500" />
       </div>
       <div className="flex flex-col w-full">
-        <ContextMenuButton action="Edit" onClose={onClose} onRemove={onRemove} member={member} />
-        <ContextMenuButton action="Delete" onClose={onClose} onRemove={onRemove} member={member} />
+        <ContextMenuButton action="Edit" onClose={onClose} onRemove={onRemove} setDisabled={setDisabled} member={member} />
+        <ContextMenuButton action="Delete" onClose={onClose} onRemove={onRemove} setDisabled={setDisabled} member={member} />
       </div>
     </div>
   );
 }
 
-function ContextMenuButton({ onClose, action, member, onRemove }: ContextMenuButtonProps) {
+function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: ContextMenuButtonProps) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   
@@ -54,16 +63,21 @@ function ContextMenuButton({ onClose, action, member, onRemove }: ContextMenuBut
     }
 
     setLoading(true);
+    setDisabled(true);
 
     const resp = await API.members.delete(member.id);
     if (resp.status == "error") {
+      console.log("wtf");
       setLoading(false);
+      setDisabled(false);
       setError(`${resp.error}: ${resp.message}`);
       return;
     }
 
+    console.log("success???? REMOVE PLEASE");
     onRemove(member.id);
     setLoading(false);
+    setDisabled(false);
     onClose();
   }
 

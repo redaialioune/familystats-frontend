@@ -25,10 +25,10 @@ function Dashboard() {
       return;
     }
 
-    const born = new Date(data.born);
+    const born = new Date(data.inputs.born);
     const resp = await API.members.create({ 
-      firstName: data.first,
-      familyName: data.last,
+      firstName: data.inputs.first,
+      familyName: data.inputs.last,
       born: born
     });
 

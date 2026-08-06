@@ -1,7 +1,14 @@
 import type { ModalOptions } from "@modals/ModalBuilder";
 import { useState } from "react";
 
-export function useError(options: ModalOptions) {
+export type UseErrorReturnType = {
+  set: (id: string) => void;
+  remove: (id: string) => void;
+  getCurrent: () => string;
+  hasErrors: () => boolean;
+}
+
+export function useError(options: ModalOptions): UseErrorReturnType {
   const [errors, setErrors] = useState<ModalErrors>({});
 
   function changeError(id: string, data: ModalError) {
