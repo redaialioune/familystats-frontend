@@ -5,7 +5,7 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { useError } from "./helpers/Error";
 import { useModalState, type ModalStates } from "./helpers/State";
-import InputElement from "./elements/Input";
+import Element from "./elements/Element";
 
 export type PromptModalProps = {
   options: ModalOptions,
@@ -51,14 +51,15 @@ function PromptModal({ options, onClose }: PromptModalProps) {
       <Text className="font-bold text-2xl">{options.title}</Text>
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
-        {options.content.filter(x => x.type == "input").map((data) => (
-          <InputElement
+        {options.content.map((data) => (
+          <Element
             key={data.id}
             updateDisableState={updateDisableState}
             errors={errors}
             id={data.id}
             data={data}
             states={states}
+            type={data.type}
           />
         ))}
         <span className="text-red-500 mt-1.5">{errors.getCurrent()}</span>
