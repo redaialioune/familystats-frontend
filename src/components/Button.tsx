@@ -27,7 +27,7 @@ function getStyle(style?: ButtonStyle): string {
 }
 //        //
 
-const Button: React.FC<ButtonProps> = ({ children, className, href, style, ...props }) => {
+function Button({ children, className, href, style, ...props }: ButtonProps) {
   const styleClass = getStyle(style);
   return (
     <button onClick={(e) => props.onClick?.(e) ?? buttonHrefClick(href)} className={`${styleClass} ${className}`} {...props}>{children}</button>

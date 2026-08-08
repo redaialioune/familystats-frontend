@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from "react";
 
-const Text: React.FC<ComponentPropsWithoutRef<"span">> = ({ children, className }) => {
+function Text({ children, className }: ComponentPropsWithoutRef<"span">) {
   return (
     <span className={`text-black dark:text-white ${className}`}>{children}</span>
   );

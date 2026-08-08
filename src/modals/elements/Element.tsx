@@ -2,8 +2,10 @@ import Subtext from "@components/Subtext";
 import type { UseErrorReturnType } from "@modals/helpers/Error";
 import type { ModalStates, UseModalStateReturnType } from "@modals/helpers/State";
 import type { ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
-import InputElement from "./Input";
 import Text from "@components/Text";
+
+import InputElement from "./Input";
+import SliderElement from "./Slider";
 
 export type ModalElementProps = {
   updateDisableState: (updatedStates: ModalStates) => void;
@@ -21,7 +23,8 @@ function Element({ ...props }: ModalElementProps) {
   // cleaner syntax with arrays
   const node: React.JSX.Element[] = [];
   const nodes: Partial<NodesRecord> = {
-    "input": InputElement
+    "input": InputElement,
+    "slider": SliderElement
   };
 
   const targetNode = nodes[props.type];
