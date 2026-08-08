@@ -14,10 +14,19 @@ export type ModalElementProps = {
   type: ModalElementLeaf;
 }
 
+type NodeFunction = ({...props}: ModalElementProps) => React.JSX.Element;
+type NodesRecord = Record<ModalElementLeaf, NodeFunction>;
+
 function Element({ ...props }: ModalElementProps) {
+  // cleaner syntax with arrays
   const node: React.JSX.Element[] = [];
-  if (props.type == "input") {
-    node.push(<InputElement {...props} />);
+  const nodes: Partial<NodesRecord> = {
+    "input": InputElement
+  };
+
+  const targetNode = nodes[props.type];
+  if (targetNode !== undefined) {
+    node.push(targetNode(props));
   }
 
   return (
