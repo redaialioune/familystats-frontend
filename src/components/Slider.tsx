@@ -1,18 +1,49 @@
+import { useRef, useState } from "react";
 import Button from "./Button";
+import Subtext from "@components/Subtext";
 
 type SliderProps = {
-  className?: string;
   max: number;
   min: number;
-  onChange?: (ev: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) => void;
+  onChange: (value: number) => void;
 };
 
+function clamp(value: number, min: number, max: number) {
+  return Math.min(Math.max(value, min), max);
+}
+
 // TODO: use twMerge for classNames
-function Slider({ className, max, min, onChange }: SliderProps) {
+function Slider({ max, min, onChange }: SliderProps) {
+  const [value, setValue] = useState(min);
+  const [fillWidth, setFillWidth] = useState(1.2);
+  const container: React.RefObject<HTMLDivElement | null> = useRef(null);
+
+  function changeValue(percentage: number) {
+    const clamped = clamp(percentage, 0, 100);
+    const newValue = (clamped / 100) * max;
+    setValue(clamp(newValue, min, max));
+    setFillWidth(clamp(percentage, 1.2, 100));
+    onChange(newValue);
+  }
+
+  function handleDrag(e: React.DragEvent<HTMLButtonElement>) {
+    if (e.clientX == 0) return;
+    if (container.current == null) return;
+    const rect = container.current.getBoundingClientRect();
+    const relativeX = e.clientX - rect.left;
+    const percentage = (relativeX / rect.width) * 100;
+    changeValue(percentage);
+  }
+
   return (
-    <div className="w-full h-3 bg-background rounded-lg">
-      <div className="flex justify-end items-center w-full h-full bg-black dark:bg-white rounded-lg">
-        <Button className="transition-transform w-4 h-4 hover:scale-125 ring-primary hover:ring-3 drop-shadow-2xl shadow-2xl rounded-4xl bg-black dark:bg-white"></Button>
+    <div className="flex flex-col">
+      <div>
+        <Subtext>Value: {Math.ceil(value)}</Subtext>
+      </div>
+      <div ref={container} className="w-full h-2 bg-background rounded-lg">
+        <div style={{ width: `${fillWidth}%` }} className="flex justify-end items-center h-full bg-black dark:bg-white rounded-lg">
+          <Button draggable onDrag={handleDrag} className="transition-transform w-3 h-3 hover:scale-125 ring-primary hover:ring-3 drop-shadow-2xl shadow-2xl rounded-4xl bg-black dark:bg-white" />
+        </div>
       </div>
     </div>
   );

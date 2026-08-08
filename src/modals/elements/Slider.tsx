@@ -5,8 +5,7 @@ import type { ModalElementBase, ModalSlider } from "@modals/ModalBuilder";
 function SliderElement({ updateDisableState, states, errors, id, data }: ModalElementProps) {
   const slider = data as ModalElementBase<ModalSlider>;
   
-  function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
-    const value = Number.parseInt(event.target.value, 10);
+  function handleChange(value: number) {
     const updated = states.set(id, "sliders", value);
     errors.remove(slider.id);
     updateDisableState(updated);
