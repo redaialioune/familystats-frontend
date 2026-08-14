@@ -14,20 +14,28 @@ const passwordSchema = z.string()
   .min(4, "Password must be atleast 4 characters");
 //        //
 
-function validate(data: string, schema: z.ZodString): string[] | undefined {
+function validate(data: string, schema: z.ZodString): string | null {
   const parsed = schema.safeParse(data);
-  if (!parsed.success) return parsed.error.issues.map(x => x.message);
-  return undefined;
+  if (parsed.success) {
+    return null;
+  }
+
+  const issues = parsed.error.issues.map(x => x.message);
+  if (issues.length == 0) {
+    return null;
+  }
+
+  return issues[0];
 }
 
-export function validateUsername(username: string): string[] | undefined {
+export function validateUsername(username: string): string | null {
   return validate(username, usernameSchema);
 }
 
-export function validateEmail(email: string): string[] | undefined {
+export function validateEmail(email: string): string | null {
   return validate(email, emailSchema);
 }
 
-export function validatePassword(password: string): string[] | undefined {
+export function validatePassword(password: string): string | null {
   return validate(password, passwordSchema);
 }
