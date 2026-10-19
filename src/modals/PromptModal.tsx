@@ -3,7 +3,7 @@ import Text from "@components/Text";
 import type { ModalOptions } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { useError } from "./helpers/Error";
+import { useError } from "./helpers/ModalErrorHandler";
 import { useModalState, type ModalStates } from "./helpers/State";
 import Element from "./elements/Element";
 
@@ -20,17 +20,10 @@ function PromptModal({ options, onClose }: PromptModalProps) {
   function getDisableState(updatedStates: ModalStates): boolean {
     if (states.length(updatedStates) != options.content.length) return true;
     if (errors.hasErrors()) return true;
-    // TODO: make a "check" which is a function, and a parameter in ModalBuilder
-    /* 
-    for (const value of Object.values(updatedValues)) {
-      if (value.length < 4) return true;
-    }
-    */
-
     return false;
   }
 
-  function updateDisableState(updatedStates: ModalStates) {
+  function updateState(updatedStates: ModalStates) {
     const shouldDisable = getDisableState(updatedStates);
     setDisabled(shouldDisable);
   }
@@ -54,7 +47,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
         {options.content.map((data) => (
           <Element
             key={data.id}
-            updateDisableState={updateDisableState}
+            updateState={updateState}
             errors={errors}
             id={data.id}
             data={data}

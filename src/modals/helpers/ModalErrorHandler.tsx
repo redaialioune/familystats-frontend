@@ -1,21 +1,16 @@
 import type { ModalOptions } from "@modals/ModalBuilder";
-import { useState } from "react";
 
-export type UseErrorReturnType = {
+export type ModalUseErrorReturnType = {
   set: (id: string) => void;
   remove: (id: string) => void;
   getCurrent: () => string;
   hasErrors: () => boolean;
 }
 
-export function useError(options: ModalOptions): UseErrorReturnType {
-  const [errors, setErrors] = useState<ModalErrors>({});
-
-  function changeError(id: string, data: ModalError) {
-    setErrors(prev => ({
-      ...prev,
-      [id]: data
-    }));
+export function useError(options: ModalOptions): ModalUseErrorReturnType {
+  const errors: Record<string, (string | null)> = {};
+  function changeError(id: string, data: string | null) {
+    errors[id] = data;
   }
 
   function getMessage(id: string): string {
@@ -51,6 +46,3 @@ export function useError(options: ModalOptions): UseErrorReturnType {
     hasErrors
   };
 }
-
-export type ModalError = string | null;
-export type ModalErrors = Record<string, ModalError>;

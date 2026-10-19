@@ -1,5 +1,5 @@
 import Subtext from "@components/Subtext";
-import type { UseErrorReturnType } from "@modals/helpers/Error";
+import type { ModalUseErrorReturnType } from "@modals/helpers/ModalErrorHandler";
 import type { ModalStates, UseModalStateReturnType } from "@modals/helpers/State";
 import type { ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
 import Text from "@components/Text";
@@ -8,9 +8,9 @@ import InputElement from "./Input";
 import SliderElement from "./Slider";
 
 export type ModalElementProps = {
-  updateDisableState: (updatedStates: ModalStates) => void;
+  updateState: (updatedStates: ModalStates) => void;
   states: UseModalStateReturnType;
-  errors: UseErrorReturnType;
+  errors: ModalUseErrorReturnType;
   data: ModalElement;
   id: string;
   type: ModalElementLeaf;

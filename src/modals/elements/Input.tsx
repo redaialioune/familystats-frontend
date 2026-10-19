@@ -2,22 +2,23 @@ import Input from "@components/Input";
 import type { ModalElementProps } from "./Element";
 import type { ModalElementBase, ModalInput } from "@modals/ModalBuilder";
 
-function InputElement({ updateDisableState, states, errors, id, data }: ModalElementProps) {
-  const input = data as ModalElementBase<ModalInput>;
+function InputElement({ updateState, states, errors, id, data }: ModalElementProps) {
+  const inputData = data as ModalElementBase<ModalInput>;
   
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const updated = states.set(id, "inputs", event.target.value);
-    if (input.regex && !input.regex.test(event.target.value)) {
-      errors.set(input.id);
+    if (inputData.regex && !inputData.regex.test(event.target.value)) {
+      errors.set(inputData.id);
+      updateState(updated);
       return;
     }
 
-    errors.remove(input.id);
-    updateDisableState(updated);
+    errors.remove(inputData.id);
+    updateState(updated);
   }
 
   return (
-    <Input onChange={handleChange} placeholder={input.placeholder} type={input.input} />
+    <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} />
   );
 }
 
