@@ -1,7 +1,6 @@
 import { GOOGLE_AUTH_URL } from "@utils/constants";
 import { useEffect, useState } from "react";
 import { validatePassword, validateUsername } from "@utils/validator";
-import { useError } from "../helpers/Error";
 import { API } from "@api";
 import Button from "@components/Button";
 import Input from "@components/Input";

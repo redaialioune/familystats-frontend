@@ -6,8 +6,15 @@ function InputElement({ updateState, states, errors, id, data }: ModalElementPro
   const inputData = data as ModalElementBase<ModalInput>;
   
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
-    const updated = states.set(id, "inputs", event.target.value);
-    if (inputData.regex && !inputData.regex.test(event.target.value)) {
+    const value = event.target.value;
+    const updated = states.set(id, "inputs", value);
+    if (value.trim() == "") {
+      errors.set(inputData.id, `Please fill out the '${inputData.id}' field.`);
+      updateState(updated);
+      return;
+    }
+
+    if (inputData.regex && !inputData.regex.test(value)) {
       errors.set(inputData.id);
       updateState(updated);
       return;

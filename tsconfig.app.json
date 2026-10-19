@@ -30,7 +30,8 @@
       "@core/*": ["./src/types/*"], // typescript already uses @types
       "@utils/*": ["./src/utils/*"],
       "@api": ["./src/api/apiClient.ts"],
-      "@modals/*": ["./src/modals/*"]
+      "@modals/*": ["./src/modals/*"],
+      "@helpers/*": ["./src/helpers/*"]
     }
   },
   "include": ["src"]

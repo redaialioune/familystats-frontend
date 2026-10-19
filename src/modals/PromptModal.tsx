@@ -3,8 +3,8 @@ import Text from "@components/Text";
 import type { ModalOptions } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { useError } from "./helpers/ModalErrorHandler";
-import { useModalState, type ModalStates } from "./helpers/State";
+import { useError } from "@helpers/Error"
+import { useModalState, type ModalStates } from "./State";
 import Element from "./elements/Element";
 
 export type PromptModalProps = {
@@ -16,6 +16,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
   const [disabled, setDisabled] = useState(true);
   const states = useModalState();
   const errors = useError(options);
+  const [errorText, setErrorText] = useState<string>();
 
   function getDisableState(updatedStates: ModalStates): boolean {
     if (states.length(updatedStates) != options.content.length) return true;
@@ -25,6 +26,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
 
   function updateState(updatedStates: ModalStates) {
     const shouldDisable = getDisableState(updatedStates);
+    setErrorText(errors.getCurrent());
     setDisabled(shouldDisable);
   }
 
@@ -55,7 +57,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
             type={data.type}
           />
         ))}
-        <span className="text-red-500 mt-1.5">{errors.getCurrent()}</span>
+        <span className="text-red-500 mt-1.5">{errorText}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
          <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>

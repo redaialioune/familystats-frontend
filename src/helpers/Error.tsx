@@ -1,23 +1,25 @@
-import { useState } from "react";
+import type { ModalOptions } from "@modals/ModalBuilder";
 
-export type ErrorDataValidators = Record<string, (s: string) => string | null>;
-export type UseErrorReturnType = {
-  set: (message: string) => void;
-  removeDefault: () => void;
-  validate: (id: string, value: string) => void;
+export type ModalUseErrorReturnType = {
+  set: (id: string, customError?: string) => void;
+  remove: (id: string) => void;
   getCurrent: () => string;
   hasErrors: () => boolean;
-  errorsRecord: Errors;
 }
 
-export function useError(validators: ErrorDataValidators): UseErrorReturnType {
-  const [errors, setErrors] = useState<Errors>({});
+export function useError(options: ModalOptions): ModalUseErrorReturnType {
+  const errors: Record<string, (string | null)> = {};
+  function changeError(id: string, data: string | null) {
+    errors[id] = data;
+  }
 
-  function changeError(id: string, data: ErrorData) {
-    setErrors(prev => ({
-      ...prev,
-      [id]: data
-    }));
+  function getMessage(id: string): string {
+    const error = options.errorMessages.find(x => x.id == id);
+    if (!error) {
+      return `Element with the id of '${id}' has an error.`;
+    }
+
+    return error.message;
   }
 
   function getCurrent(): string {
@@ -28,34 +30,24 @@ export function useError(validators: ErrorDataValidators): UseErrorReturnType {
   function hasErrors(): boolean {
     return Object.values(errors).some(x => x != null);
   }
-
-  function validate(id: string, value: string) {
-    const error = validators[id];
-    if (!error) {
-      return `Element with the id of '${id}' has an error.`;
+  
+  function set(id: string, customError?: string) {
+    if (customError !== undefined) {
+      changeError(id, customError);
+      return;
     }
 
-    const result = error(value);
-    changeError(id, result);
+    changeError(id, getMessage(id));
   }
 
-  function set(message: string) {
-    changeError("default", message);
-  }
-
-  function removeDefault() {
-    changeError("default", null);
+  function remove(id: string) {
+    changeError(id, null);
   }
 
   return {
     set,
-    removeDefault,
-    validate,
+    remove,
     getCurrent,
-    hasErrors,
-    errorsRecord: errors,
+    hasErrors
   };
 }
-
-type ErrorData = string | null;
-type Errors = Record<string, ErrorData>;
