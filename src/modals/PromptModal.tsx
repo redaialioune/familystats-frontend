@@ -1,6 +1,6 @@
 import Button from "@components/Button";
 import Text from "@components/Text";
-import type { ModalOptions } from "./ModalBuilder";
+import type { ModalData } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import { useError } from "@helpers/Error"
@@ -8,18 +8,18 @@ import { useModalState, type ModalStates } from "./State";
 import Element from "./elements/Element";
 
 export type PromptModalProps = {
-  options: ModalOptions,
+  modalData: ModalData,
   onClose: (data?: ModalStates) => void
 }
 
-function PromptModal({ options, onClose }: PromptModalProps) {
+function PromptModal({ modalData, onClose }: PromptModalProps) {
   const [disabled, setDisabled] = useState(true);
   const states = useModalState();
-  const errors = useError(options);
+  const errors = useError();
   const [errorText, setErrorText] = useState<string>();
 
   function getDisableState(updatedStates: ModalStates): boolean {
-    if (states.length(updatedStates) != options.content.length) return true;
+    if (states.length(updatedStates) != modalData.content.length) return true;
     if (errors.hasErrors()) return true;
     return false;
   }
@@ -43,10 +43,10 @@ function PromptModal({ options, onClose }: PromptModalProps) {
 
   return (
     <div className="bg-neutral pl-2 pt-2 w-[80%] h-[91%] rounded-md outline-1 outline-primary shadow-lg">
-      <Text className="font-bold text-2xl">{options.title}</Text>
+      <Text className="font-bold text-2xl">{modalData.title}</Text>
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
-        {options.content.map((data) => (
+        {modalData.content.map((data) => (
           <Element
             key={data.id}
             updateState={updateState}
@@ -55,6 +55,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
             data={data}
             states={states}
             type={data.type}
+            modalData={modalData}
           />
         ))}
         <span className="text-red-500 mt-1.5">{errorText}</span>
@@ -67,7 +68,7 @@ function PromptModal({ options, onClose }: PromptModalProps) {
   );
 }
 
-function show(options: ModalOptions, resolve: (value?: ModalStates) => void) {
+function show(modalData: ModalData, resolve: (value?: ModalStates) => void) {
   const container = document.body.appendChild(document.createElement("div"));
   const root = createRoot(container);
   const onClose = (values?: ModalStates) => {
@@ -78,14 +79,14 @@ function show(options: ModalOptions, resolve: (value?: ModalStates) => void) {
 
   root.render(
     <div className="flex fixed bg-black/50 justify-center items-center inset-0 z-100">
-      <PromptModal options={options} onClose={onClose} />
+      <PromptModal modalData={modalData} onClose={onClose} />
     </div>
   );
 };
 
-PromptModal.show = (options: ModalOptions): Promise<ModalStates | undefined> => {
+PromptModal.show = (modalData: ModalData): Promise<ModalStates | undefined> => {
   return new Promise((resolve) => {
-    return show(options, resolve);
+    return show(modalData, resolve);
   });
 };
 

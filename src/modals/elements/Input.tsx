@@ -2,7 +2,7 @@ import Input from "@components/Input";
 import type { ModalElementProps } from "./Element";
 import type { ModalElementBase, ModalInput } from "@modals/ModalBuilder";
 
-function InputElement({ updateState, states, errors, id, data }: ModalElementProps) {
+function InputElement({ updateState, states, errors, id, data, modalData }: ModalElementProps) {
   const inputData = data as ModalElementBase<ModalInput>;
   
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
@@ -15,7 +15,7 @@ function InputElement({ updateState, states, errors, id, data }: ModalElementPro
     }
 
     if (inputData.regex && !inputData.regex.test(value)) {
-      errors.set(inputData.id);
+      errors.set(inputData.id, modalData.getErrorMessage(inputData.id));
       updateState(updated);
       return;
     }

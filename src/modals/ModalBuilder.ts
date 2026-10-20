@@ -34,20 +34,33 @@ export type ModalErrorMessage = {
   message: string;
 }
 
-export type ModalOptions = {
-  title: string;
-  content: ModalElement[];
-  errorMessages: ModalErrorMessage[];
+export class ModalData {
+  public title: string;
+  public content: ModalElement[];
+  public errorMessages: ModalErrorMessage[];
+
+  public getErrorMessage(id: string): string {
+    const error = this.errorMessages.find(x => x.id == id);
+    if (!error) {
+      return `Element with the id of '${id}' has an error.`;
+    }
+
+    return error.message;
+  }
+
+  constructor(title: string, content: ModalElement[], errorMessages: ModalErrorMessage[]) {
+    this.title = title;
+    this.content = content;
+    this.errorMessages = errorMessages;
+  }
 };
 
 export class ModalBuilder {
-  private title: string;
-  private content: ModalElement[];
-  private errorMessages: ModalErrorMessage[];
+  private data: ModalData;
 
   // CONTENT //
   public addTextInput(id: string, description: string, placeholder: string, regexp?: RegExp): ModalBuilder {
-    this.content.push({
+    this.data.content.push({
       type: "input",
       description: description,
       id: id,
@@ -59,7 +72,7 @@ export class ModalBuilder {
   }
 
   public addDateInput(id: string, description: string): ModalBuilder {
-    this.content.push({
+    this.data.content.push({
       type: "input",
       description: description,
       id: id,
@@ -69,7 +82,7 @@ export class ModalBuilder {
   }
 
   public addSlider(id: string, description: string, name: string, min: number, max: number): ModalBuilder {
-    this.content.push({
+    this.data.content.push({
       type: "slider",
       description: description,
       id: id,
@@ -82,23 +95,17 @@ export class ModalBuilder {
   //        //
 
   public addErrorMessage(id: string, data: string) {
-    this.errorMessages.push({
+    this.data.errorMessages.push({
       id: id,
       message: data
     });
   }
 
-  public get(): ModalOptions {
-    return {
-      title: this.title,
-      content: this.content,
-      errorMessages: this.errorMessages
-    };
+  public get(): ModalData {
+    return this.data;
   }
   
   public constructor(title: string) {
-    this.title = title;
-    this.content = [];
-    this.errorMessages = [];
+    this.data = new ModalData(title, [], []);
   }
 }

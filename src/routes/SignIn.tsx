@@ -5,17 +5,16 @@ import { API } from "@api";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
+import { useError } from "@helpers/Error";
 
 function SignIn() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(true);
-  const errors = useError({
-    "username": validateUsername,
-    "password": validatePassword
-  });
-
+  const [errorMsg, setErrorMsg] = useState<string>("");
+  const errors = useError();
+  
   const itemWidth = "w-[86vw] md:w-[43vw]";
   const signInStyle = `${itemWidth} transition h-10`;
 
@@ -29,7 +28,7 @@ function SignIn() {
     });
 
     if (resp.status == "error") {
-      errors.set(`${resp.error}: ${resp.message}`);
+      errors.set("global", `${resp.error}: ${resp.message}`);
       setLoading(false);
       return;
     }
@@ -37,46 +36,50 @@ function SignIn() {
     window.location.href = "/dashboard";
   }
 
-  function onUsernameChange(e: React.FocusEvent<HTMLInputElement, Element>) {
+  function changeDisableState() {
+    setErrorMsg(errors.getCurrent());
+    setDisabled(errors.hasErrors());
+  }
+
+  function validateField(field: string, data: string | null) {
+    errors.remove("global");
+    if (data == null) {
+      errors.remove(field);
+      changeDisableState();
+      return;
+    }
+
+    errors.set(field, data);
+    changeDisableState();
+  }
+
+  function onUsernameChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const newUsername = e.target.value;
-    errors.removeDefault();
-    errors.validate("username", newUsername);
+    validateField("username", validateUsername(newUsername));
     setUsername(newUsername);
   }
 
-  function onPasswordChange(e: React.FocusEvent<HTMLInputElement, Element>) {
+  function onPasswordChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const newPassword = e.target.value;
-    errors.removeDefault();
-    errors.validate("password", newPassword);
+    validateField("password", validatePassword(newPassword));
     setPassword(newPassword);
   }
 
   useEffect(() => {
-    function canBeEnabled() {
-      if (errors.hasErrors()) return false;
-      if (username.length < 3) return false;
-      if (password.length < 3) return false;
-      return true;
-    }
-
-    function changeDisableState() {
-      const allowed = canBeEnabled();
-      setDisabled(!allowed);
-    }
-
-    changeDisableState();
-  }, [errors.errorsRecord, errors, username, password]);
+    errors.set("username", "Username field is empty.");
+    errors.set("password", "Password field is empty.");
+  }, []);
 
   return (
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
       <Text className="font-black text-3xl mb-8 mt-3">Sign In</Text>
       <div className="flex flex-col items-center space-y-3">
-        <Input disabled={loading} placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={onUsernameChange} />
-        <Input disabled={loading} placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={onPasswordChange} type="password" />
+        <Input disabled={loading} placeholder="Username..." value={username} onChange={onUsernameChange} className={itemWidth} />
+        <Input disabled={loading} placeholder="Password..." value={password} onChange={onPasswordChange} className={itemWidth} type="password" />
         <Button style="accent" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>
-      <span className="text-red-500">{errors.getCurrent()}</span>
+      <span className="text-red-500">{errorMsg}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
         <Button disabled={loading} href={GOOGLE_AUTH_URL} style="accent" className={signInStyle}>Sign In With Google</Button>

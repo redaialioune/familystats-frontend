@@ -1,7 +1,7 @@
 import Subtext from "@components/Subtext";
 import type { ModalUseErrorReturnType } from "../../helpers/Error";
 import type { ModalStates, UseModalStateReturnType } from "@modals/State";
-import type { ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
+import type { ModalData, ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
 import Text from "@components/Text";
 import InputElement from "./Input";
 import SliderElement from "./Slider";
@@ -13,6 +13,7 @@ export type ModalElementProps = {
   data: ModalElement;
   id: string;
   type: ModalElementLeaf;
+  modalData: ModalData;
 }
 
 type NodeFunction = ({...props}: ModalElementProps) => React.JSX.Element;
