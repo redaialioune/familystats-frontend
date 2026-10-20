@@ -6,6 +6,7 @@ import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
+import { validateUser } from "@utils/api";
 
 function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
@@ -60,19 +61,8 @@ function Dashboard() {
     console.log(data);
   }
 
-  // TODO: should be a general utility function (also used for sign up and sign in)
-  async function validateUser() {
-    const user = await API.user.get();
-    if (user.status == "error") {
-      window.location.href = "/signin";
-      return;
-    }
-
-    setLoading(false);
-  }
-
   useEffect(() => {
-    void (async() => { await validateUser(); })();
+    void (async() => { await validateUser("error", "/signin", setLoading); })();
     void (async() => { await loadMembers(); })();
   }, []);
 

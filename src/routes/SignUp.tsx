@@ -2,12 +2,14 @@ import { GOOGLE_AUTH_URL } from "@utils/constants";
 import { useEffect, useState } from "react";
 import { validateEmail, validatePassword, validateUsername } from "@utils/validator";
 import { API } from "@api";
+import { validateUser } from "@utils/api";
+import { ErrorManager } from "@helpers/Error";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import { ErrorManager } from "@helpers/Error";
 
 function SignUp() {
+  const [validationLoading, setValidationLoading] = useState(true);
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -79,7 +81,17 @@ function SignUp() {
     errors.set("username", "Username field is empty.");
     errors.set("email", "Email field is empty.");
     errors.set("password", "Password field is empty.");
+
+    void (async() => { await validateUser("ok", "/dashboard", setValidationLoading); })();
   }, []);
+
+  if (validationLoading) {
+    return (
+      <div className="flex pt-10 h-[62vh] justify-center items-center">
+        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
