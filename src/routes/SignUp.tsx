@@ -1,10 +1,11 @@
 import { GOOGLE_AUTH_URL } from "@utils/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { validateEmail, validatePassword, validateUsername } from "@utils/validator";
+import { API } from "@api";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import { API } from "@api";
+import { ErrorManager } from "@helpers/Error";
 
 function SignUp() {
   const [username, setUsername] = useState("");
@@ -12,19 +13,15 @@ function SignUp() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(true);
-  const [error, setError] = useState("");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+  const errors = ErrorManager.getClass("SignUp");
 
   const itemWidth = "w-[86vw] md:w-[43vw]";
   const signUpStyle = `${itemWidth} transition h-10`;
 
-  function reset() {
-    setDisabled(false);
-    setLoading(false);
-  }
-
   async function onSignUpClick() {
-    reset();
-    setError("");
+    setLoading(true);
+    setDisabled(true);
 
     const resp = await API.user.register({
       username: username,
@@ -33,82 +30,68 @@ function SignUp() {
     });
 
     if (resp.status == "error") {
-      reset();
-      setError(`${resp.error}: ${resp.message}`);
+      errors.set("global", `${resp.error}: ${resp.message}`);
+      setErrorMsg(errors.getCurrent());
+      setLoading(false);
       return;
     }
 
     window.location.href = "/dashboard";
   }
 
-  function canBeEnabled(_error: string, _username: string, _email: string, _password: string) {
-    if (_error != "") return false;
-    if (_username.length < 3) return false;
-    if (_email.length < 5) return false;
-    if (_password.length < 3) return false;
-
-    if (!_email.includes("@")) return false;
-    if (!_email.includes(".")) return false;
-    return true;
+  function changeDisableState() {
+    setErrorMsg(errors.getCurrent());
+    setDisabled(errors.hasErrors());
   }
-
-  function changeDisableState(
-    _error: string = error,
-    _username: string = username,
-    _email: string = email,
-    _password: string = password
-  ) {
-    const allowed = canBeEnabled(_error, _username, _email, _password);
-    setDisabled(!allowed);
-  }
-
-  function onUsernameChange(e: React.FocusEvent<HTMLInputElement, Element>) {
-    const newUsername = e.target.value;
-    const newError = checkIssues(username, validateUsername);
-    setUsername(newUsername);
-    setError(newError);
-
-    changeDisableState(newError, newUsername);
-  }
-
-  function onEmailChange(e: React.FocusEvent<HTMLInputElement, Element>) {
-    const newEmail = e.target.value;
-    const newError = checkIssues(newEmail, validateEmail);
-    setEmail(newEmail);
-    setError(newError);
-    
-    changeDisableState(newError, username, newEmail);
-  }
-
-  function onPasswordChange(e: React.FocusEvent<HTMLInputElement, Element>) {
-    const newPassword = e.target.value;
-    const newError = checkIssues(password, validatePassword);
-    setPassword(newPassword);
-    setError(newError);
-
-    changeDisableState(newError, username, email, newPassword);
-  }
-
-  function checkIssues(value: string, fn: (z: string) => string[] | undefined): string {
-    const issues = fn(value);
-    if (issues == null || issues.length == 0) {
-      return "";
+  
+  function validateField(field: string, data: string | null) {
+    errors.remove("global");
+    if (data == null) {
+      errors.remove(field);
+      changeDisableState();
+      return;
     }
 
-    return issues[0];
+    errors.set(field, data);
+    changeDisableState();
   }
+
+  function onUsernameChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    const newUsername = e.target.value;
+    validateField("username", validateUsername(newUsername));
+    setUsername(newUsername);
+  }
+
+  function onEmailChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    const newEmail = e.target.value;
+    validateField("email", validateEmail(newEmail));
+    setEmail(newEmail);
+  }
+
+  function onPasswordChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    const newPassword = e.target.value;
+    validateField("password", validatePassword(newPassword));
+    setPassword(newPassword);
+  }
+
+  useEffect(() => {
+    ErrorManager.reset("SignUp");
+    errors.set("username", "Username field is empty.");
+    errors.set("email", "Email field is empty.");
+    errors.set("password", "Password field is empty.");
+  }, []);
 
   return (
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
       <Text className="font-black text-3xl mb-8 mt-3">Sign Up</Text>
       <div className="flex flex-col items-center space-y-3">
-        <Input disabled={loading} placeholder="Username..." value={username} onChange={(e) => setUsername(e.target.value)} className={itemWidth} onBlur={onUsernameChange} />
-        <Input disabled={loading} placeholder="Email..." value={email} onChange={(e) => setEmail(e.target.value)} className={itemWidth} onBlur={onEmailChange} type="email" />
-        <Input disabled={loading} placeholder="Password..." value={password} onChange={(e) => setPassword(e.target.value)} className={itemWidth} onBlur={onPasswordChange} type="password" />
+        <Input disabled={loading} placeholder="Username..." value={username} onChange={onUsernameChange} className={itemWidth} />
+        <Input disabled={loading} placeholder="Email..." value={email} onChange={onEmailChange} className={itemWidth} type="email" />
+        <Input disabled={loading} placeholder="Password..." value={password} onChange={onPasswordChange} className={itemWidth} type="password" />
         <Button style="accent" className={signUpStyle} disabled={disabled} onClick={onSignUpClick}>Sign Up</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>
       </div>
-      <span className="text-red-500">{error == "" ? "" : `ⓘ ${error}`}</span>
+      <span className="text-red-500">{errorMsg}</span>
       <div className="flex flex-col items-center space-y-5 mt-2">
         <Text className="text-mist-600">— or —</Text>
         <Button disabled={loading} href={GOOGLE_AUTH_URL} style="accent" className={signUpStyle}>Sign Up With Google</Button>

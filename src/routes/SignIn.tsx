@@ -5,7 +5,7 @@ import { API } from "@api";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import { useError } from "@helpers/Error";
+import { ErrorManager } from "@helpers/Error";
 
 function SignIn() {
   const [username, setUsername] = useState("");
@@ -13,7 +13,7 @@ function SignIn() {
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string>("");
-  const errors = useError();
+  const errors = ErrorManager.getClass("SignIn");
   
   const itemWidth = "w-[86vw] md:w-[43vw]";
   const signInStyle = `${itemWidth} transition h-10`;
@@ -29,6 +29,7 @@ function SignIn() {
 
     if (resp.status == "error") {
       errors.set("global", `${resp.error}: ${resp.message}`);
+      setErrorMsg(errors.getCurrent());
       setLoading(false);
       return;
     }
@@ -66,6 +67,7 @@ function SignIn() {
   }
 
   useEffect(() => {
+    ErrorManager.reset("SignIn");
     errors.set("username", "Username field is empty.");
     errors.set("password", "Password field is empty.");
   }, []);

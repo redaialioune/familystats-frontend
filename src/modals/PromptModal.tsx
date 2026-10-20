@@ -3,8 +3,8 @@ import Text from "@components/Text";
 import type { ModalData } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
-import { useError } from "@helpers/Error"
 import { useModalState, type ModalStates } from "./State";
+import { ErrorManager } from "@helpers/Error";
 import Element from "./elements/Element";
 
 export type PromptModalProps = {
@@ -15,7 +15,7 @@ export type PromptModalProps = {
 function PromptModal({ modalData, onClose }: PromptModalProps) {
   const [disabled, setDisabled] = useState(true);
   const states = useModalState();
-  const errors = useError();
+  const errors = ErrorManager.getClass("PromptModal");
   const [errorText, setErrorText] = useState<string>();
 
   function getDisableState(updatedStates: ModalStates): boolean {
@@ -39,6 +39,8 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
       if (e.key != "Escape") return;
       onClose();
     });
+
+    ErrorManager.reset("PromptModal");
   }, [onClose]);
 
   return (

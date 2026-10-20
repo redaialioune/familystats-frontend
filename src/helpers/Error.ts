@@ -1,5 +1,5 @@
 export class ErrorManager {
-  private static globalErrors: Record<string, ErrorManager>;
+  private static globalErrors: Record<string, ErrorManager> = {};
   private errors: Record<string, (string | null)>;
   
   // STATIC METHODS //
@@ -9,6 +9,10 @@ export class ErrorManager {
     }
 
     return this.globalErrors[name];
+  }
+
+  static reset(name: string) {
+    this.getClass(name).errors = {};
   }
 
   // DYNAMIC METHODS //
@@ -27,10 +31,6 @@ export class ErrorManager {
 
   public remove(id: string) {
     this.errors[id] = null;
-  }
-
-  public reset() {
-    this.errors = {};
   }
 
   public removeAll() {
