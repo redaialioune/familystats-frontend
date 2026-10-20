@@ -1,42 +1,45 @@
-export type ModalUseErrorReturnType = {
-  set: (id: string, error: string) => void;
-  remove: (id: string) => void;
-  removeAll: () => void;
-  getCurrent: () => string;
-  hasErrors: () => boolean;
-}
+export class ErrorManager {
+  private static globalErrors: Record<string, ErrorManager>;
+  private errors: Record<string, (string | null)>;
+  
+  // STATIC METHODS //
+  static getClass(name: string): ErrorManager {
+    if (this.globalErrors[name] === undefined) {
+      this.globalErrors[name] = new ErrorManager();
+    }
 
-export function useError(): ModalUseErrorReturnType {
-  const errors: Record<string, (string | null)> = {};
+    return this.globalErrors[name];
+  }
 
-  function getCurrent(): string {
-    const data = Object.values(errors).find(x => x !== null);
+  // DYNAMIC METHODS //
+  public getCurrent(): string {
+    const data = Object.values(this.errors).find(x => x !== null);
     return data ? `ⓘ ${data}` : "";
   }
 
-  function hasErrors(): boolean {
-    return Object.values(errors).some(x => x !== null);
+  public hasErrors(): boolean {
+    return Object.values(this.errors).some(x => x !== null);
   }
   
-  function set(id: string, error: string) {
-    errors[id] = error;
+  public set(id: string, error: string) {
+    this.errors[id] = error;
   }
 
-  function remove(id: string) {
-    errors[id] = null;
+  public remove(id: string) {
+    this.errors[id] = null;
   }
 
-  function removeAll() {
-    for (const key of Object.keys(errors)) {
-      errors[key] = null;
+  public reset() {
+    this.errors = {};
+  }
+
+  public removeAll() {
+    for (const key of Object.keys(this.errors)) {
+      this.errors[key] = null;
     }
   }
 
-  return {
-    set,
-    remove,
-    getCurrent,
-    removeAll,
-    hasErrors
-  };
+  constructor() {
+    this.errors = {};
+  }
 }
