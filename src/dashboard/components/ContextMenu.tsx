@@ -1,6 +1,6 @@
 import type { Member } from "@core/member";
 import type { RemoveMemberFn } from "@dashboard/types";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { API } from "@api";
 import Button from "@components/Button";
 import Text from "@components/Text";
@@ -21,19 +21,22 @@ type ContextMenuButtonProps = ContextMenuProps & {
 
 function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
   const [disabled, setDisabled] = useState(false);
+  const disabledRef = useRef(disabled);
+  disabledRef.current = disabled;
+
+  function handleKeyDown(e: KeyboardEvent) {
+    if (disabledRef.current) return;
+    if (e.key != "Escape") return;
+    onClose();
+  }
 
   useEffect(() => {
-    if (disabled) return;
-    const listener = (e: globalThis.KeyboardEvent) => {
-      if (e.key != "Escape") return;
-      onClose();
-    };
+    if (document.activeElement !== null && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
 
-    document.addEventListener("keydown", listener);
-    return () => {
-      document.removeEventListener("keydown", listener);
-    };
-  }, [onClose, disabled]);
+    document.addEventListener("keydown", handleKeyDown);
+  }, [onClose]);
 
   return (
     <div className="flex flex-col w-100 h-auto p-2 rounded-md bg-neutral space-y-2 outline-1 outline-primary">
