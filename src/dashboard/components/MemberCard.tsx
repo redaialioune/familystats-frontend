@@ -20,8 +20,11 @@ function getAge(born: Date): number {
 }
 
 function getBehaviour(note: number): string {
-  if (note < 5) {
+  if (note < 0) {
     return "Poor";
+  }
+  if (note < 5) {
+    return "Very Bad";
   }
   if (note < 10) {
     return "Bad";

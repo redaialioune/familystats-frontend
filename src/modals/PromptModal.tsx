@@ -2,7 +2,7 @@ import Button from "@components/Button";
 import Text from "@components/Text";
 import type { ModalData } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useModalState, type ModalStates } from "./State";
 import { ErrorManager } from "@helpers/Error";
 import Element from "./elements/Element";
@@ -14,9 +14,14 @@ export type PromptModalProps = {
 
 function PromptModal({ modalData, onClose }: PromptModalProps) {
   const [disabled, setDisabled] = useState(true);
+  const [errorText, setErrorText] = useState<string>();
   const states = useModalState();
   const errors = ErrorManager.getClass("PromptModal");
-  const [errorText, setErrorText] = useState<string>();
+  
+  const disabledRef = useRef(disabled);
+  const statesRef = useRef(states);
+  statesRef.current = states;
+  disabledRef.current = disabled;
 
   function getDisableState(updatedStates: ModalStates): boolean {
     if (states.length(updatedStates) != modalData.content.length) return true;
@@ -30,16 +35,24 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
     setDisabled(shouldDisable);
   }
 
-  function onContinueClick() {
-    onClose(states.data);
+  function handleKeyDown(e: KeyboardEvent) {
+    if (e.key == "Enter" && !disabledRef.current) {
+      onClose(statesRef.current.data);
+      return;
+    }
+
+    if (e.key == "Escape") {
+      onClose();
+      return;
+    }
   }
 
   useEffect(() => {
-    document.addEventListener("keydown", (e) => {
-      if (e.key != "Escape") return;
-      onClose();
-    });
+    if (document.activeElement !== null && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
 
+    document.addEventListener("keydown", handleKeyDown);
     ErrorManager.reset("PromptModal");
   }, [onClose]);
 
@@ -63,7 +76,7 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         <span className="text-red-500 mt-1.5">{errorText}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
-         <Button style="accent" className="w-25 h-10" onClick={onContinueClick} disabled={disabled}>Continue</Button>
+        <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} disabled={disabled}>Continue</Button>
         <Button style="dotted" className="w-25 h-10 scale-95" onClick={() => onClose()}>Cancel</Button>
       </div>
     </div>

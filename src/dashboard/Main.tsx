@@ -7,7 +7,6 @@ import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
 import { validateUser } from "@utils/api";
-import { clamp } from "@utils/general";
 
 function Dashboard() {
   const [loading, setLoading] = useState(true);
@@ -69,11 +68,12 @@ function Dashboard() {
       return;
     }
 
-    const behaviour = clamp(member.behaviour - data.sliders.deduction, 0, 20);
+    // ability to go negative
+    const behaviour = Math.min(member.behaviour - data.sliders.deduction, 20);
     await API.members.patch(member.id, { behaviour_note: behaviour });
     await API.mischief.create(member.id, {
       comment: data.inputs.comment,
-      deduction: behaviour
+      deduction: data.sliders.deduction
     });
 
     updateMember(member.id, "behaviour", behaviour);
@@ -95,7 +95,12 @@ function Dashboard() {
   return (
     <div className="flex flex-wrap gap-4 pt-4 justify-center">
       {members.map((member) => (
-        <MemberCard member={member} onRemove={removeMember} addMischief={addMischief} />
+        <MemberCard
+          key={member.id}
+          member={member}
+          onRemove={removeMember}
+          addMischief={addMischief} 
+        />
       ))}
       <PlusCard onClick={addMember} />
     </div>
