@@ -1,5 +1,6 @@
-export type APIRespOk<T> = T & {
+export type APIRespOk<T> = {
   status: "ok";
+  data: T;
 };
 
 export type APIRespError = {

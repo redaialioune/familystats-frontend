@@ -1,7 +1,7 @@
 import type { MemberPostBody } from "@core/body";
 import type { Member } from "@core/member";
+import type {APIResponse } from "@core/response";
 import { APIFetch } from "./fetch";
-import type { APIResponse } from "@core/response";
 
 export class MemberAPI {
   private convert(data: RecvAPIMember): Member {
@@ -13,22 +13,22 @@ export class MemberAPI {
   }
 
   public async create(data: MemberPostBody): Promise<Member> {
-    const resp: RecvAPIMember = await APIFetch.fetchStrict("POST", "/member", data);
-    return this.convert(resp);
+    const resp = await APIFetch.fetchStrict<RecvAPIMember>("POST", "/member", data);
+    return this.convert(resp.data);
   }
 
-  public async delete(id: number): Promise<APIResponse<void>> {
+  public async delete(id: number): Promise<APIResponse<any>> {
     return APIFetch.fetchStrict("DELETE", `/member/${id}`);
   }
 
   public async getAll(): Promise<Member[]> {
-    const resp: RecvAPIMember[] = await APIFetch.fetchStrict("GET", "/member/all");
-    const data: Member[] = [];
-    for (const member of resp) {
-      data.push(this.convert(member));
+    const resp = await APIFetch.fetchStrict<RecvAPIMember[]>("GET", "/member/all");
+    const members: Member[] = [];
+    for (const member of resp.data) {
+      members.push(this.convert(member));
     }
 
-    return data;
+    return members;
   }
 }
 

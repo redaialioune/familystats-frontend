@@ -4,14 +4,17 @@ import type { User } from "@core/user";
 import { APIFetch } from "./fetch";
 
 export class UserAPI {
-  private convert(data: APIResponse<RecvAPIUser>): APIResponse<User> {
-    if (data.status == "error") {
-      return data;
+  private convert(resp: APIResponse<RecvAPIUser>): APIResponse<User> {
+    if (resp.status == "error") {
+      return resp;
     }
 
     return {
-      ...data,
-      createdAt: new Date(data.createdAt)
+      status: "ok",
+      data: {
+        ...resp.data,
+        createdAt: new Date(resp.data.createdAt)
+      }
     };
   }
 
