@@ -5,6 +5,7 @@ import { API } from "@api";
 import Button from "@components/Button";
 import Text from "@components/Text";
 import EditIcon from "@dashboard/icons/EditIcon";
+import DeleteIcon from "@dashboard/icons/DeleteIcon";
 
 type ActionType = "Edit" | "Delete";
 type ContextMenuProps = {
@@ -54,6 +55,24 @@ function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
 function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: ContextMenuButtonProps) {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function getColor(): string {
+    if (action == "Edit") {
+      return "dark:text-white text-dark";
+    }
+
+    return "text-red-500";
+  }
+
+  function getIcon(): React.JSX.Element {
+    if (action == "Edit") {
+      return (<EditIcon className={getColor()} />)
+    }
+
+    return (
+      <DeleteIcon className={getColor()} />
+    )
+  }
   
   async function contextClick() {
     if (action == "Edit") {
@@ -67,14 +86,12 @@ function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: C
 
     const resp = await API.members.delete(member.id);
     if (resp.status == "error") {
-      console.log("wtf");
       setLoading(false);
       setDisabled(false);
       setError(`${resp.error}: ${resp.message}`);
       return;
     }
 
-    console.log("success???? REMOVE PLEASE");
     onRemove(member.id);
     setLoading(false);
     setDisabled(false);
@@ -83,9 +100,9 @@ function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: C
 
   return (
     <div className="flex flex-col space-y-2">
-      <Button onClick={contextClick} className="w-full flex flex-row bg-background rounded-md p-2 outline-1 outline-primary">
-        <EditIcon />
-        <Text>{action}</Text>
+      <Button onClick={contextClick} className="w-full flex flex-row bg-background rounded-md p-2 outline-1 outline-primary items-center space-x-1">
+        {getIcon()}
+        <p className={getColor()}>{action}</p>
       </Button>
       <div className="flex flex-col items-center">
         <Text>{loading ? "Loading..." : ""}</Text>
