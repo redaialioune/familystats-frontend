@@ -10,9 +10,10 @@ import { validateUser } from "@utils/api";
 import { clamp } from "@utils/general";
 
 function Dashboard() {
-  const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
-
+  
+  // Member //
+  const [members, setMembers] = useState<Member[]>([]);
   async function addMember() {
     const options = new ModalBuilder("Add Member")
       .addTextInput("first", "The first name of the family member", "First Name", /^[A-Z][a-zA-Z]+$/)
@@ -48,6 +49,7 @@ function Dashboard() {
     setMembers(mem => mem.toSpliced(member, 1));
   }
 
+  // Mischief //
   async function addMischief(member: Member) {
     const options = new ModalBuilder("Add Mischief")
       .addTextInput("comment", "The comment of the mischief done", "Comment...")
@@ -60,6 +62,10 @@ function Dashboard() {
 
     const behaviour = clamp(member.behaviour - data.sliders.deduction, 0, 20);
     await API.members.patch(member.id, { behaviour_note: behaviour });
+    await API.mischief.create(member.id, {
+      comment: data.inputs.comment,
+      deduction: behaviour
+    });
   }
 
   useEffect(() => {

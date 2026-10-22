@@ -1,15 +1,11 @@
-export type APIBody = 
-  MemberPostBody | 
-  UserLoginBody  | 
+export type APIBody =
+  UserLoginBody |
   UserRegisterBody |
-  MemberPatchBody
+  MemberPostBody |
+  MemberPatchBody |
+  MischiefPostBody
 
-export interface MemberPostBody {
-  firstName: string;
-  familyName: string;
-  born: Date;
-}
-
+// User //
 export interface UserLoginBody {
   username: string;
   password: string
@@ -21,6 +17,19 @@ export interface UserRegisterBody {
   password: string;
 }
 
+// Member //
+export interface MemberPostBody {
+  firstName: string;
+  familyName: string;
+  born: Date;
+}
+
 export interface MemberPatchBody {
   behaviour_note: number;
+}
+
+// Mischief //
+export interface MischiefPostBody {
+  comment: string;
+  deduction: number;
 }
