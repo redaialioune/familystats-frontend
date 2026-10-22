@@ -18,6 +18,8 @@ function Slider({ max, min, onChange }: SliderProps) {
   const [fillWidth, setFillWidth] = useState(1.2);
   const container: React.RefObject<HTMLDivElement | null> = useRef(null);
 
+  // TODO: add a way to also use an input field instead of a slider when inputing
+  // mischief deduction
   function changeValue(percentage: number) {
     const clamped = clamp(percentage, 0, 100);
     const newValue = (clamped / 100) * max;
@@ -38,7 +40,7 @@ function Slider({ max, min, onChange }: SliderProps) {
   return (
     <div className="flex flex-col">
       <div>
-        <Subtext>Value: {Math.ceil(value)}</Subtext>
+        <Subtext>Value: {Math.round(value * 100) / 100}</Subtext>
       </div>
       <div ref={container} className="w-full h-2 bg-background rounded-lg">
         <div style={{ width: `${fillWidth}%` }} className="flex justify-end items-center h-full bg-black dark:bg-white rounded-lg">
