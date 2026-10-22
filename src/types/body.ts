@@ -1,7 +1,8 @@
 export type APIBody = 
   MemberPostBody | 
   UserLoginBody  | 
-  UserRegisterBody
+  UserRegisterBody |
+  MemberPatchBody
 
 export interface MemberPostBody {
   firstName: string;
@@ -18,4 +19,8 @@ export interface UserRegisterBody {
   username: string;
   email: string;
   password: string;
+}
+
+export interface MemberPatchBody {
+  behaviour_note: number;
 }

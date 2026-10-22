@@ -39,7 +39,7 @@ function getBehaviour(note: number): string {
 type MemberCardProps = {
   member: Member,
   onRemove: RemoveMemberFn,
-  addMischief: () => void 
+  addMischief: (member: Member) => void 
 }
 
 function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
@@ -52,8 +52,8 @@ function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
       <Subtext>Age: {getAge(member.born)}</Subtext>
       <Subtext>Born: {prettifyDate(member.born)}</Subtext>
       <Subtext>Behaviour: {getBehaviour(member.behaviour)}</Subtext>
-      <Text className="pt-2">Behaviour Note: {member.behaviour}/20</Text>
-      <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg" onClick={addMischief}>+ Add Mischief</Button>
+      <Text className="pt-2">Behaviour Note: {Math.round(member.behaviour * 100) / 100}/20</Text>
+      <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg" onClick={() => addMischief(member)}>+ Add Mischief</Button>
     </Card>
   );
 }

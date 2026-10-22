@@ -1,16 +1,13 @@
 import { useRef, useState } from "react";
 import Button from "./Button";
 import Subtext from "@components/Subtext";
+import { clamp } from "@utils/general";
 
 type SliderProps = {
   max: number;
   min: number;
   onChange: (value: number) => void;
 };
-
-function clamp(value: number, min: number, max: number) {
-  return Math.min(Math.max(value, min), max);
-}
 
 // TODO: use twMerge for classNames
 function Slider({ max, min, onChange }: SliderProps) {

@@ -1,4 +1,4 @@
-import type { MemberPostBody } from "@core/body";
+import type { MemberPatchBody, MemberPostBody } from "@core/body";
 import type { Member } from "@core/member";
 import type {APIResponse } from "@core/response";
 import { APIFetch } from "./fetch";
@@ -19,6 +19,10 @@ export class MemberAPI {
 
   public async delete(id: number): Promise<APIResponse<any>> {
     return APIFetch.fetchStrict("DELETE", `/member/${id}`);
+  }
+
+  public async patch(id: number, data: MemberPatchBody): Promise<APIResponse<any>> {
+    return APIFetch.fetchStrict("PATCH", `/member/${id}`, data);
   }
 
   public async getAll(): Promise<Member[]> {

@@ -7,6 +7,7 @@ import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
 import { validateUser } from "@utils/api";
+import { clamp } from "@utils/general";
 
 function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
@@ -47,7 +48,7 @@ function Dashboard() {
     setMembers(mem => mem.toSpliced(member, 1));
   }
 
-  async function addMischief() {
+  async function addMischief(member: Member) {
     const options = new ModalBuilder("Add Mischief")
       .addTextInput("comment", "The comment of the mischief done", "Comment...")
       .addSlider("deduction", "The amount subtracted from the note", "Deduction", 1, 10);
@@ -57,7 +58,8 @@ function Dashboard() {
       return;
     }
 
-    console.log(data);
+    const behaviour = clamp(member.behaviour - data.sliders.deduction, 0, 20);
+    await API.members.patch(member.id, { behaviour_note: behaviour });
   }
 
   useEffect(() => {
