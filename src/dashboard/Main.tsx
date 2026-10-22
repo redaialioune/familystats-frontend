@@ -11,7 +11,7 @@ import { clamp } from "@utils/general";
 
 function Dashboard() {
   const [loading, setLoading] = useState(true);
-  
+
   // Member //
   const [members, setMembers] = useState<Member[]>([]);
   async function addMember() {
@@ -43,10 +43,19 @@ function Dashboard() {
     setMembers(members);
   }
 
-  function onRemoveMember(id: number) {
-    const member = members.findIndex(x => x.id == id);
-    if (member <= -1) return;
-    setMembers(mem => mem.toSpliced(member, 1));
+  async function updateMember<T extends keyof Member>(memberId: number, prop: T, data: Member[T]) {
+    setMembers(prev => prev.map(x => {
+      if (x.id == memberId)
+        return { ...x, [prop]: data };
+
+      return x;
+    }));
+  }
+
+  function removeMember(memberId: number) {
+    const arrayId = members.findIndex(x => x.id == memberId);
+    if (arrayId <= -1) return;
+    setMembers(mem => mem.toSpliced(arrayId, 1));
   }
 
   // Mischief //
@@ -66,6 +75,8 @@ function Dashboard() {
       comment: data.inputs.comment,
       deduction: behaviour
     });
+
+    updateMember(member.id, "behaviour", behaviour);
   }
 
   useEffect(() => {
@@ -84,7 +95,7 @@ function Dashboard() {
   return (
     <div className="flex flex-wrap gap-4 pt-4 justify-center">
       {members.map((member) => (
-        <MemberCard member={member} onRemove={onRemoveMember} addMischief={addMischief} />
+        <MemberCard member={member} onRemove={removeMember} addMischief={addMischief} />
       ))}
       <PlusCard onClick={addMember} />
     </div>
