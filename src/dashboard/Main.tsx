@@ -7,6 +7,7 @@ import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
 import { validateUser } from "@utils/api";
+import { clamp, toNumber } from "@utils/general";
 
 function Dashboard() {
   const [loading, setLoading] = useState(true);
@@ -61,19 +62,24 @@ function Dashboard() {
   async function addMischief(member: Member) {
     const options = new ModalBuilder("Add Mischief")
       .addTextInput("comment", "The comment of the mischief done", "Comment...")
-      .addSlider("deduction", "The amount subtracted from the note", "Deduction", 1, 20);
+      .addNumberInput("deduction", "The amount subtracted from the note");
     
     const data = await PromptModal.show(options.get());
     if (data == undefined) {
       return;
     }
 
-    // ability to go negative
-    const behaviour = Math.min(member.behaviour - data.sliders.deduction, 20);
+    const deductionNum = toNumber(data.inputs.deduction);
+    if (deductionNum === undefined) {
+      return;
+    }
+
+    const deduction = clamp(deductionNum, 0, 20);
+    const behaviour = Math.min(member.behaviour - deduction, 20);
     await API.members.patch(member.id, { behaviour_note: behaviour });
     await API.mischief.create(member.id, {
       comment: data.inputs.comment,
-      deduction: data.sliders.deduction
+      deduction: deduction
     });
 
     updateMember(member.id, "behaviour", behaviour);

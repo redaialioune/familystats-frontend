@@ -3,8 +3,11 @@ export function clamp(value: number, min: number, max: number) {
 }
 
 export function toNumber(from: string): number | undefined {
-  const parsed = Number.parseInt(from, 10);
-  if (Number.isNaN(parsed) || String(parsed) !== from.trim()) {
+  const trimmed = from.trim();
+  if (trimmed === "") return undefined;
+
+  const parsed = Number(trimmed);
+  if (Number.isNaN(parsed) || String(parsed) !== trimmed) {
     return undefined;
   }
 

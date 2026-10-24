@@ -68,6 +68,18 @@ export class ModalBuilder {
       placeholder: `${placeholder}...`,
       regex: regexp
     });
+    
+    return this;
+  }
+
+  public addNumberInput(id: string, description: string): ModalBuilder {
+    this.data.content.push({
+      type: "input",
+      description: description,
+      id: id,
+      input: "number"
+    })
+
     return this;
   }
 
@@ -78,6 +90,7 @@ export class ModalBuilder {
       id: id,
       input: "date",
     });
+
     return this;
   }
 
@@ -90,6 +103,7 @@ export class ModalBuilder {
       min: min,
       max: max
     });
+
     return this;
   }
   //        //
