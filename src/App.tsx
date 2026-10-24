@@ -12,6 +12,11 @@ import MischiefPage from "@dashboard/MischiefPage"
 
 function App() {
   useEffect(() => {
+    if (localStorage.getItem("theme") === null) {
+      const preferDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      localStorage.setItem("theme", preferDark ? "dark" : "light");
+    }
+
     document.body.classList.add("transition-colors", "duration-200");
   }, []);
 
