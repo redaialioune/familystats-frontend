@@ -5,6 +5,7 @@ import Text from "@components/Text";
 import Subtext from "@components/Subtext";
 import Button from "@components/Button";
 import EllipsisButton from "./EllipsisButton";
+import { roundNum } from "@utils/general";
 
 // DD/MM/YY
 function prettifyDate(date: Date): string {
@@ -55,7 +56,7 @@ function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
       <Subtext>Age: {getAge(member.born)}</Subtext>
       <Subtext>Born: {prettifyDate(member.born)}</Subtext>
       <Subtext>Behaviour: {getBehaviour(member.behaviour)}</Subtext>
-      <Text className="pt-2">Behaviour Note: {Math.round(member.behaviour * 100) / 100}/20</Text>
+      <Text className="pt-2">Behaviour Note: {roundNum(member.behaviour)}/20</Text>
       <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg" onClick={() => addMischief(member)}>+ Add Mischief</Button>
     </Card>
   );

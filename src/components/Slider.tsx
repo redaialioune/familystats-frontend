@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import Button from "./Button";
 import Subtext from "@components/Subtext";
-import { clamp } from "@utils/general";
+import { clamp, roundNum } from "@utils/general";
 
 type SliderProps = {
   max: number;
@@ -37,7 +37,7 @@ function Slider({ max, min, onChange }: SliderProps) {
   return (
     <div className="flex flex-col">
       <div>
-        <Subtext>Value: {Math.round(value * 100) / 100}</Subtext>
+        <Subtext>Value: {roundNum(value)}</Subtext>
       </div>
       <div ref={container} className="w-full h-2 bg-background rounded-lg">
         <div style={{ width: `${fillWidth}%` }} className="flex justify-end items-center h-full bg-black dark:bg-white rounded-lg">
