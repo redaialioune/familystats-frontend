@@ -53,11 +53,11 @@ function MischiefCard({ mischief }: MischiefCardProps) {
 			</div>
 			<div className="mt-3 flex flex-row space-x-2">
 				<Button style="accent" className="h-9 w-auto flex flex-row p-1 pr-2 items-center">
-					<EditIcon className="" />
+					<EditIcon />
 					<Text className="">Edit</Text>
 				</Button>
-				<Button style="accent" className="h-[2.30rem] w-auto flex flex-row p-1 pr-2 items-center bg-red-700">
-					<DeleteIcon className="" />
+				<Button style="accent" className="h-[2.27rem] w-auto flex flex-row p-1 pr-2 items-center">
+					<DeleteIcon />
 					<Text>Delete</Text>
 				</Button>
 			</div>
