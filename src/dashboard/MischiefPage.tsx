@@ -1,6 +1,7 @@
 import { API } from "@api";
 import Text from "@components/Text";
 import type { Mischief } from "@core/mischief";
+import NotFound from "@routes/NotFound";
 import { roundNum, toNumber } from "@utils/general";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -9,27 +10,37 @@ function MischiefPage() {
   const { id } = useParams();
   const [mischiefs, setMischiefs] = useState<Mischief[]>();
   const [loading, setLoading] = useState<boolean>(true);
+  const [notFound, setNotFound] = useState<boolean>(false);
 
   async function loadMischiefs() {
     if (id === undefined) {
-      window.location.href = "/signin";
+      setNotFound(true);
       return;
     }
 
     const memberId = toNumber(id);
     if (memberId === undefined) {
-      window.location.href = "/signin";
+      setNotFound(true);
       return;
     }
 
     const resp = await API.mischief.getAll(memberId);
-    setMischiefs(resp);
+    if (resp.status == "error") {
+      setNotFound(true);
+      return;
+    }
+
+    setMischiefs(resp.data);
     setLoading(false);
   }
 
   useEffect(() => {
     void (async() => { await loadMischiefs(); })();
   });
+
+  if (notFound) {
+    return (<NotFound />);
+  }
 
   // TODO: show a skeleton instead when loading
   if (loading) {

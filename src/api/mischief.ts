@@ -11,14 +11,18 @@ export class MischiefAPI {
     };
   }
 
-  public async getAll(memberId: number): Promise<Mischief[]> {
-    const resp = await APIFetch.fetchStrict<RecvAPIMischief[]>("GET", `/mischief/${memberId}`);
+  public async getAll(memberId: number): Promise<APIResponse<Mischief[]>> {
+    const resp = await APIFetch.fetch<RecvAPIMischief[]>("GET", `/mischief/${memberId}`);
+    if (resp.status == "error") {
+      return resp;
+    }
+
     const res: Mischief[] = [];
     for (const element of resp.data) {
       res.push(this.convert(element));
     }
 
-    return res;
+    return { status: "ok", data: res };
   }
 
 	public async create(memberId: number, data: MischiefPostBody): Promise<APIResponse<any>> {
