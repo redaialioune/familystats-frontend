@@ -55,7 +55,7 @@ function MischiefPage() {
   return (
     <div className="flex flex-col space-y-3 pt-3 pl-3 w-full">
       {mischiefs.map(mischief => (
-        <MischiefCard mischief={mischief} />
+        <MischiefCard key={mischief.id} mischief={mischief} />
       ))}
     </div>
   )
