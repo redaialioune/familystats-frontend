@@ -4,7 +4,7 @@
 
 @theme {
   --color-neutral: #ffffff;
-  --color-accent: var(--color-emerald-500);
+  --color-accent: var(--color-purple-600);
   
   --color-background: #ffffff; /*background of inputs etc.*/
   --color-background-disabled: #f8f8f8;
@@ -15,7 +15,7 @@
 
 .dark {
   --color-neutral: #171717;
-  --color-accent: var(--color-emerald-500);
+  --color-accent: var(--color-purple-900);
 
   --color-background: #282828;
   --color-background-disabled: #191919: 
