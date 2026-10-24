@@ -27,7 +27,7 @@ export class APIFetch {
   public static async fetchStrict<T>(method: Method, route: string, data?: APIBody): Promise<APIRespOk<T>> {
     const resp = await APIFetch.fetch<T>(method, route, data);
     if (resp.status == "error") { 
-      throw new Error(`${resp.error}: ${resp.message}`);
+      throw new Error(`[fetchStrict] expected "success" status got "error" instead, info will be down below:\nerror type: ${resp.error}\nerror message: ${resp.message}`);
     }
 
     return resp;

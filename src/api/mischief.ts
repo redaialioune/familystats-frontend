@@ -1,9 +1,29 @@
 import type { MischiefPostBody } from "@core/body";
 import type { APIResponse } from "@core/response";
+import type { Mischief } from "@core/mischief";
 import { APIFetch } from "./fetch";
 
 export class MischiefAPI {
+  private convert(data: RecvAPIMischief): Mischief {
+    return {
+      ...data,
+      createdAt: new Date(data.createdAt)
+    };
+  }
+
+  public async getAll(memberId: number): Promise<Mischief[]> {
+    const resp = await APIFetch.fetchStrict<RecvAPIMischief[]>("GET", `/mischief/${memberId}`);
+    const res: Mischief[] = [];
+    for (const element of resp.data) {
+      res.push(this.convert(element));
+    }
+
+    return res;
+  }
+
 	public async create(memberId: number, data: MischiefPostBody): Promise<APIResponse<any>> {
 		return APIFetch.fetchStrict("POST", `/mischief/${memberId}`, data);
 	}
 }
+
+export type RecvAPIMischief = Omit<Mischief, "createdAt"> & { createdAt: string };
