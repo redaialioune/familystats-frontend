@@ -1,8 +1,9 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { twMerge } from "tailwind-merge";
 
-function Text({ children, className }: ComponentPropsWithoutRef<"span">) {
+function Text({ children, className }: ComponentPropsWithoutRef<"p">) {
   return (
-    <span className={`text-black dark:text-white ${className}`}>{children}</span>
+    <span className={twMerge("text-black dark:text-white", className)}>{children}</span>
   );
 };
 

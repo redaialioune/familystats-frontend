@@ -48,7 +48,7 @@ type MemberCardProps = {
 
 function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
   return (
-    <Card key={member.id} className="flex flex-col pt-2 pl-3 pr-3">
+    <Card key={member.id} className="flex flex-col pt-2 pl-3 pr-3 w-52 md:w-80">
       <div className="flex flex-row justify-between">
         <Text className="text-xl font-bold text-black dark:text-white self-center md:self-start max-w-full inline-block truncate">{member.firstName} {member.familyName}</Text>
         <EllipsisButton member={member} onRemove={onRemove} />

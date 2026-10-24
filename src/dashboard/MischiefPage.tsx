@@ -1,14 +1,15 @@
-import { API } from "@api";
-import Text from "@components/Text";
 import type { Mischief } from "@core/mischief";
-import NotFound from "@routes/NotFound";
-import { roundNum, toNumber } from "@utils/general";
+import { API } from "@api";
+import { toNumber } from "@utils/general";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Text from "@components/Text";
+import NotFound from "@routes/NotFound";
+import MischiefCard from "@components/MischiefCard";
 
 function MischiefPage() {
   const { id } = useParams();
-  const [mischiefs, setMischiefs] = useState<Mischief[]>();
+  const [mischiefs, setMischiefs] = useState<Mischief[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [notFound, setNotFound] = useState<boolean>(false);
 
@@ -52,20 +53,10 @@ function MischiefPage() {
   }
 
   return (
-    <div>
-      <Text>Member ID: {id}</Text>
-      <br></br>
-      <Text>Mischiefs:</Text>
-      <br></br>
-      {mischiefs?.map(x => (<div>
-        <Text>Mischief Id: {x.id}</Text>
-        <br></br>
-        <Text>Comment: {x.comment}</Text>
-        <br></br>
-        <Text>Deduction: {roundNum(x.deduction)}</Text>
-        <br></br>
-        <br></br>
-      </div>))}
+    <div className="flex flex-col space-y-3 pt-3 pl-3 w-full">
+      {mischiefs.map(mischief => (
+        <MischiefCard mischief={mischief} />
+      ))}
     </div>
   )
 }

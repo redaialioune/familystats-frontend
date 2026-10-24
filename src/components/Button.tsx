@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { twMerge } from "tailwind-merge";
 
 type ButtonStyle = "accent" | "dotted";
 type ButtonProps = ComponentPropsWithoutRef<"button"> & {
@@ -30,7 +31,7 @@ function getStyle(style?: ButtonStyle): string {
 function Button({ children, className, href, style, ...props }: ButtonProps) {
   const styleClass = getStyle(style);
   return (
-    <button onClick={(e) => props.onClick?.(e) ?? buttonHrefClick(href)} className={`${styleClass} ${className}`} {...props}>{children}</button>
+    <button onClick={(e) => props.onClick?.(e) ?? buttonHrefClick(href)} className={twMerge(styleClass, className)} {...props}>{children}</button>
   );
 };
 
