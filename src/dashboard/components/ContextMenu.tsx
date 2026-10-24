@@ -6,8 +6,9 @@ import Button from "@components/Button";
 import Text from "@components/Text";
 import EditIcon from "@dashboard/icons/EditIcon";
 import DeleteIcon from "@dashboard/icons/DeleteIcon";
+import EyeIcon from "@dashboard/icons/EyeIcon";
 
-type ActionType = "Edit" | "Delete";
+type ActionType = "Edit" | "Delete" | "View Mischiefs";
 type ContextMenuProps = {
   onClose: () => void,
   member: Member,
@@ -49,6 +50,7 @@ function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
       </div>
       <div className="flex flex-col w-full">
         <ContextMenuButton action="Edit" onClose={onClose} onRemove={onRemove} setDisabled={setDisabled} member={member} />
+        <ContextMenuButton action="View Mischiefs" onClose={onClose} onRemove={onRemove} setDisabled={setDisabled} member={member} />
         <ContextMenuButton action="Delete" onClose={onClose} onRemove={onRemove} setDisabled={setDisabled} member={member} />
       </div>
     </div>
@@ -60,27 +62,36 @@ function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: C
   const [loading, setLoading] = useState(false);
 
   function getColor(): string {
-    if (action == "Edit") {
-      return "dark:text-white text-dark";
+    if (action == "Delete") {
+      return "text-red-500";
     }
-
-    return "text-red-500";
+    
+    return "dark:text-white text-dark";
   }
 
   function getIcon(): React.JSX.Element {
-    if (action == "Edit") {
-      return (<EditIcon className={getColor()} />)
+    switch (action) {
+      case "Edit":
+        return (<EditIcon className={getColor()} />)
+      case "Delete":
+        return (<DeleteIcon className={getColor()} />)
+      case "View Mischiefs":
+        return (<EyeIcon className={getColor()} />)
+      default:
+        throw new Error("[DEV]: unknown action.");        
     }
-
-    return (
-      <DeleteIcon className={getColor()} />
-    )
   }
   
   async function contextClick() {
     if (action == "Edit") {
       onClose();
       document.location.href = `/dashboard/${member.id}/settings`;
+      return;
+    }
+
+    if (action == "View Mischiefs") {
+      onClose();
+      document.location.href = `/dashboard/${member.id}/mischiefs`;
       return;
     }
 
