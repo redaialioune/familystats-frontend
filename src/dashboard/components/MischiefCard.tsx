@@ -15,8 +15,8 @@ type MischiefCardProps = {
 function MischiefCard({ mischief, deleteMischief }: MischiefCardProps) {
   async function editMischief() {
     const modal = new ModalBuilder("Edit Mischief")
-      .addTextInput("comment", "Comment", "Comment...", mischief.comment)
-      .addNumberInput("deduction", "Deduction", mischief.deduction);
+      .addTextInput("comment", "Comment", "Comment", undefined, mischief.comment)
+      .addNumberInput("deduction", "Deduction", "Deduction", mischief.deduction);
     
     const data = await PromptModal.show(modal.get());
     if (data === undefined) {

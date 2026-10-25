@@ -87,6 +87,9 @@ function show(modalData: ModalData, resolve: (value?: ModalStates) => void) {
   const container = document.body.appendChild(document.createElement("div"));
   const root = createRoot(container);
   const onClose = (values?: ModalStates) => {
+    // i don't know why but this makes it work for some reason
+    // oh well if it works it works
+    ErrorManager.reset("PromptModal");
     root.unmount();
     container.remove();
     resolve(values);

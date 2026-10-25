@@ -60,27 +60,28 @@ export class ModalBuilder {
   private data: ModalData;
 
   // CONTENT //
-  public addTextInput(id: string, description: string, placeholder: string, defaultValue?: string, regexp?: RegExp): ModalBuilder {
+  public addTextInput(id: string, description: string, placeholder: string, regexp?: RegExp, defaultValue?: string): ModalBuilder {
     this.data.content.push({
       id: id,
+      type: "input",
+      input: "text",
       description: description,
       placeholder: `${placeholder}...`,
       defaultValue: defaultValue,
-      type: "input",
-      input: "text",
       regex: regexp
     });
     
     return this;
   }
 
-  public addNumberInput(id: string, description: string, defaultValue?: number): ModalBuilder {
+  public addNumberInput(id: string, description: string, placeholder?: string, defaultValue?: number): ModalBuilder {
     this.data.content.push({
       id: id,
-      defaultValue: defaultValue?.toString(),
-      description: description,
       type: "input",
-      input: "number"
+      input: "number",
+      description: description,
+      placeholder: `${placeholder}...`,
+      defaultValue: defaultValue?.toString(),
     })
 
     return this;
@@ -88,9 +89,9 @@ export class ModalBuilder {
 
   public addDateInput(id: string, description: string): ModalBuilder {
     this.data.content.push({
-      type: "input",
-      description: description,
       id: id,
+      description: description,
+      type: "input",
       input: "date",
     });
 

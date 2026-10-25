@@ -62,7 +62,7 @@ function Dashboard() {
   async function addMischief(member: Member) {
     const options = new ModalBuilder("Add Mischief")
       .addTextInput("comment", "The comment of the mischief done", "Comment...")
-      .addNumberInput("deduction", "The amount subtracted from the note");
+      .addNumberInput("deduction", "The amount subtracted from the note", "Deduction");
     
     const data = await PromptModal.show(options.get());
     if (data == undefined) {
