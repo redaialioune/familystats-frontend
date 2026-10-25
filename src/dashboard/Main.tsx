@@ -2,12 +2,12 @@ import type { Member } from "@core/member";
 import { useEffect, useState } from "react";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import { API } from "@api";
+import { toNumber } from "@utils/general";
+import { validateUser } from "@utils/api";
 import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
-import { validateUser } from "@utils/api";
-import { clamp, toNumber } from "@utils/general";
 
 function Dashboard() {
   const [loading, setLoading] = useState(true);
@@ -74,7 +74,7 @@ function Dashboard() {
       return;
     }
 
-    const deduction = clamp(deductionNum, 0, 20);
+    const deduction = Math.max(0, deductionNum);
     await API.members.patch(member.id, { deduction });
     await API.mischief.create(member.id, {
       comment: data.inputs.comment,

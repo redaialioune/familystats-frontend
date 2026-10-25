@@ -19,6 +19,9 @@ function MischiefPage() {
     setMischiefs(mischief => mischief.toSpliced(arrayId, 1));
     
     await API.mischief.delete(data.memberId, data.id);
+    await API.members.patch(data.memberId, {
+      deduction: -data.deduction
+    });
   }
 
   async function loadMischiefs() {
