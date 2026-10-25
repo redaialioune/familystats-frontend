@@ -17,7 +17,9 @@ function App() {
       localStorage.setItem("theme", preferDark ? "dark" : "light");
     }
 
-    document.body.classList.add("transition-colors", "duration-200");
+    setTimeout(() => {
+      document.body.classList.add("transition-colors", "duration-100");
+    }, 1)
   }, []);
 
   return (
