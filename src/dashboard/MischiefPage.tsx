@@ -37,7 +37,7 @@ function MischiefPage() {
 
   useEffect(() => {
     void (async() => { await loadMischiefs(); })();
-  });
+  }, []);
 
   if (notFound) {
     return (<NotFound />);
