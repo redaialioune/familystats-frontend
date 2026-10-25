@@ -3,7 +3,8 @@ export type APIBody =
   UserRegisterBody |
   MemberPostBody |
   MemberPatchBody |
-  MischiefPostBody
+  MischiefPostBody |
+  MischiefPatchBody
 
 // User //
 export interface UserLoginBody {
@@ -30,6 +31,11 @@ export interface MemberPatchBody {
 
 // Mischief //
 export interface MischiefPostBody {
+  comment: string;
+  deduction: number;
+}
+
+export interface MischiefPatchBody {
   comment: string;
   deduction: number;
 }

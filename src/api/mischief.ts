@@ -1,4 +1,4 @@
-import type { MischiefPostBody } from "@core/body";
+import type { MischiefPatchBody, MischiefPostBody } from "@core/body";
 import type { APIResponse } from "@core/response";
 import type { Mischief } from "@core/mischief";
 import { APIFetch } from "./fetch";
@@ -27,6 +27,10 @@ export class MischiefAPI {
   
   public async delete(memberId: number, mischiefId: number): Promise<APIResponse<unknown>> {
     return APIFetch.fetchStrict("DELETE", `/mischief/${memberId}/${mischiefId}`);
+  }
+
+  public async patch(memberId: number, mischiefId: number, data: MischiefPatchBody): Promise<APIResponse<unknown>> {
+    return APIFetch.fetchStrict("PATCH", `/mischief/${memberId}/${mischiefId}`, data);
   }
 
 	public async create(memberId: number, data: MischiefPostBody): Promise<APIResponse<unknown>> {

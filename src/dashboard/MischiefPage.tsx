@@ -3,9 +3,11 @@ import { API } from "@api";
 import { toNumber } from "@utils/general";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { ModalBuilder } from "@modals/ModalBuilder";
 import Text from "@components/Text";
 import NotFound from "@routes/NotFound";
 import MischiefCard from "@components/MischiefCard";
+import PromptModal from "@modals/PromptModal";
 
 function MischiefPage() {
   const { id } = useParams();
@@ -13,14 +15,39 @@ function MischiefPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [notFound, setNotFound] = useState<boolean>(false);
 
-  async function deleteMischief(data: Mischief) {
-    const arrayId = mischiefs.findIndex(x => x.id == data.id);
+  async function deleteMischief(mischief: Mischief) {
+    const arrayId = mischiefs.findIndex(x => x.id == mischief.id);
     if (arrayId <= -1) return;
-    setMischiefs(mischief => mischief.toSpliced(arrayId, 1));
+    setMischiefs(m => m.toSpliced(arrayId, 1));
     
-    await API.mischief.delete(data.memberId, data.id);
-    await API.members.patch(data.memberId, {
-      deduction: -data.deduction
+    await API.mischief.delete(mischief.memberId, mischief.id);
+    await API.members.patch(mischief.memberId, {
+      deduction: -mischief.deduction
+    });
+  }
+
+  async function editMischief(mischief: Mischief) {
+    const modal = new ModalBuilder("Edit Mischief")
+      .addTextInput("comment", "Comment", "Comment", undefined, mischief.comment)
+      .addNumberInput("deduction", "Deduction", "Deduction");
+    
+    const data = await PromptModal.show(modal.get());
+    if (data === undefined) {
+      return;
+    }
+
+    const deductionNum = toNumber(data.inputs.deduction);
+    if (deductionNum === undefined) {
+      return;
+    }
+    
+    const deduction = Math.max(0, deductionNum);
+    await API.mischief.patch(mischief.memberId, mischief.id, {
+      comment: data.inputs.comment,
+      deduction: deduction
+    });
+    await API.members.patch(mischief.memberId, {
+      deduction: (-mischief.deduction) + deduction
     });
   }
 
@@ -65,7 +92,12 @@ function MischiefPage() {
   return (
     <div className="flex flex-col space-y-3 pt-3 pl-3 w-full">
       {mischiefs.map(mischief => (
-        <MischiefCard key={mischief.id} mischief={mischief} deleteMischief={deleteMischief} />
+        <MischiefCard 
+          key={mischief.id}
+          mischief={mischief}
+          deleteMischief={deleteMischief}
+          editMischief={editMischief}
+        />
       ))}
     </div>
   );
