@@ -3,6 +3,7 @@ import type { HTMLInputTypeAttribute } from "react";
 export type ModalInput = {
   type: "input";
   input: HTMLInputTypeAttribute;
+  defaultValue?: string;
   placeholder?: string;
   regex?: RegExp;
 };
@@ -59,24 +60,26 @@ export class ModalBuilder {
   private data: ModalData;
 
   // CONTENT //
-  public addTextInput(id: string, description: string, placeholder: string, regexp?: RegExp): ModalBuilder {
+  public addTextInput(id: string, description: string, placeholder: string, defaultValue?: string, regexp?: RegExp): ModalBuilder {
     this.data.content.push({
-      type: "input",
-      description: description,
       id: id,
-      input: "text",
+      description: description,
       placeholder: `${placeholder}...`,
+      defaultValue: defaultValue,
+      type: "input",
+      input: "text",
       regex: regexp
     });
     
     return this;
   }
 
-  public addNumberInput(id: string, description: string): ModalBuilder {
+  public addNumberInput(id: string, description: string, defaultValue?: number): ModalBuilder {
     this.data.content.push({
-      type: "input",
-      description: description,
       id: id,
+      defaultValue: defaultValue?.toString(),
+      description: description,
+      type: "input",
       input: "number"
     })
 

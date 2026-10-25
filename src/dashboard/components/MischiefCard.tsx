@@ -4,6 +4,8 @@ import Text from "@components/Text";
 import Button from "@components/Button";
 import EditIcon from "@dashboard/icons/EditIcon";
 import DeleteIcon from "@dashboard/icons/DeleteIcon";
+import PromptModal from "@modals/PromptModal";
+import { ModalBuilder } from "@modals/ModalBuilder";
 
 type MischiefCardProps = {
   mischief: Mischief,
@@ -11,6 +13,19 @@ type MischiefCardProps = {
 }
 
 function MischiefCard({ mischief, deleteMischief }: MischiefCardProps) {
+  async function editMischief() {
+    const modal = new ModalBuilder("Edit Mischief")
+      .addTextInput("comment", "Comment", "Comment...", mischief.comment)
+      .addNumberInput("deduction", "Deduction", mischief.deduction);
+    
+    const data = await PromptModal.show(modal.get());
+    if (data === undefined) {
+      return;
+    }
+
+    console.log(data);
+  }
+
   return (
     <Card key={mischief.id} className="flex flex-col w-[98%] md:w-[99%] h-auto p-2">
       <Text className="font-black text-xl">ID: {mischief.id}</Text>
@@ -25,9 +40,9 @@ function MischiefCard({ mischief, deleteMischief }: MischiefCardProps) {
         </div>
       </div>
       <div className="mt-3 flex flex-row space-x-2">
-        <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center">
+        <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center" onClick={editMischief}>
           <EditIcon />
-          <Text className="">Edit</Text>
+          <Text>Edit</Text>
         </Button>
         <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center" onClick={() => deleteMischief(mischief)}>
           <DeleteIcon />

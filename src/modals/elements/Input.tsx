@@ -25,7 +25,7 @@ function InputElement({ updateState, states, errors, id, data, modalData }: Moda
   }
 
   return (
-    <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} />
+    <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} defaultValue={inputData.defaultValue} />
   );
 }
 
