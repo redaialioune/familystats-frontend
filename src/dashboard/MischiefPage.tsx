@@ -48,13 +48,12 @@ function MischiefPage() {
 
   useEffect(() => {
     void (async() => { await loadMischiefs(); })();
-  }, []);
+  }, []); // eslint-disable-line
 
   if (notFound) {
     return (<NotFound />);
   }
 
-  // TODO: show a skeleton instead when loading
   if (loading) {
     return (
       <div className="flex pt-10 h-[62vh] justify-center items-center">
@@ -69,7 +68,7 @@ function MischiefPage() {
         <MischiefCard key={mischief.id} mischief={mischief} deleteMischief={deleteMischief} />
       ))}
     </div>
-  )
+  );
 }
 
 export default MischiefPage;

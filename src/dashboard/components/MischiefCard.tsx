@@ -50,7 +50,7 @@ function MischiefCard({ mischief, deleteMischief }: MischiefCardProps) {
         </Button>
       </div>
     </Card>
-  )
+  );
 }
 
 export default MischiefCard;

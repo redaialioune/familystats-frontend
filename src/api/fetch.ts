@@ -17,7 +17,7 @@ export class APIFetch {
     }
 
     if (response.status == 204) {
-      return { status: "ok", data: {} } as APIRespOk<any>;
+      return { status: "ok" } as APIRespOk<T>;
     }
 
     const resp: APIRespOk<T> = await response.json();

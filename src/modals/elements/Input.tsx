@@ -5,12 +5,6 @@ import { useEffect } from "react";
 
 function InputElement({ updateState, states, errors, id, data, modalData }: ModalElementProps) {
   const inputData = data as ModalElementBase<ModalInput>;
-
-  function init() {
-    if (inputData.defaultValue === undefined) return;
-    const updated = states.set(id, "inputs", inputData.defaultValue);
-    updateState(updated);
-  }
   
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const value = event.target.value;
@@ -39,8 +33,10 @@ function InputElement({ updateState, states, errors, id, data, modalData }: Moda
   }
 
   useEffect(() => {
-    init();
-  }, []);
+    if (inputData.defaultValue === undefined) return;
+    const updated = states.set(id, "inputs", inputData.defaultValue);
+    updateState(updated);
+  }, [id, inputData.defaultValue, states, updateState]);
 
   return (
     <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} defaultValue={inputData.defaultValue} />

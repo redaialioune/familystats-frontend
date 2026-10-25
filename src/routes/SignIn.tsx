@@ -70,11 +70,14 @@ function SignIn() {
 
   useEffect(() => {
     ErrorManager.reset("SignIn");
+  }, []);
+
+  useEffect(() => {
     errors.set("username", "Username field is empty.");
     errors.set("password", "Password field is empty.");
 
     void (async() => { await validateUser("ok", "/dashboard", setValidationLoading); })();
-  }, []);
+  }, [errors]);
 
   if (validationLoading) {
     return (

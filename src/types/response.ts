@@ -9,4 +9,4 @@ export type APIRespError = {
   message: string;
 }
 
-export type APIResponse<T = Record<string, unknown>> = APIRespOk<T> | APIRespError;
+export type APIResponse<T> = APIRespOk<T> | APIRespError;

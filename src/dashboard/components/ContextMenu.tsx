@@ -23,21 +23,24 @@ type ContextMenuButtonProps = ContextMenuProps & {
 function ContextMenu({ onClose, member, onRemove }: ContextMenuProps) {
   const [disabled, setDisabled] = useState(false);
   const disabledRef = useRef(disabled);
-  disabledRef.current = disabled;
-
-  function handleKeyDown(e: KeyboardEvent) {
-    if (disabledRef.current) return;
-    if (e.key != "Escape") return;
-    onClose();
-  }
 
   useEffect(() => {
+    disabledRef.current = disabled;
+  }, [disabled]);
+
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (disabledRef.current) return;
+      if (e.key != "Escape") return;
+      onClose();
+    }
+
     if (document.activeElement !== null && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
 
     document.addEventListener("keydown", handleKeyDown);
-  }, [onClose]);
+  });
 
   return (
     <div className="flex flex-col w-100 h-auto p-2 rounded-md bg-neutral space-y-2 outline-1 outline-primary">
@@ -72,11 +75,11 @@ function ContextMenuButton({ onClose, action, member, onRemove, setDisabled }: C
   function getIcon(): React.JSX.Element {
     switch (action) {
       case "Edit":
-        return (<EditIcon className={getColor()} />)
+        return (<EditIcon className={getColor()} />);
       case "Delete":
-        return (<DeleteIcon className={getColor()} />)
+        return (<DeleteIcon className={getColor()} />);
       case "View Mischiefs":
-        return (<EyeIcon className={getColor()} />)
+        return (<EyeIcon className={getColor()} />);
       default:
         throw new Error("[DEV]: unknown action.");        
     }

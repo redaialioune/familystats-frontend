@@ -14,7 +14,7 @@ function SliderElement({ updateState, states, errors, id, data }: ModalElementPr
 
   useEffect(() => {
     updateState(states.set(id, "sliders", slider.min));
-  }, []);
+  }, [id, updateState, states, slider.min]);
 
   return (
     <Slider onChange={handleChange} max={slider.max} min={slider.min} />

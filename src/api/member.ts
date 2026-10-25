@@ -17,11 +17,11 @@ export class MemberAPI {
     return this.convert(resp.data);
   }
 
-  public async delete(id: number): Promise<APIResponse<any>> {
+  public async delete(id: number): Promise<APIResponse<unknown>> {
     return APIFetch.fetchStrict("DELETE", `/member/${id}`);
   }
 
-  public async patch(id: number, data: MemberPatchBody): Promise<APIResponse<any>> {
+  public async patch(id: number, data: MemberPatchBody): Promise<APIResponse<unknown>> {
     return APIFetch.fetchStrict("PATCH", `/member/${id}`, data);
   }
 

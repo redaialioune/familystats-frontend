@@ -8,7 +8,7 @@ import SignIn from "@routes/SignIn";
 import SignUp from "@routes/SignUp";
 import NotFound from "@routes/NotFound";
 import Dashboard from "@dashboard/Main";
-import MischiefPage from "@dashboard/MischiefPage"
+import MischiefPage from "@dashboard/MischiefPage";
 
 function App() {
   useEffect(() => {
@@ -19,7 +19,7 @@ function App() {
 
     setTimeout(() => {
       document.body.classList.add("transition-colors", "duration-100");
-    }, 1)
+    }, 1);
   }, []);
 
   return (

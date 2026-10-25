@@ -20,8 +20,6 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
   
   const disabledRef = useRef(disabled);
   const statesRef = useRef(states);
-  statesRef.current = states;
-  disabledRef.current = disabled;
 
   function getDisableState(updatedStates: ModalStates): boolean {
     if (states.length(updatedStates) != modalData.content.length) return true;
@@ -35,19 +33,24 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
     setDisabled(shouldDisable);
   }
 
-  function handleKeyDown(e: KeyboardEvent) {
-    if (e.key == "Enter" && !disabledRef.current) {
-      onClose(statesRef.current.data);
-      return;
-    }
-
-    if (e.key == "Escape") {
-      onClose();
-      return;
-    }
-  }
+  useEffect(() => {
+    statesRef.current = states;
+    disabledRef.current = disabled;
+  }, [states, disabled]);
 
   useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key == "Enter" && !disabledRef.current) {
+        onClose(statesRef.current.data);
+        return;
+      }
+
+      if (e.key == "Escape") {
+        onClose();
+        return;
+      }
+    }
+
     if (document.activeElement !== null && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }

@@ -82,7 +82,7 @@ export class ModalBuilder {
       description: description,
       placeholder: `${placeholder}...`,
       defaultValue: defaultValue?.toString(),
-    })
+    });
 
     return this;
   }
