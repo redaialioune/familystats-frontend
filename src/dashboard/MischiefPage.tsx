@@ -13,6 +13,14 @@ function MischiefPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [notFound, setNotFound] = useState<boolean>(false);
 
+  async function deleteMischief(data: Mischief) {
+    const arrayId = mischiefs.findIndex(x => x.id == data.id);
+    if (arrayId <= -1) return;
+    setMischiefs(mischief => mischief.toSpliced(arrayId, 1));
+    
+    await API.mischief.delete(data.memberId, data.id);
+  }
+
   async function loadMischiefs() {
     if (id === undefined) {
       setNotFound(true);
@@ -55,7 +63,7 @@ function MischiefPage() {
   return (
     <div className="flex flex-col space-y-3 pt-3 pl-3 w-full">
       {mischiefs.map(mischief => (
-        <MischiefCard key={mischief.id} mischief={mischief} />
+        <MischiefCard key={mischief.id} mischief={mischief} deleteMischief={deleteMischief} />
       ))}
     </div>
   )

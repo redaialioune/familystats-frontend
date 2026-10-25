@@ -6,10 +6,11 @@ import EditIcon from "@dashboard/icons/EditIcon";
 import DeleteIcon from "@dashboard/icons/DeleteIcon";
 
 type MischiefCardProps = {
-  mischief: Mischief
+  mischief: Mischief,
+  deleteMischief: (data: Mischief) => void
 }
 
-function MischiefCard({ mischief }: MischiefCardProps) {
+function MischiefCard({ mischief, deleteMischief }: MischiefCardProps) {
   return (
     <Card key={mischief.id} className="flex flex-col w-[98%] md:w-[99%] h-auto p-2">
       <Text className="font-black text-xl">ID: {mischief.id}</Text>
@@ -28,7 +29,7 @@ function MischiefCard({ mischief }: MischiefCardProps) {
           <EditIcon />
           <Text className="">Edit</Text>
         </Button>
-        <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center">
+        <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center" onClick={() => deleteMischief(mischief)}>
           <DeleteIcon />
           <Text>Delete</Text>
         </Button>

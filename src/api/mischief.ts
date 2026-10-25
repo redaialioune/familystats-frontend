@@ -24,6 +24,10 @@ export class MischiefAPI {
 
     return { status: "ok", data: res };
   }
+  
+  public async delete(memberId: number, mischiefId: number): Promise<APIResponse<any>> {
+    return APIFetch.fetchStrict("DELETE", `/mischief/${memberId}/${mischiefId}`);
+  }
 
 	public async create(memberId: number, data: MischiefPostBody): Promise<APIResponse<any>> {
 		return APIFetch.fetchStrict("POST", `/mischief/${memberId}`, data);
