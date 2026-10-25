@@ -15,6 +15,15 @@ function MischiefPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [notFound, setNotFound] = useState<boolean>(false);
 
+  async function updateMischief<T extends keyof Mischief>(mischiefId: number, prop: T, data: Mischief[T]) {
+    setMischiefs(prev => prev.map(x => {
+      if (x.id == mischiefId)
+        return { ...x, [prop]: data };
+
+      return x;
+    }));
+  }
+
   async function deleteMischief(mischief: Mischief) {
     const arrayId = mischiefs.findIndex(x => x.id == mischief.id);
     if (arrayId <= -1) return;
@@ -49,6 +58,8 @@ function MischiefPage() {
     await API.members.patch(mischief.memberId, {
       deduction: (-mischief.deduction) + deduction
     });
+
+    updateMischief(mischief.id, "deduction", deduction);
   }
 
   async function loadMischiefs() {

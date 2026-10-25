@@ -10,12 +10,6 @@ function InputElement({ updateState, states, errors, id, data, modalData }: Moda
     const value = event.target.value;
     const updated = states.set(id, "inputs", value);
 
-    if (value == inputData.defaultValue) {
-      errors.set(inputData.id, `${inputData.defaultValue} is already the original value.`);
-      updateState(updated);
-      return;
-    }
-
     if (value.trim() == "") {
       errors.set(inputData.id, `Please fill out the '${inputData.id}' field.`);
       updateState(updated);
@@ -36,7 +30,7 @@ function InputElement({ updateState, states, errors, id, data, modalData }: Moda
     if (inputData.defaultValue === undefined) return;
     const updated = states.set(id, "inputs", inputData.defaultValue);
     updateState(updated);
-  }, [id, inputData.defaultValue, states, updateState]);
+  }, []); // eslint-disable-line
 
   return (
     <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} defaultValue={inputData.defaultValue} />
