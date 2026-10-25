@@ -75,14 +75,13 @@ function Dashboard() {
     }
 
     const deduction = clamp(deductionNum, 0, 20);
-    const behaviour = Math.min(member.behaviour - deduction, 20);
-    await API.members.patch(member.id, { behaviour_note: behaviour });
+    await API.members.patch(member.id, { deduction });
     await API.mischief.create(member.id, {
       comment: data.inputs.comment,
       deduction: deduction
     });
 
-    updateMember(member.id, "behaviour", behaviour);
+    updateMember(member.id, "behaviour", member.behaviour - deduction);
   }
 
   useEffect(() => {

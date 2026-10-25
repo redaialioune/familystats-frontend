@@ -25,7 +25,7 @@ export interface MemberPostBody {
 }
 
 export interface MemberPatchBody {
-  behaviour_note: number;
+  deduction?: number;
 }
 
 // Mischief //
