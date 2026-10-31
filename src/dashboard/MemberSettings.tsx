@@ -30,27 +30,44 @@ function defaultMember(): Member {
 function MemberSettings() {
   const { id } = useParams();
   const [member, setMember] = useState<Member>(defaultMember());
+  const [newMember, setNewMember] = useState<Member>(defaultMember());
   const [notFound, setNotFound] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [disable, setDisable] = useState<boolean>(true);
 
-  function onInfoChange<T extends keyof Member>(key: T, e: ChangeEvent<HTMLInputElement, HTMLInputElement>) {
-    if (key == "born") {
-      changeMember("born", new Date(e.target.value));
+  function changeDisableState(newMem: Member) {
+    for (const prop of Object.keys(member) as (keyof Member)[]) {
+      if (prop == "born") continue;
+      if (newMem[prop] == member[prop]) continue;
+      setDisable(false);
       return;
     }
 
-    changeMember(key, e.target.value as Member[T]);
+    if (getDate(newMem["born"]) != getDate(member["born"])) {
+      setDisable(false);
+      return;
+    }
+
+    setDisable(true);
+  }
+
+  function onInfoChange<T extends keyof Member>(key: T, e: ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    if (key == "born") {
+      changeNewMember("born", new Date(e.target.value));
+      return;
+    }
+
+    changeNewMember(key, e.target.value as Member[T]);
   }
 
   function saveChanges() {
-    console.log(member);
+    console.log(newMember);
   }
 
-  function changeMember<T extends keyof Member>(prop: T, data: Member[T]) {
-    setMember(prev => {
-      prev[prop] = data;
-      return prev;
-    });
+  function changeNewMember<T extends keyof Member>(prop: T, data: Member[T]) {
+    const newMem = { ...newMember, [prop]: data };
+    setNewMember(newMem);
+    changeDisableState(newMem);
   }
 
   async function loadMember() {
@@ -67,6 +84,7 @@ function MemberSettings() {
     }
 
     setMember(resp.data);
+    setNewMember(resp.data);
     setLoading(false);
   }
 
@@ -96,7 +114,7 @@ function MemberSettings() {
           <InputSubtext defaultValue={member.familyName} content="Family Name" onChange={(e) => onInfoChange("familyName", e)} />
           <InputSubtext defaultValue={getDate(member.born)} content="Born on" onChange={(e) => onInfoChange("born", e)} type="date" />
         </div>
-        <Button style="accent" className="w-28 h-8 mt-1" onClick={saveChanges}>Save Changes</Button>
+        <Button style="accent" className="w-28 h-8 mt-1" onClick={saveChanges} disabled={disable}>Save Changes</Button>
       </Card>
     </div>
   );
