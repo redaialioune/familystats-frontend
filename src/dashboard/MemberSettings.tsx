@@ -8,6 +8,7 @@ import NotFound from "@routes/NotFound";
 import Card from "@components/Card";
 import Input from "@components/Input";
 import Subtext from "@components/Subtext";
+import Button from "@components/Button";
 
 // html uses yyyy-mm-dd
 function getDate(data: Date): string {
@@ -60,14 +61,15 @@ function MemberSettings() {
 
   return (
     <div className="flex flex-col pt-3 pl-3">
-      <Card className="flex flex-col w-[98%] md:w-[99%] h-auto p-2 pb-3">
-        <Text className="font-bold text-lg">Settings for {member.firstName} {member.familyName}</Text>
-        <hr className="text-zinc-500 mt-2 mb-1" />
+      <Card className="flex flex-col w-[98%] md:w-[99%] h-auto p-2 pb-3 space-y-2">
+        <Text className="font-bold text-lg">{member.firstName} {member.familyName}</Text>
+        <hr className="text-zinc-500" />
         <div className="flex flex-col space-y-2">
           <InputSubtext defaultValue={member.firstName} content="First Name" />
           <InputSubtext defaultValue={member.familyName} content="Family Name" />
-          <InputSubtext defaultValue={getDate(member.born)} type="date" content="Born At" />
+          <InputSubtext defaultValue={getDate(member.born)} type="date" content="Born on" />
         </div>
+        <Button style="accent" className="w-28 h-8 mt-1">Save Changes</Button>
       </Card>
     </div>
   );
