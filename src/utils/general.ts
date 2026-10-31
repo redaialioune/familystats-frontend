@@ -18,3 +18,11 @@ export function roundNum(num: number, precision: number = 2): number {
   const pow = Math.pow(10, precision);
   return Math.round(num * pow) / pow;
 }
+
+export function prettifyDate(date: Date): string {
+  return date.toLocaleDateString("en-GB", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+}

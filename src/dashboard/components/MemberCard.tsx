@@ -5,16 +5,7 @@ import Text from "@components/Text";
 import Subtext from "@components/Subtext";
 import Button from "@components/Button";
 import EllipsisButton from "./EllipsisButton";
-import { roundNum } from "@utils/general";
-
-// DD/MM/YY
-function prettifyDate(date: Date): string {
-  return date.toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric"
-  });
-}
+import { prettifyDate, roundNum } from "@utils/general";
 
 function getAge(born: Date): number {
   return new Date().getFullYear() - born.getFullYear();

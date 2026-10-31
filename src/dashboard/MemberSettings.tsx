@@ -1,10 +1,18 @@
 import type { Member } from "@core/member";
 import { API } from "@api";
 import { toNumber } from "@utils/general";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentPropsWithoutRef } from "react";
 import { useParams } from "react-router-dom";
 import Text from "@components/Text";
 import NotFound from "@routes/NotFound";
+import Card from "@components/Card";
+import Input from "@components/Input";
+import Subtext from "@components/Subtext";
+
+// html uses yyyy-mm-dd
+function getDate(data: Date): string {
+  return data.toLocaleDateString("en-CA");
+}
 
 function MemberSettings() {
   const { id } = useParams();
@@ -51,7 +59,26 @@ function MemberSettings() {
   }
 
   return (
-    <Text>Member FamilyName: {member.familyName}</Text>
+    <div className="flex flex-col pt-3 pl-3">
+      <Card className="flex flex-col w-[98%] md:w-[99%] h-auto p-2 pb-3">
+        <Text className="font-bold text-lg">Settings for {member.firstName} {member.familyName}</Text>
+        <hr className="text-zinc-500 mt-2 mb-1" />
+        <div className="flex flex-col space-y-2">
+          <InputSubtext defaultValue={member.firstName} content="First Name" />
+          <InputSubtext defaultValue={member.familyName} content="Family Name" />
+          <InputSubtext defaultValue={getDate(member.born)} type="date" content="Born At" />
+        </div>
+      </Card>
+    </div>
+  );
+}
+
+function InputSubtext({ ...props }: ComponentPropsWithoutRef<"input"> & { content: string }) {
+  return (
+    <div className="flex flex-col space-y-1">
+      <Subtext>{props.content}</Subtext>
+      <Input {...props} />
+    </div>
   );
 }
 
