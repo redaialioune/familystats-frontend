@@ -17,6 +17,15 @@ export class MemberAPI {
     return this.convert(resp.data);
   }
 
+  public async get(id: number): Promise<APIResponse<Member>> {
+    const resp = await APIFetch.fetch<RecvAPIMember>("GET", `/member/${id}`);
+    if (resp.status === "ok") {
+      return { status: "ok", data: this.convert(resp.data) };
+    }
+
+    return resp;
+  }
+
   public async delete(id: number): Promise<APIResponse<unknown>> {
     return APIFetch.fetchStrict("DELETE", `/member/${id}`);
   }

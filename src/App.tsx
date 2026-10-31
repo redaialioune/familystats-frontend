@@ -9,6 +9,7 @@ import SignUp from "@routes/SignUp";
 import NotFound from "@routes/NotFound";
 import Dashboard from "@dashboard/Main";
 import MischiefPage from "@dashboard/MischiefPage";
+import MemberSettings from "@dashboard/MemberSettings";
 
 function App() {
   useEffect(() => {
@@ -31,6 +32,7 @@ function App() {
         <Route path="/signup" element={<SignUp/>} />
         <Route path="/dashboard" element={<Dashboard/>} />
         <Route path="/dashboard/:id/mischiefs" element={<MischiefPage/>} />
+        <Route path="/dashboard/:id/settings" element={<MemberSettings/>} />
         <Route path="*" element={<NotFound/>} />
       </Routes>
       <FooterCard />
