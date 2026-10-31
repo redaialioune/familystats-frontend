@@ -23,11 +23,11 @@ export class UserAPI {
     return this.convert(resp);
   }
 
-  public register(data: UserRegisterBody): Promise<APIResponse> {
+  public register(data: UserRegisterBody): Promise<APIResponse<unknown>> {
     return APIFetch.fetch("POST", "/register", data);
   }
 
-  public login(data: UserLoginBody): Promise<APIResponse> {
+  public login(data: UserLoginBody): Promise<APIResponse<unknown>> {
     return APIFetch.fetch("POST", "/login", data);
   }
 }

@@ -26,6 +26,9 @@ export interface MemberPostBody {
 }
 
 export interface MemberPatchBody {
+  firstName?: string;
+  familyName?: string;
+  born?: Date;
   deduction?: number;
 }
 

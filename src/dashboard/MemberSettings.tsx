@@ -33,6 +33,7 @@ function MemberSettings() {
   const [newMember, setNewMember] = useState<Member>(defaultMember());
   const [notFound, setNotFound] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
+  const [status, setStatus] = useState<string>("");
   const [disable, setDisable] = useState<boolean>(true);
 
   function changeDisableState(newMem: Member) {
@@ -60,8 +61,16 @@ function MemberSettings() {
     changeNewMember(key, e.target.value as Member[T]);
   }
 
-  function saveChanges() {
-    console.log(newMember);
+  async function saveChanges() {
+    setDisable(true);
+    setStatus("Loading...");
+    const resp = await API.members.patch(member.id, newMember);
+    if (resp.status == "error") {
+      setStatus(`${resp.error}: ${resp.message}`);
+      return;
+    }
+
+    setStatus("Changes were applied successfully.");
   }
 
   function changeNewMember<T extends keyof Member>(prop: T, data: Member[T]) {
@@ -114,7 +123,10 @@ function MemberSettings() {
           <InputSubtext defaultValue={member.familyName} content="Family Name" onChange={(e) => onInfoChange("familyName", e)} />
           <InputSubtext defaultValue={getDate(member.born)} content="Born on" onChange={(e) => onInfoChange("born", e)} type="date" />
         </div>
-        <Button style="accent" className="w-28 h-8 mt-1" onClick={saveChanges} disabled={disable}>Save Changes</Button>
+        <div className="flex flex-row items-center space-x-3">
+          <Button style="accent" className="w-28 h-8 mt-1" onClick={saveChanges} disabled={disable}>Save Changes</Button>
+          <Text>{status}</Text>
+        </div>
       </Card>
     </div>
   );

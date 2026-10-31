@@ -27,11 +27,11 @@ export class MemberAPI {
   }
 
   public async delete(id: number): Promise<APIResponse<unknown>> {
-    return APIFetch.fetchStrict("DELETE", `/member/${id}`);
+    return APIFetch.fetch("DELETE", `/member/${id}`);
   }
 
   public async patch(id: number, data: MemberPatchBody): Promise<APIResponse<unknown>> {
-    return APIFetch.fetchStrict("PATCH", `/member/${id}`, data);
+    return APIFetch.fetch("PATCH", `/member/${id}`, data);
   }
 
   public async getAll(): Promise<Member[]> {

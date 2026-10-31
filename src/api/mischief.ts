@@ -26,15 +26,15 @@ export class MischiefAPI {
   }
   
   public async delete(memberId: number, mischiefId: number): Promise<APIResponse<unknown>> {
-    return APIFetch.fetchStrict("DELETE", `/mischief/${memberId}/${mischiefId}`);
+    return APIFetch.fetch("DELETE", `/mischief/${memberId}/${mischiefId}`);
   }
 
   public async patch(memberId: number, mischiefId: number, data: MischiefPatchBody): Promise<APIResponse<unknown>> {
-    return APIFetch.fetchStrict("PATCH", `/mischief/${memberId}/${mischiefId}`, data);
+    return APIFetch.fetch("PATCH", `/mischief/${memberId}/${mischiefId}`, data);
   }
 
 	public async create(memberId: number, data: MischiefPostBody): Promise<APIResponse<unknown>> {
-		return APIFetch.fetchStrict("POST", `/mischief/${memberId}`, data);
+		return APIFetch.fetch("POST", `/mischief/${memberId}`, data);
 	}
 }
 
