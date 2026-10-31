@@ -100,6 +100,15 @@ function MischiefPage() {
     );
   }
 
+  if (mischiefs.length <= 0) {
+    return (
+      <div className="flex flex-col h-[calc(100dvh-14rem)] items-center justify-center space-y-8">
+        <Text className="text-7xl font-bold scale-150">Empty</Text>
+        <Text className="text-lg font-bold opacity-60 scale-125">Nothing to see here.</Text>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col space-y-3 pt-3 pl-3 w-full">
       {mischiefs.map(mischief => (
