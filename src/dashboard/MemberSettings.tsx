@@ -1,7 +1,7 @@
 import type { Member } from "@core/member";
 import { API } from "@api";
 import { toNumber } from "@utils/general";
-import { useEffect, useState, type ComponentPropsWithoutRef } from "react";
+import { useEffect, useState, type ChangeEvent, type ComponentPropsWithoutRef } from "react";
 import { useParams } from "react-router-dom";
 import Text from "@components/Text";
 import NotFound from "@routes/NotFound";
@@ -15,18 +15,45 @@ function getDate(data: Date): string {
   return data.toLocaleDateString("en-CA");
 }
 
+function defaultMember(): Member {
+  return {
+    firstName: "unknown",
+    familyName: "null",
+    born: new Date(),
+    createdAt: new Date(),
+    behaviour: 20,
+    userId: -1,
+    id: -1
+  };
+}
+
 function MemberSettings() {
   const { id } = useParams();
-  const [member, setMember] = useState<Member>();
+  const [member, setMember] = useState<Member>(defaultMember());
   const [notFound, setNotFound] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
 
-  async function loadMember() {
-    if (id === undefined) {
-      setNotFound(true);
+  function onInfoChange<T extends keyof Member>(key: T, e: ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    if (key == "born") {
+      changeMember("born", new Date(e.target.value));
       return;
     }
 
+    changeMember(key, e.target.value as Member[T]);
+  }
+
+  function saveChanges() {
+    console.log(member);
+  }
+
+  function changeMember<T extends keyof Member>(prop: T, data: Member[T]) {
+    setMember(prev => {
+      prev[prop] = data;
+      return prev;
+    });
+  }
+
+  async function loadMember() {
     const memberId = toNumber(id);
     if (memberId === undefined) {
       setNotFound(true);
@@ -51,7 +78,7 @@ function MemberSettings() {
     return (<NotFound />);
   }
 
-  if (loading || member === undefined) {
+  if (loading) {
     return (
       <div className="flex pt-10 h-[62vh] justify-center items-center">
         <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
@@ -65,11 +92,11 @@ function MemberSettings() {
         <Text className="font-bold text-lg">{member.firstName} {member.familyName}</Text>
         <hr className="text-zinc-500" />
         <div className="flex flex-col space-y-2">
-          <InputSubtext defaultValue={member.firstName} content="First Name" />
-          <InputSubtext defaultValue={member.familyName} content="Family Name" />
-          <InputSubtext defaultValue={getDate(member.born)} type="date" content="Born on" />
+          <InputSubtext defaultValue={member.firstName} content="First Name" onChange={(e) => onInfoChange("firstName", e)} />
+          <InputSubtext defaultValue={member.familyName} content="Family Name" onChange={(e) => onInfoChange("familyName", e)} />
+          <InputSubtext defaultValue={getDate(member.born)} content="Born on" onChange={(e) => onInfoChange("born", e)} type="date" />
         </div>
-        <Button style="accent" className="w-28 h-8 mt-1">Save Changes</Button>
+        <Button style="accent" className="w-28 h-8 mt-1" onClick={saveChanges}>Save Changes</Button>
       </Card>
     </div>
   );

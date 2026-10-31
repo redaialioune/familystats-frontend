@@ -2,9 +2,15 @@ export function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
 
-export function toNumber(from: string): number | undefined {
+export function toNumber(from?: string): number | undefined {
+  if (from === undefined) {
+    return undefined;
+  }
+  
   const trimmed = from.trim();
-  if (trimmed === "") return undefined;
+  if (trimmed === "") {
+    return undefined;
+  }
 
   const parsed = Number(trimmed);
   if (Number.isNaN(parsed) || String(parsed) !== trimmed) {
