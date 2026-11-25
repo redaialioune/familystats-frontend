@@ -31,3 +31,17 @@ body.dark {
 body {
   @apply bg-[#f5f5f5]
 }
+
+/* Skeleton */
+.skeleton {
+  animation: fade 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes fade {
+  from {
+    opacity: 1
+  }
+  to {
+    opacity: 0.3
+  }
+}
