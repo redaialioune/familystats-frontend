@@ -9,7 +9,6 @@ import Input from "@components/Input";
 import Text from "@components/Text";
 
 function SignIn() {
-  const [validationLoading, setValidationLoading] = useState(true);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -76,16 +75,8 @@ function SignIn() {
     errors.set("username", "Username field is empty.");
     errors.set("password", "Password field is empty.");
 
-    void (async() => { await validateUser("ok", "/dashboard", setValidationLoading); })();
+    void (async() => { await validateUser("ok", "/dashboard"); })();
   }, [errors]);
-
-  if (validationLoading) {
-    return (
-      <div className="flex pt-10 h-[62vh] justify-center items-center">
-        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
