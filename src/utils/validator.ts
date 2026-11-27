@@ -4,7 +4,7 @@ import { z } from "zod";
 const usernameSchema = z.string()
    .trim()
    .min(4, "Username must be atleast 4 characters")
-   .regex(/^[a-z]+$/, "Username must only contain lowercase alphabetic characters.");
+   .regex(/^[a-z_]+$/, "Username must only contain lowercase alphabetic and \"_\" characters.");
 
 const emailSchema = z.string()
   .min(6, "Email must be atleast 5 characters")
