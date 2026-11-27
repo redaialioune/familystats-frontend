@@ -8,6 +8,7 @@ import Text from "@components/Text";
 import NotFound from "@routes/NotFound";
 import MischiefCard from "@components/MischiefCard";
 import PromptModal from "@modals/PromptModal";
+import Skeleton from "@components/Skeleton";
 
 function MischiefPage() {
   const { id } = useParams();
@@ -93,11 +94,7 @@ function MischiefPage() {
   }
 
   if (loading) {
-    return (
-      <div className="flex pt-10 h-[62vh] justify-center items-center">
-        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
-      </div>
-    );
+    return (<SkeletonPage />);
   }
 
   if (mischiefs.length <= 0) {
@@ -119,6 +116,34 @@ function MischiefPage() {
           editMischief={editMischief}
         />
       ))}
+    </div>
+  );
+}
+
+// SKELETON PAGE //
+function SkeletonCard() {
+  return (
+    <Skeleton className="flex flex-col space-y-2 p-2">
+      <Skeleton className="h-7 w-full bg-primary-ring" />
+      <Skeleton className="h-5 w-23 bg-primary-ring" />
+      <Skeleton className="h-5 w-20 bg-primary-ring" />
+      <div className="flex flex-row space-x-2">
+        <Skeleton className="h-8 w-20 bg-primary-ring" />
+        <Skeleton className="h-8 w-20 bg-primary-ring" />
+      </div>
+    </Skeleton>
+  );
+}
+
+function SkeletonPage() {
+  const cards = [];
+  for (let i = 0; i < 2; i++) {
+    cards.push(<SkeletonCard />);
+  }
+
+  return (
+    <div className="flex flex-col space-y-3 p-3 w-full">
+      {cards}
     </div>
   );
 }
