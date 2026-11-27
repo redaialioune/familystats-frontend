@@ -4,10 +4,10 @@ import { ModalBuilder } from "@modals/ModalBuilder";
 import { API } from "@api";
 import { toNumber } from "@utils/general";
 import { validateUser } from "@utils/api";
-import Text from "@components/Text";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
 import PromptModal from "@modals/PromptModal";
+import Skeleton from "@components/Skeleton";
 
 function Dashboard() {
   const [loading, setLoading] = useState(true);
@@ -90,11 +90,7 @@ function Dashboard() {
   }, []);
 
   if (loading) {
-    return (
-      <div className="flex pt-10 h-[62vh] justify-center items-center">
-        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
-      </div>
-    );
+    return (<LoadingPage />);
   }
 
   return (
@@ -108,6 +104,31 @@ function Dashboard() {
         />
       ))}
       <PlusCard onClick={addMember} />
+    </div>
+  );
+}
+
+function SkeletonCard() {
+  return (
+    <Skeleton className="flex w-52 md:w-80 h-43 p-2 flex-col space-y-3">
+      <Skeleton className="w-full h-8 bg-primary-ring" />
+      <Skeleton className="w-20 h-4 bg-primary-ring" />
+      <Skeleton className="w-25 h-4 bg-primary-ring" />
+      <Skeleton className="w-23 h-4 bg-primary-ring" />
+      <Skeleton className="w-full h-8 bg-primary-ring" />
+    </Skeleton>
+  );
+}
+
+function LoadingPage() {
+  const cards = [];
+  for (let i = 0; i < 3; i++) {
+    cards.push(<SkeletonCard />);
+  }
+
+  return (
+    <div className="flex flex-wrap gap-4 pt-4 justify-center">
+      {cards}
     </div>
   );
 }
