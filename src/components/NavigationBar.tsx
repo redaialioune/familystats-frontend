@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Button from "@components/Button";
+import Skeleton from "./Skeleton";
 
 function NavigationBar() {
   const [iconTheme, setIconTheme] = useState<string>("/sun.svg");
@@ -35,11 +36,27 @@ function NavigationBar() {
           <Button onClick={switchTheme}>
             <img className="w-6 h-6 mt-0.5" src={iconTheme} />
           </Button>
-          <Button className="p-1 h-7" href="/signin">Sign In</Button>
-          <Button className="p-1 h-7" style="dotted" href="/signup">Sign Up</Button>
+          <NavigatorBarRightSide />
         </div>
       </div>
     </nav>
+  );
+}
+
+function NavigatorBarRightSide() {
+  const [loading] = useState<boolean>(true);
+
+  if (loading) {
+    return (
+      <Skeleton className="h-7 w-7 rounded-4xl"></Skeleton>
+    );
+  }
+
+  return (
+    <div>
+      <Button className="p-1 h-7" href="/signin">Sign In</Button>
+      <Button className="p-1 h-7" style="dotted" href="/signup">Sign Up</Button>
+    </div>
   );
 }
 
