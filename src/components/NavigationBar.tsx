@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { API } from "@api";
 import Button from "@components/Button";
 import Skeleton from "./Skeleton";
+import type { User } from "@core/user";
 
 function NavigationBar() {
   const [iconTheme, setIconTheme] = useState<string>("/sun.svg");
@@ -44,11 +46,29 @@ function NavigationBar() {
 }
 
 function NavigatorBarRightSide() {
-  const [loading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [user, setUser] = useState<User | null>(null);
+
+  // please ignore this ugly code
+  useEffect(() => {
+    (async() => {
+      const user = await API.user.get();
+      if (user.status == "ok") setUser(user.data);
+      setLoading(false);
+    })();
+  }, []);
+
+  if (user !== null) {
+    return (
+      <Button className="p-1 pt-1.5 h-7 flex items-center" href="/dashboard">
+        <img className="h-7 w-7 rounded-full" src={user.photo ?? "/avatar.svg"} />
+      </Button>
+    );
+  }
 
   if (loading) {
     return (
-      <Skeleton className="h-7 w-7 rounded-4xl"></Skeleton>
+      <Skeleton className="h-7 w-7 rounded-full"></Skeleton>
     );
   }
 
