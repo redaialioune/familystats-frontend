@@ -73,7 +73,7 @@ function NavigatorBarRightSide() {
   }
 
   return (
-    <div>
+    <div className="flex flex-row space-x-3">
       <Button className="p-1 h-7" href="/signin">Sign In</Button>
       <Button className="p-1 h-7" style="dotted" href="/signup">Sign Up</Button>
     </div>
