@@ -9,6 +9,7 @@ import Card from "@components/Card";
 import Input from "@components/Input";
 import Subtext from "@components/Subtext";
 import Button from "@components/Button";
+import Skeleton from "@components/Skeleton";
 
 // html uses yyyy-mm-dd
 function getDate(data: Date): string {
@@ -106,11 +107,7 @@ function MemberSettings() {
   }
 
   if (loading) {
-    return (
-      <div className="flex pt-10 h-[62vh] justify-center items-center">
-        <Text className="font-black text-6xl md:text-8xl">Loading...</Text>
-      </div>
-    );
+    return (<LoadingPage />);
   }
 
   return (
@@ -137,6 +134,26 @@ function InputSubtext({ ...props }: ComponentPropsWithoutRef<"input"> & { conten
     <div className="flex flex-col space-y-1">
       <Subtext>{props.content}</Subtext>
       <Input {...props} />
+    </div>
+  );
+}
+
+// LOADING PAGE //
+function LoadingPage() {
+  return (
+    <div className="flex flex-col pt-3 pl-3">
+      <Skeleton className="flex flex-col w-[98%] md:w-[99%] h-auto p-2 pb-3 space-y-2">
+        <Skeleton className="h-7 w-full bg-primary-ring" />
+        <div className="h-1" />
+        <Skeleton className="h-5 w-20 bg-primary-ring" />
+        <Skeleton className="h-10 w-full bg-primary-ring" />
+        <Skeleton className="h-5 w-25 bg-primary-ring" />
+        <Skeleton className="h-10 w-full bg-primary-ring" />
+        <Skeleton className="h-5 w-19 bg-primary-ring" />
+        <Skeleton className="h-10 w-full bg-primary-ring" />
+        <div className="h-0.5" />
+        <Skeleton className="h-8 w-25 bg-primary-ring" />
+      </Skeleton>
     </div>
   );
 }

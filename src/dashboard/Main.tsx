@@ -108,6 +108,7 @@ function Dashboard() {
   );
 }
 
+// LOADING PAGE //
 function SkeletonCard() {
   return (
     <Skeleton className="flex w-52 md:w-80 h-43 p-2 flex-col space-y-3">
