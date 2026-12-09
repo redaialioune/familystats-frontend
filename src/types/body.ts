@@ -8,7 +8,8 @@ export type APIBody =
 
 // User //
 export interface UserLoginBody {
-  username: string;
+  username?: string;
+  email?: string;
   password: string
 }
 
