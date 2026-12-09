@@ -1,6 +1,6 @@
 import { GOOGLE_AUTH_URL } from "@utils/constants";
 import { useEffect, useState } from "react";
-import { validatePassword, validateUsername } from "@utils/validator";
+import { validatePassword, validateUsernameOrEmail } from "@utils/validator";
 import { API } from "@api";
 import { ErrorManager } from "@helpers/Error";
 import { validateUser } from "@utils/api";
@@ -9,7 +9,7 @@ import Input from "@components/Input";
 import Text from "@components/Text";
 
 function SignIn() {
-  const [username, setUsername] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [disabled, setDisabled] = useState(true);
@@ -24,7 +24,7 @@ function SignIn() {
     setDisabled(true);
 
     const resp = await API.user.login({
-      username: username,
+      username: identifier,
       password: password
     });
 
@@ -55,10 +55,10 @@ function SignIn() {
     changeDisableState();
   }
 
-  function onUsernameChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
-    const newUsername = e.target.value;
-    validateField("username", validateUsername(newUsername));
-    setUsername(newUsername);
+  function onIdentifierChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
+    const newIdentifier = e.target.value;
+    validateField("identifier", validateUsernameOrEmail(newIdentifier));
+    setIdentifier(newIdentifier);
   }
 
   function onPasswordChange(e: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
@@ -72,7 +72,7 @@ function SignIn() {
   }, []);
 
   useEffect(() => {
-    errors.set("username", "Username field is empty.");
+    errors.set("identifier", "Username/Email field is empty.");
     errors.set("password", "Password field is empty.");
 
     void (async() => { await validateUser("ok", "/dashboard"); })();
@@ -82,7 +82,7 @@ function SignIn() {
     <div className="flex flex-col items-center rounded-lg w-[93vw] md:w-[47vw] mt-10 m-auto bg-neutral outline-1 outline-primary shadow-md">
       <Text className="font-black text-3xl mb-8 mt-3">Sign In</Text>
       <div className="flex flex-col items-center space-y-3">
-        <Input disabled={loading} placeholder="Username..." value={username} onChange={onUsernameChange} className={itemWidth} />
+        <Input disabled={loading} placeholder="Username/Email..." value={identifier} onChange={onIdentifierChange} className={itemWidth} />
         <Input disabled={loading} placeholder="Password..." value={password} onChange={onPasswordChange} className={itemWidth} type="password" />
         <Button style="accent" className={signInStyle} disabled={disabled} onClick={onSignInClick}>Sign In</Button>
         <Text className="text-center">{loading ? "Loading..." : ""}</Text>

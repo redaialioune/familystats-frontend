@@ -36,6 +36,13 @@ export function validateEmail(email: string): string | null {
   return validate(email, emailSchema);
 }
 
+export function validateUsernameOrEmail(data: string): string | null {
+  if (data.includes("@")) {
+    return validate(data, emailSchema);
+  }
+  return validate(data, usernameSchema);
+}
+
 export function validatePassword(password: string): string | null {
   return validate(password, passwordSchema);
 }
