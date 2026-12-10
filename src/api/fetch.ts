@@ -1,8 +1,18 @@
+import { API } from "@api";
 import type { APIBody } from "@core/body";
 import type { APIRespError, APIRespOk, APIResponse } from "@core/response";
-import { API_URL } from "@utils/constants";
+import { API_URL, REFRESH_ERROR } from "@utils/constants";
 
 export class APIFetch {
+  private static async handleError<T>(method: Method, route: string, error: APIRespError, data?: APIBody): Promise<APIResponse<T>> {
+    if (error.message !== REFRESH_ERROR) {
+      return error;
+    }
+
+    await API.authentication.refresh();
+    return this.fetch(method, route, data);
+  }
+
   public static async fetch<T>(method: Method, route: string, data?: APIBody): Promise<APIResponse<T>> {
     const response = await fetch(`${API_URL}${route}`, {
       method: method,
@@ -13,7 +23,7 @@ export class APIFetch {
 
     if (!response.ok) {
       const error: APIRespError = await response.json();
-      return error;
+      return this.handleError(method, route, error, data);
     }
 
     if (response.status == 204) {
