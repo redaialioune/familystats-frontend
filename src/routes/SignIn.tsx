@@ -7,7 +7,7 @@ import { validateUser } from "@utils/api";
 import Button from "@components/Button";
 import Input from "@components/Input";
 import Text from "@components/Text";
-import type { UserLoginBody } from "@core/body";
+import type { AuthLoginBody } from "@core/body";
 
 function SignIn() {
   const [identifier, setIdentifier] = useState("");
@@ -20,7 +20,7 @@ function SignIn() {
   const itemWidth = "w-[86vw] md:w-[43vw]";
   const signInStyle = `${itemWidth} transition h-10`;
 
-  function getLoginData(): UserLoginBody {
+  function getLoginData(): AuthLoginBody {
     if (identifier.includes("@")) {
       return { password, email: identifier };
     }
@@ -32,7 +32,7 @@ function SignIn() {
     setLoading(true);
     setDisabled(true);
 
-    const resp = await API.user.login(getLoginData());
+    const resp = await API.authentication.login(getLoginData());
     if (resp.status == "error") {
       errors.set("global", `${resp.error}: ${resp.message}`);
       setErrorMsg(errors.getCurrent());

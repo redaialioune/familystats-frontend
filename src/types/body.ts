@@ -1,19 +1,19 @@
 export type APIBody =
-  UserLoginBody |
-  UserRegisterBody |
+  AuthLoginBody |
+  AuthRegisterBody |
   MemberPostBody |
   MemberPatchBody |
   MischiefPostBody |
   MischiefPatchBody
 
-// User //
-export interface UserLoginBody {
+// Authentication //
+export interface AuthLoginBody {
   username?: string;
   email?: string;
   password: string
 }
 
-export interface UserRegisterBody {
+export interface AuthRegisterBody {
   username: string;
   email: string;
   password: string;

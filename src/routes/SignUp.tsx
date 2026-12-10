@@ -24,7 +24,7 @@ function SignUp() {
     setLoading(true);
     setDisabled(true);
 
-    const resp = await API.user.register({
+    const resp = await API.authentication.register({
       username: username,
       email: email,
       password: password
