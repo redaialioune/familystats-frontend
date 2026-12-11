@@ -4,12 +4,22 @@ import type { APIRespError, APIRespOk, APIResponse } from "@core/response";
 import { API_URL, REFRESH_ERROR } from "@utils/constants";
 
 export class APIFetch {
+  private static refreshPromise: Promise<APIResponse<unknown>> | null = null;
+  private static async refreshToken() {
+    if (this.refreshPromise !== null) return this.refreshPromise;
+    this.refreshPromise = API.authentication.refresh().finally(() => {
+      this.refreshPromise = null;
+    });
+
+    return this.refreshPromise;
+  }
+
   private static async handleError<T>(method: Method, route: string, error: APIRespError, data?: APIBody): Promise<APIResponse<T>> {
     if (error.message !== REFRESH_ERROR) {
       return error;
     }
 
-    await API.authentication.refresh();
+    await this.refreshToken();
     return this.fetch(method, route, data);
   }
 

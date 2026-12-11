@@ -35,7 +35,11 @@ export class MemberAPI {
   }
 
   public async getAll(): Promise<Member[]> {
-    const resp = await APIFetch.fetchStrict<RecvAPIMember[]>("GET", "/member/all");
+    const resp = await APIFetch.fetch<RecvAPIMember[]>("GET", "/member/all");
+    if (resp.status == "error") {
+      return [];
+    }
+    
     const members: Member[] = [];
     for (const member of resp.data) {
       members.push(this.convert(member));
