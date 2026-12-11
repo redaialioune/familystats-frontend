@@ -50,7 +50,7 @@ function MemberCard({ member, onRemove, addMischief }: MemberCardProps) {
       <Subtext>Age: {getAge(member.born)}</Subtext>
       <Subtext>Born: {prettifyDate(member.born)}</Subtext>
       <Subtext>Behaviour: {getBehaviour(member.behaviour)}</Subtext>
-      <Text className="pt-2">Behaviour Note: {roundNum(member.behaviour)}/20</Text>
+      <Text className="text-sm md:text-base pt-2">Behaviour Note: {roundNum(member.behaviour)}/20</Text>
       <Button style="accent" className="mt-1 p-1 self-center w-[98%] rounded-lg" onClick={() => addMischief(member)}>+ Add Mischief</Button>
     </Card>
   );
