@@ -9,19 +9,26 @@ export type ModalInput = {
 };
 
 export type ModalSlider = {
-  type: "slider"
+  type: "slider";
   name: string;
   min: number;
   max: number;
 }
 
+export type ModalTextArea = {
+  type: "textarea";
+  placeholder: string;
+}
+
 export type ModalElementLeaf =
   "input" |
-  "slider"
+  "slider" |
+  "textarea";
 
 export type ModalElementTypes = 
   ModalInput |
-  ModalSlider;
+  ModalSlider |
+  ModalTextArea;
 
 export type ModalElementBase<T extends { type: ModalElementLeaf }> = {
   type: ModalElementLeaf;
@@ -98,6 +105,19 @@ export class ModalBuilder {
     return this;
   }
 
+  public addTextArea(id: string, description: string, placeholder: string): ModalBuilder {
+    this.data.content.push({
+      id: id,
+      type: "textarea",
+      description: description,
+      placeholder: placeholder
+    });
+
+    return this;
+  }
+
+  // TODO: remove modal slider behaviour
+  // TODO: make results a Map<string, unknown> instead
   public addSlider(id: string, description: string, name: string, min: number, max: number): ModalBuilder {
     this.data.content.push({
       type: "slider",

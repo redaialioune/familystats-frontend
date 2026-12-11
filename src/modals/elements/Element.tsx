@@ -5,6 +5,7 @@ import type { ErrorManager } from "@helpers/Error";
 import Text from "@components/Text";
 import InputElement from "./Input";
 import SliderElement from "./Slider";
+import TextAreaElement from "./Textarea";
 
 export type ModalElementProps = {
   updateState: (updatedStates: ModalStates) => void;
@@ -24,7 +25,8 @@ function Element({ ...props }: ModalElementProps) {
   const node: React.JSX.Element[] = [];
   const nodes: Partial<NodesRecord> = {
     "input": InputElement,
-    "slider": SliderElement
+    "slider": SliderElement,
+    "textarea": TextAreaElement
   };
 
   const targetNode = nodes[props.type];

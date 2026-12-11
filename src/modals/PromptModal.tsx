@@ -60,7 +60,7 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
   }, [onClose]);
 
   return (
-    <div className="bg-neutral pl-2 pt-2 w-[80%] h-[91%] rounded-md outline-1 outline-primary shadow-lg">
+    <div className="bg-neutral pl-2 pt-2 w-[90%] md:w-[50%] h-auto rounded-md outline-1 outline-primary shadow-lg">
       <Text className="font-bold text-2xl">{modalData.title}</Text>
       <hr className="mt-2 mb-1 mr-2 text-zinc-500" />
       <div className="flex flex-col h-[82%] overflow-y-auto scrollbar-thumb-accent pl-1 pr-2 space-y-2">
@@ -78,9 +78,9 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         ))}
         <span className="text-red-500 mt-1.5">{errorText}</span>
       </div>
-      <div className="flex flex-row space-x-2 justify-end mr-2 mt-1">
+      <div className="flex flex-row space-x-2 justify-end mr-2 mt-1 mb-3">
         <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} disabled={disabled}>Continue</Button>
-        <Button style="dotted" className="w-25 h-10 scale-95" onClick={() => onClose()}>Cancel</Button>
+        <Button style="accent" className="w-25 h-10" onClick={() => onClose()}>Cancel</Button>
       </div>
     </div>
   );
