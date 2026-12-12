@@ -10,17 +10,6 @@ import ContextButton from "@context-menu/ContextButton";
 
 function EllipsisButton({ member, onRemove }: { member: Member, onRemove: RemoveMemberFn }) {
   const ctxMenu = useRef<HTMLDivElement>(null);
-  function onEditClick() {
-    if (!baseClick(ctxMenu)) return;
-    document.location.href = `/dashboard/${member.id}/settings`;
-    return;
-  }
-
-  function onViewMischiefsClick() {
-    if (!baseClick(ctxMenu)) return;
-    document.location.href = `/dashboard/${member.id}/mischiefs`;
-  }
-
   async function onDeleteClick() {
     if (!baseClick(ctxMenu)) return;
     const resp = await API.members.delete(member.id);
@@ -32,8 +21,8 @@ function EllipsisButton({ member, onRemove }: { member: Member, onRemove: Remove
     <div className="flex flex-col items-end md:items-center">
       <ContextButton className="w-5 h-5 flex flex-col" ctxMenu={ctxMenu}>...</ContextButton>
       <ContextMenu ref={ctxMenu} className="ml-100 md:ml-0 mt-7">
-        <ContextMenuButton icon={faEdit} text="Edit" onClick={onEditClick} />
-        <ContextMenuButton icon={faEye} text="View Mischiefs" onClick={onViewMischiefsClick} />
+        <ContextMenuButton icon={faEdit} text="Edit" href={`/dashboard/${member.id}/settings`} />
+        <ContextMenuButton icon={faEye} text="View Mischiefs" href={`/dashboard/${member.id}/mischiefs`} />
         <ContextMenuButton icon={faTrashCan} text="Delete" style="red" onClick={onDeleteClick} />
       </ContextMenu>
     </div>

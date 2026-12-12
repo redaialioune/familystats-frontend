@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { API } from "@api";
 import type { User } from "@core/user";
-import { faArrowAltCircleLeft, faTrashCan } from "@fortawesome/free-regular-svg-icons";
+import { faArrowAltCircleLeft, faHome, faTrashCan } from "@fortawesome/free-regular-svg-icons";
 import Button from "@components/Button";
 import Skeleton from "./Skeleton";
 import ContextMenu from "@context-menu/ContextMenu";
@@ -52,6 +52,7 @@ function NavigationBar() {
 function AvatarContextMenu({ ctxMenu }: { ctxMenu: React.Ref<HTMLDivElement> }) {
   return (
     <ContextMenu ref={ctxMenu} className="-ml-40 mt-10 w-50 md:w-50">
+      <ContextMenuButton icon={faHome} text="Dashboard" href="/dashboard" />
       <ContextMenuButton icon={faArrowAltCircleLeft} text="Logout" />
       <ContextMenuButton icon={faTrashCan} style="red" text="Delete Account" />
     </ContextMenu>

@@ -10,12 +10,13 @@ export type ContextMenuButtonProps = {
   onClick?: () => void;
   icon: IconDefinition;
   text: string;
+  href?: string;
 }
 
-function ContextMenuButton({ className, onClick, icon, text, style }: ContextMenuButtonProps) {
+function ContextMenuButton({ className, onClick, icon, text, style, href }: ContextMenuButtonProps) {
   const styleClass = style == "red" ? "dark:text-red-500 text-red-500" : "";
   return (
-    <Button onClick={onClick} className={twMerge("flex flex-row items-center space-x-1 h-8 w-full text-start outline-1 outline-primary rounded-md bg-background pl-1", className)}>
+    <Button href={href} onClick={onClick} className={twMerge("flex flex-row items-center space-x-1 h-8 w-full text-start outline-1 outline-primary rounded-md bg-background pl-1", className)}>
       <FontAwesomeIcon className={styleClass} icon={icon} />
       <Text className={styleClass}>{text}</Text>
     </Button>

@@ -8,6 +8,7 @@ export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
 }
 
 function buttonHrefClick(href?: string) {
+  console.log("button href click");
   if (href == undefined) return;
   window.location.href = href;
 }
@@ -28,10 +29,10 @@ function getStyle(style?: ButtonStyle): string {
 }
 //        //
 
-function Button({ children, className, href, style, ...props }: ButtonProps) {
+function Button({ children, className, href, style, onClick, ...props }: ButtonProps) {
   const styleClass = getStyle(style);
   return (
-    <button onClick={(e) => props.onClick?.(e) ?? buttonHrefClick(href)} className={twMerge(styleClass, className)} {...props}>{children}</button>
+    <button onClick={(e) => href !== undefined ? buttonHrefClick(href) : onClick?.(e)} className={twMerge(styleClass, className)} {...props}>{children}</button>
   );
 };
 
