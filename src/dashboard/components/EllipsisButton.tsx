@@ -2,10 +2,10 @@ import type { Member } from "@core/member";
 import type { RemoveMemberFn } from "@dashboard/types";
 import { faEdit, faEye, faTrashCan } from "@fortawesome/free-regular-svg-icons";
 import { useRef } from "react";
-import { baseClick, showContextMenu } from "@dashboard/context-menu/logic";
+import { baseClick, showContextMenu } from "../../context-menu/logic";
 import Button from "@components/Button";
-import ContextMenu from "@dashboard/context-menu/ContextMenu";
-import ContextMenuButton from "@dashboard/context-menu/ContextMenuButton";
+import ContextMenu from "../../context-menu/ContextMenu";
+import ContextMenuButton from "../../context-menu/ContextMenuButton";
 import { API } from "@api";
 
 function EllipsisButton({ member, onRemove }: { member: Member, onRemove: RemoveMemberFn }) {
