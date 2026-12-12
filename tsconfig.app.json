@@ -31,7 +31,8 @@
       "@utils/*": ["./src/utils/*"],
       "@api": ["./src/api/apiClient.ts"],
       "@modals/*": ["./src/modals/*"],
-      "@helpers/*": ["./src/helpers/*"]
+      "@helpers/*": ["./src/helpers/*"],
+      "@context-menu/*": ["./src/context-menu/*"]
     }
   },
   "include": ["src"]

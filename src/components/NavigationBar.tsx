@@ -1,8 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { API } from "@api";
+import type { User } from "@core/user";
+import { faArrowAltCircleLeft, faTrashCan } from "@fortawesome/free-regular-svg-icons";
 import Button from "@components/Button";
 import Skeleton from "./Skeleton";
-import type { User } from "@core/user";
+import ContextMenu from "@context-menu/ContextMenu";
+import ContextMenuButton from "@context-menu/ContextMenuButton";
+import ContextButton from "@context-menu/ContextButton";
 
 function NavigationBar() {
   const [iconTheme, setIconTheme] = useState<string>("/sun.svg");
@@ -45,6 +49,27 @@ function NavigationBar() {
   );
 }
 
+function AvatarContextMenu({ ctxMenu }: { ctxMenu: React.Ref<HTMLDivElement> }) {
+  return (
+    <ContextMenu ref={ctxMenu} className="-ml-40 mt-10 w-50 md:w-50">
+      <ContextMenuButton icon={faArrowAltCircleLeft} text="Logout" />
+      <ContextMenuButton icon={faTrashCan} style="red" text="Delete Account" />
+    </ContextMenu>
+  );
+}
+
+function NavigationBarAvatar({ user }: { user: User }) {
+  const ctxMenu = useRef<HTMLDivElement>(null);
+  return (
+    <div className="flex flex-col items-center">
+      <ContextButton className="p-1 pt-1.5 h-7 flex items-center" ctxMenu={ctxMenu}>
+        <img className="h-7 w-7 rounded-full" src={user.photo ?? "/avatar.svg"} />
+      </ContextButton>
+      <AvatarContextMenu ctxMenu={ctxMenu} />
+    </div>
+  );
+}
+
 function NavigatorBarRightSide() {
   const [loading, setLoading] = useState<boolean>(true);
   const [user, setUser] = useState<User | null>(null);
@@ -59,17 +84,11 @@ function NavigatorBarRightSide() {
   }, []);
 
   if (user !== null) {
-    return (
-      <Button className="p-1 pt-1.5 h-7 flex items-center" href="/dashboard">
-        <img className="h-7 w-7 rounded-full" src={user.photo ?? "/avatar.svg"} />
-      </Button>
-    );
+    return (<NavigationBarAvatar user={user} />);
   }
 
   if (loading) {
-    return (
-      <Skeleton className="h-7 w-7 rounded-full"></Skeleton>
-    );
+    return (<Skeleton className="h-7 w-7 rounded-full" />);
   }
 
   return (

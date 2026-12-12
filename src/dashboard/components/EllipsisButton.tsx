@@ -2,11 +2,11 @@ import type { Member } from "@core/member";
 import type { RemoveMemberFn } from "@dashboard/types";
 import { faEdit, faEye, faTrashCan } from "@fortawesome/free-regular-svg-icons";
 import { useRef } from "react";
-import { baseClick, showContextMenu } from "../../context-menu/logic";
-import Button from "@components/Button";
-import ContextMenu from "../../context-menu/ContextMenu";
-import ContextMenuButton from "../../context-menu/ContextMenuButton";
+import { baseClick } from "@context-menu/logic";
+import ContextMenu from "@context-menu/ContextMenu";
+import ContextMenuButton from "@context-menu/ContextMenuButton";
 import { API } from "@api";
+import ContextButton from "@context-menu/ContextButton";
 
 function EllipsisButton({ member, onRemove }: { member: Member, onRemove: RemoveMemberFn }) {
   const ctxMenu = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ function EllipsisButton({ member, onRemove }: { member: Member, onRemove: Remove
   
   return (
     <div className="flex flex-col items-end md:items-center">
-      <Button onMouseDown={(e) => e.preventDefault()} onClick={() => showContextMenu(ctxMenu)} className="w-5 h-5 flex flex-col">...</Button>
+      <ContextButton className="w-5 h-5 flex flex-col" ctxMenu={ctxMenu}>...</ContextButton>
       <ContextMenu ref={ctxMenu} className="ml-100 md:ml-0 mt-7">
         <ContextMenuButton icon={faEdit} text="Edit" onClick={onEditClick} />
         <ContextMenuButton icon={faEye} text="View Mischiefs" onClick={onViewMischiefsClick} />
