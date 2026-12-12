@@ -9,6 +9,7 @@ type ContextMenuProps = {
 
 function ContextMenu({ className, children, ref }: ContextMenuProps) {
   function onBlur(e: React.FocusEvent<HTMLDivElement, Element>) {
+    if (e.currentTarget.contains(e.relatedTarget)) return;
     e.currentTarget.hidden = true;
   }
 
