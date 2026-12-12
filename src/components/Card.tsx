@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { twMerge } from "tailwind-merge";
 
-type CardProps = ComponentPropsWithoutRef<"div">;
+type CardProps = ComponentPropsWithRef<"div">;
 function Card({ children, className, ...props }: CardProps) {
   return (
     <div className={twMerge("bg-neutral shadow-lg h-43 outline-primary outline-1 rounded-lg", className)} {...props}>
