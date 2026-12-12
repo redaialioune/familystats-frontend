@@ -2,6 +2,8 @@ import type { Mischief } from "@core/mischief";
 import Card from "@components/Card";
 import Text from "@components/Text";
 import Button from "@components/Button";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEdit, faTrashCan } from "@fortawesome/free-regular-svg-icons";
 
 type MischiefCardProps = {
   mischief: Mischief,
@@ -24,11 +26,11 @@ function MischiefCard({ mischief, deleteMischief, editMischief }: MischiefCardPr
       </div>
       <div className="mt-3 flex flex-row space-x-2">
         <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center" onClick={() => editMischief(mischief)}>
-          <EditIcon />
+          <FontAwesomeIcon icon={faEdit} />
           <Text>Edit</Text>
         </Button>
         <Button style="accent" className="h-full w-auto flex flex-row p-1 pr-2 items-center" onClick={() => deleteMischief(mischief)}>
-          <DeleteIcon />
+          <FontAwesomeIcon icon={faTrashCan} />
           <Text>Delete</Text>
         </Button>
       </div>
