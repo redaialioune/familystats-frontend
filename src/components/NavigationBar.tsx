@@ -7,6 +7,7 @@ import Skeleton from "./Skeleton";
 import ContextMenu from "@context-menu/ContextMenu";
 import ContextMenuButton from "@context-menu/ContextMenuButton";
 import ContextButton from "@context-menu/ContextButton";
+import { baseClick } from "@context-menu/logic";
 
 function NavigationBar() {
   const [iconTheme, setIconTheme] = useState<string>("/sun.svg");
@@ -49,12 +50,24 @@ function NavigationBar() {
   );
 }
 
-function AvatarContextMenu({ ctxMenu }: { ctxMenu: React.Ref<HTMLDivElement> }) {
+function AvatarContextMenu({ ctxMenu }: { ctxMenu: React.RefObject<HTMLDivElement | null> }) {
+  async function logout() {
+    if (!baseClick(ctxMenu)) return;
+    await API.account.logout();
+    window.navigation.reload();
+  }
+
+  async function deleteAccount() {
+    if (!baseClick(ctxMenu)) return;
+    await API.account.delete();
+    window.navigation.reload();
+  }
+  
   return (
     <ContextMenu ref={ctxMenu} className="-ml-40 mt-10 w-50 md:w-50">
       <ContextMenuButton icon={faHome} text="Dashboard" href="/dashboard" />
-      <ContextMenuButton icon={faArrowAltCircleLeft} text="Logout" />
-      <ContextMenuButton icon={faTrashCan} style="red" text="Delete Account" />
+      <ContextMenuButton icon={faArrowAltCircleLeft} text="Logout" onClick={logout} />
+      <ContextMenuButton icon={faTrashCan} style="red" text="Delete Account" onClick={deleteAccount} />
     </ContextMenu>
   );
 }

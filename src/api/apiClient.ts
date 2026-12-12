@@ -1,3 +1,4 @@
+import { AccountAPI } from "./account";
 import { AuthenticationAPI } from "./auth";
 import { MemberAPI } from "./member";
 import { MischiefAPI } from "./mischief";
@@ -8,4 +9,5 @@ export class API {
   public static user: UserAPI = new UserAPI();
   public static authentication: AuthenticationAPI = new AuthenticationAPI();
   public static mischief: MischiefAPI = new MischiefAPI();
+  public static account: AccountAPI = new AccountAPI();
 }
