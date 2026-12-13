@@ -39,8 +39,12 @@ function MemberSettings() {
 
   function changeDisableState(newMem: Member) {
     for (const prop of Object.keys(member) as (keyof Member)[]) {
+      const newPropValue = newMem[prop];
+      const propValue = member[prop];
+
       if (prop == "born") continue;
-      if (newMem[prop] == member[prop]) continue;
+      if (typeof newPropValue == "string" && newPropValue.trim() == "") continue;
+      if (newPropValue == propValue) continue;
       setDisable(false);
       return;
     }
