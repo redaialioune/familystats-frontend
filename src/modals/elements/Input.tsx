@@ -9,7 +9,6 @@ function InputElement({ states, data }: ModalElementProps) {
     states.set(input.id, value);
 
     if (value.trim() == "") {
-      console.log("im empty");
       // TODO: create a new field called "name" for all modal elements
       states.pushError(input.id, `Please fill out the '${input.id}' field.`);
       return;

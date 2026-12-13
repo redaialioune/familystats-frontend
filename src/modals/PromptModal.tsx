@@ -48,10 +48,8 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         return;
       }
 
-      if (e.key == "Escape") {
-        onClose();
-        return;
-      }
+      if (e.key != "Escape") return;
+      onClose();
     }
 
     if (document.activeElement !== null && document.activeElement instanceof HTMLElement) {
@@ -60,6 +58,11 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
 
     document.addEventListener("keydown", handleKeyDown);
     ErrorManager.reset("PromptModal");
+
+    // for some reason this works instead of setting initial disabled field to true...
+    // pog react moment
+    if (continueBtn.current === null) return;
+    continueBtn.current.disabled = true;
   }, [onClose]);
 
   return (
@@ -78,7 +81,7 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         <span className="text-red-500 mt-1.5">{errorText}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1 mb-3">
-        <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} disabled={true} ref={continueBtn}>Continue</Button>
+        <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} ref={continueBtn}>Continue</Button>
         <Button style="accent" className="w-25 h-10" onClick={() => onClose()}>Cancel</Button>
       </div>
     </div>
