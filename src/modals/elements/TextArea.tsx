@@ -16,7 +16,7 @@ function TextAreaElement({ states, data }: ModalElementProps) {
   }
 
   return (
-    <TextArea onChange={handleChange} placeholder={textArea.placeholder} />
+    <TextArea onChange={handleChange} placeholder={textArea.placeholder} defaultValue={textArea.defaultValue} />
   );
 }
 

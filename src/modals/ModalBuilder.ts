@@ -7,26 +7,18 @@ export type ModalInput = {
   placeholder: string;
 };
 
-export type ModalSlider = {
-  type: "slider";
-  name: string;
-  min: number;
-  max: number;
-}
-
 export type ModalTextArea = {
   type: "textarea";
   placeholder: string;
+  defaultValue?: string;
 }
 
 export type ModalElementLeaf =
   "input" |
-  "slider" |
   "textarea";
 
 export type ModalElementTypes = 
   ModalInput |
-  ModalSlider |
   ModalTextArea;
 
 export type ModalElementBase<T extends { type: ModalElementLeaf }> = {
@@ -107,13 +99,14 @@ export class ModalBuilder {
     return this;
   }
 
-  public addTextArea(id: string, name: string, description: string): ModalBuilder {
+  public addTextArea(id: string, name: string, description: string, defaultValue?: string): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "textarea",
       name: name,
       description: description,
-      placeholder: `${name}...`
+      placeholder: `${name}...`,
+      defaultValue: defaultValue
     });
 
     return this;

@@ -21,7 +21,7 @@ function MischiefCard({ mischief, deleteMischief, editMischief }: MischiefCardPr
         </div>
         <div className="flex flex-col space-y-1">
           <Text className="font-semibold">Comment</Text>
-          <Text className="wrap-break-word">{mischief.comment}</Text>
+          <Text className="wrap-break-word whitespace-pre-wrap">{mischief.comment}</Text>
         </div>
       </div>
       <div className="mt-3 flex flex-row space-x-2">
