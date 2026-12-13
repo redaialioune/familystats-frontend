@@ -16,9 +16,9 @@ function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
   async function addMember() {
     const options = new ModalBuilder("Add Member")
-      .addTextInput("first", "The first name of the family member", "First Name")
-      .addTextInput("last", "The last name of the family member", "Last Name")
-      .addDateInput("born", "The date when the family member was born");
+      .addTextInput("first", "First Name", "The first name of the family member")
+      .addTextInput("last", "Last Name", "The last name of the family member")
+      .addDateInput("born", "Born", "The date when the family member was born");
 
     const data = await PromptModal.show(options.get());
     if (data == undefined) {

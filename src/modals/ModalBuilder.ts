@@ -4,7 +4,7 @@ export type ModalInput = {
   type: "input";
   input: HTMLInputTypeAttribute;
   defaultValue?: string;
-  placeholder?: string;
+  placeholder: string;
 };
 
 export type ModalSlider = {
@@ -33,6 +33,7 @@ export type ModalElementBase<T extends { type: ModalElementLeaf }> = {
   type: ModalElementLeaf;
   id: string;
   description: string;
+  name: string;
 } & T;
 
 export type ModalElement = ModalElementBase<ModalElementTypes>;
@@ -65,24 +66,26 @@ export class ModalData {
 export class ModalBuilder {
   private data: ModalData;
 
-  public addTextInput(id: string, description: string, placeholder: string, defaultValue?: string): ModalBuilder {
+  public addTextInput(id: string, name: string, description: string, defaultValue?: string): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "input",
+      name: name,
       input: "text",
       description: description,
-      placeholder: `${placeholder}...`,
+      placeholder: `${name}...`,
       defaultValue: defaultValue
     });
     
     return this;
   }
 
-  public addNumberInput(id: string, description: string, placeholder?: string, defaultValue?: number): ModalBuilder {
+  public addNumberInput(id: string, name: string, description: string, placeholder?: string, defaultValue?: number): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "input",
       input: "number",
+      name: name,
       description: description,
       placeholder: `${placeholder}...`,
       defaultValue: defaultValue?.toString(),
@@ -91,23 +94,26 @@ export class ModalBuilder {
     return this;
   }
 
-  public addDateInput(id: string, description: string): ModalBuilder {
+  public addDateInput(id: string, name: string, description: string): ModalBuilder {
     this.data.content.push({
       id: id,
       description: description,
+      name: name,
       type: "input",
       input: "date",
+      placeholder: ""
     });
 
     return this;
   }
 
-  public addTextArea(id: string, description: string, placeholder: string): ModalBuilder {
+  public addTextArea(id: string, name: string, description: string): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "textarea",
+      name: name,
       description: description,
-      placeholder: placeholder
+      placeholder: `${name}...`
     });
 
     return this;

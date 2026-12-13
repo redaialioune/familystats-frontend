@@ -8,7 +8,7 @@ function TextAreaElement({ states, data }: ModalElementProps) {
     const value = event.target.value;
     states.set(textArea.id, value);
     if (value.trim() == "") {
-      states.pushError(textArea.id, `Please fill out the '${textArea.id}' field.`);
+      states.pushError(textArea.id, `Please fill out the '${textArea.name}' field.`);
       return;
     }
 

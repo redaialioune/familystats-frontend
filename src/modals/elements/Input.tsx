@@ -10,7 +10,7 @@ function InputElement({ states, data }: ModalElementProps) {
 
     if (value.trim() == "") {
       // TODO: create a new field called "name" for all modal elements
-      states.pushError(input.id, `Please fill out the '${input.id}' field.`);
+      states.pushError(input.id, `Please fill out the '${input.name}' field.`);
       return;
     }
 
