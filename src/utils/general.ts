@@ -32,3 +32,11 @@ export function prettifyDate(date: Date): string {
     year: "numeric"
   });
 }
+
+// removes the issue with back-forward cache
+export function bfrecache() {
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    window.location.reload();
+  });
+}

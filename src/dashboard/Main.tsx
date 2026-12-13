@@ -2,7 +2,7 @@ import type { Member } from "@core/member";
 import { useEffect, useState } from "react";
 import { ModalBuilder } from "@modals/ModalBuilder";
 import { API } from "@api";
-import { toNumber } from "@utils/general";
+import { bfrecache, toNumber } from "@utils/general";
 import { validateUser } from "@utils/api";
 import MemberCard from "@components/MemberCard";
 import PlusCard from "@components/PlusCard";
@@ -82,6 +82,7 @@ function Dashboard() {
   }
 
   useEffect(() => {
+    bfrecache();
     void (async() => { await validateUser("error", "/signin", setLoading); })();
     void (async() => { await loadMembers(); })();
   }, []);
