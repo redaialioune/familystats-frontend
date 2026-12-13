@@ -25,10 +25,10 @@ function Dashboard() {
       return;
     }
 
-    const born = new Date(data.inputs.born);
+    const born = new Date(data.get<string>("born"));
     const resp = await API.members.create({ 
-      firstName: data.inputs.first,
-      familyName: data.inputs.last,
+      firstName: data.get("first"),
+      familyName: data.get("last"),
       born: born
     });
 
@@ -66,7 +66,7 @@ function Dashboard() {
       return;
     }
 
-    const deductionNum = toNumber(data.inputs.deduction);
+    const deductionNum = toNumber(data.get("deduction"));
     if (deductionNum === undefined) {
       return;
     }
@@ -74,7 +74,7 @@ function Dashboard() {
     const deduction = Math.max(0, deductionNum);
     await API.members.patch(member.id, { deduction });
     await API.mischief.create(member.id, {
-      comment: data.inputs.comment,
+      comment: data.get("comment"),
       deduction: deduction
     });
 

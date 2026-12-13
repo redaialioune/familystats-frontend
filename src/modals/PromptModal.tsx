@@ -3,9 +3,10 @@ import Text from "@components/Text";
 import type { ModalData } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
-import { useModalState, type ModalDataMap } from "./State";
+import { useModalState } from "./State";
 import { ErrorManager } from "@helpers/Error";
 import Element from "./elements/Element";
+import type { ModalDataMap } from "./ModalDataMap";
 
 export type PromptModalProps = {
   modalData: ModalData,
@@ -70,12 +71,10 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         {modalData.content.map((data) => (
           <Element
             key={data.id}
-            errors={errors}
             id={data.id}
             data={data}
             states={states}
             type={data.type}
-            modalData={modalData}
           />
         ))}
         <span className="text-red-500 mt-1.5">{errorText}</span>

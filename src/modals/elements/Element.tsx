@@ -1,18 +1,15 @@
 import Subtext from "@components/Subtext";
 import type { UseModalStateReturnType } from "@modals/State";
-import type { ModalData, ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
-import type { ErrorManager } from "@helpers/Error";
+import type { ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
 import Text from "@components/Text";
 import InputElement from "./Input";
 import TextAreaElement from "./TextArea";
 
 export type ModalElementProps = {
   states: UseModalStateReturnType;
-  errors: ErrorManager;
   data: ModalElement;
   id: string;
   type: ModalElementLeaf;
-  modalData: ModalData;
 }
 
 type NodeFunction = ({...props}: ModalElementProps) => React.JSX.Element;

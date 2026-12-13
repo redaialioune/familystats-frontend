@@ -1,7 +1,7 @@
 import type { ErrorManager } from "@helpers/Error";
 import { useState } from "react";
+import { ModalDataMap } from "./ModalDataMap";
 
-export type ModalDataMap = Map<string, unknown>;
 export type UseModalStateReturnType = {
   set: (id: string, data: unknown) => void;
   length: (updatedStates: ModalDataMap) => number;
@@ -23,7 +23,7 @@ export function useModalState({ onUpdate, errorMgr }: UseModalStateParams): UseM
   }
 
   function set(id: string, data: unknown) {
-    const updatedStates = new Map(states);
+    const updatedStates = new ModalDataMap(states);
     updatedStates.set(id, data);
     setStates(updatedStates);
     onUpdate(updatedStates);

@@ -46,14 +46,14 @@ function MischiefPage() {
       return;
     }
 
-    const deductionNum = toNumber(data.inputs.deduction);
+    const deductionNum = toNumber(data.get("deduction"));
     if (deductionNum === undefined) {
       return;
     }
     
     const deduction = Math.max(0, deductionNum);
     await API.mischief.patch(mischief.memberId, mischief.id, {
-      comment: data.inputs.comment,
+      comment: data.get("comment"),
       deduction: deduction
     });
     await API.members.patch(mischief.memberId, {
