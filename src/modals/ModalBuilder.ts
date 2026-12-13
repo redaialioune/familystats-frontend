@@ -5,7 +5,6 @@ export type ModalInput = {
   input: HTMLInputTypeAttribute;
   defaultValue?: string;
   placeholder?: string;
-  regex?: RegExp;
 };
 
 export type ModalSlider = {
@@ -66,16 +65,14 @@ export class ModalData {
 export class ModalBuilder {
   private data: ModalData;
 
-  // CONTENT //
-  public addTextInput(id: string, description: string, placeholder: string, regexp?: RegExp, defaultValue?: string): ModalBuilder {
+  public addTextInput(id: string, description: string, placeholder: string, defaultValue?: string): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "input",
       input: "text",
       description: description,
       placeholder: `${placeholder}...`,
-      defaultValue: defaultValue,
-      regex: regexp
+      defaultValue: defaultValue
     });
     
     return this;
@@ -115,22 +112,6 @@ export class ModalBuilder {
 
     return this;
   }
-
-  // TODO: remove modal slider behaviour
-  // TODO: make results a Map<string, unknown> instead
-  public addSlider(id: string, description: string, name: string, min: number, max: number): ModalBuilder {
-    this.data.content.push({
-      type: "slider",
-      description: description,
-      id: id,
-      name: name,
-      min: min,
-      max: max
-    });
-
-    return this;
-  }
-  //        //
 
   public addErrorMessage(id: string, data: string) {
     this.data.errorMessages.push({

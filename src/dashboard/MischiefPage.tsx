@@ -38,7 +38,7 @@ function MischiefPage() {
 
   async function editMischief(mischief: Mischief) {
     const modal = new ModalBuilder("Edit Mischief")
-      .addTextInput("comment", "Comment", "Comment", undefined, mischief.comment)
+      .addTextInput("comment", "Comment", "Comment", mischief.comment)
       .addNumberInput("deduction", "Deduction", "Deduction");
     
     const data = await PromptModal.show(modal.get());

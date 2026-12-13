@@ -1,36 +1,20 @@
 import Input from "@components/Input";
 import type { ModalElementProps } from "./Element";
 import type { ModalElementBase, ModalInput } from "@modals/ModalBuilder";
-import { useEffect } from "react";
 
-function InputElement({ updateState, states, errors, id, data, modalData }: ModalElementProps) {
+function InputElement({ states, errors, id, data }: ModalElementProps) {
   const inputData = data as ModalElementBase<ModalInput>;
-  
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const value = event.target.value;
-    const updated = states.set(id, "inputs", value);
+    states.set(id, value);
 
     if (value.trim() == "") {
-      errors.set(inputData.id, `Please fill out the '${inputData.id}' field.`);
-      updateState(updated);
+      states.pushError(inputData.id, `Please fill out the '${inputData.id}' field.`);
       return;
     }
 
-    if (inputData.regex && !inputData.regex.test(value)) {
-      errors.set(inputData.id, modalData.getErrorMessage(inputData.id));
-      updateState(updated);
-      return;
-    }
-
-    errors.remove(inputData.id);
-    updateState(updated);
+    states.removeError(inputData.id);
   }
-
-  useEffect(() => {
-    if (inputData.defaultValue === undefined) return;
-    const updated = states.set(id, "inputs", inputData.defaultValue);
-    updateState(updated);
-  }, []); // eslint-disable-line
 
   return (
     <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} defaultValue={inputData.defaultValue} />

@@ -3,31 +3,34 @@ import Text from "@components/Text";
 import type { ModalData } from "./ModalBuilder";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
-import { useModalState, type ModalStates } from "./State";
+import { useModalState, type ModalDataMap } from "./State";
 import { ErrorManager } from "@helpers/Error";
 import Element from "./elements/Element";
 
 export type PromptModalProps = {
   modalData: ModalData,
-  onClose: (data?: ModalStates) => void
+  onClose: (data?: ModalDataMap) => void
 }
 
 function PromptModal({ modalData, onClose }: PromptModalProps) {
   const [disabled, setDisabled] = useState(true);
   const [errorText, setErrorText] = useState<string>();
-  const states = useModalState();
   const errors = ErrorManager.getClass("PromptModal");
+  const states = useModalState({
+    onUpdate: onStateUpdate,
+    errorMgr: errors
+  });
   
   const disabledRef = useRef(disabled);
   const statesRef = useRef(states);
 
-  function getDisableState(updatedStates: ModalStates): boolean {
+  function getDisableState(updatedStates: ModalDataMap): boolean {
     if (states.length(updatedStates) != modalData.content.length) return true;
     if (errors.hasErrors()) return true;
     return false;
   }
 
-  function updateState(updatedStates: ModalStates) {
+  function onStateUpdate(updatedStates: ModalDataMap) {
     const shouldDisable = getDisableState(updatedStates);
     setErrorText(errors.getCurrent());
     setDisabled(shouldDisable);
@@ -67,7 +70,6 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         {modalData.content.map((data) => (
           <Element
             key={data.id}
-            updateState={updateState}
             errors={errors}
             id={data.id}
             data={data}
@@ -86,10 +88,10 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
   );
 }
 
-function show(modalData: ModalData, resolve: (value?: ModalStates) => void) {
+function show(modalData: ModalData, resolve: (value?: ModalDataMap) => void) {
   const container = document.body.appendChild(document.createElement("div"));
   const root = createRoot(container);
-  const onClose = (values?: ModalStates) => {
+  const onClose = (values?: ModalDataMap) => {
     // i don't know why but this makes it work for some reason
     // oh well if it works it works
     ErrorManager.reset("PromptModal");
@@ -105,7 +107,7 @@ function show(modalData: ModalData, resolve: (value?: ModalStates) => void) {
   );
 };
 
-PromptModal.show = (modalData: ModalData): Promise<ModalStates | undefined> => {
+PromptModal.show = (modalData: ModalData): Promise<ModalDataMap | undefined> => {
   return new Promise((resolve) => {
     return show(modalData, resolve);
   });

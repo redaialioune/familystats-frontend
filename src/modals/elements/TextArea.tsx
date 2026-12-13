@@ -1,25 +1,23 @@
 import type { ModalElementProps } from "./Element";
 import type { ModalElementBase, ModalTextArea } from "@modals/ModalBuilder";
-import TextArea from "@components/Textarea";
+import TextArea from "@components/TextArea";
 
-function TextAreaElement({ updateState, states, errors, id, data }: ModalElementProps) {
-  const textareaData = data as ModalElementBase<ModalTextArea>;
-  
+function TextAreaElement({ states, errors, id, data }: ModalElementProps) {
+  const inputData = data as ModalElementBase<ModalTextArea>;
   function handleChange(event: React.ChangeEvent<HTMLTextAreaElement, HTMLTextAreaElement>) {
     const value = event.target.value;
-    const updated = states.set(id, "inputs", value);
+    states.set(id, value);
 
     if (value.trim() == "") {
-      errors.set(textareaData.id, `Please fill out the '${textareaData.id}' field.`);
-      updateState(updated);
+      errors.set(inputData.id, `Please fill out the '${inputData.id}' field.`);
       return;
     }
-    errors.remove(textareaData.id);
-    updateState(updated);
+
+    errors.remove(inputData.id);
   }
 
   return (
-    <TextArea className="min-h-5 h-10 overflow-scroll" onChange={handleChange} placeholder={textareaData.placeholder} />
+    <TextArea onChange={handleChange} placeholder={inputData.placeholder} />
   );
 }
 

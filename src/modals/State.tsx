@@ -1,51 +1,49 @@
+import type { ErrorManager } from "@helpers/Error";
 import { useState } from "react";
 
-type ModalStateKeys = keyof ModalStates;
-type ModalStateType = string | number;
-export type ModalStates = {
-  inputs: Record<string, string>;
-  sliders: Record<string, number>;
-}
-
+export type ModalDataMap = Map<string, unknown>;
 export type UseModalStateReturnType = {
-  set: (id: string, type: keyof ModalStates, data: ModalStateType) => ModalStates;
-  length: (updatedStates: ModalStates) => number;
-  data: ModalStates
+  set: (id: string, data: unknown) => void;
+  length: (updatedStates: ModalDataMap) => number;
+  pushError: (id: string, data: string) => void;
+  removeError: (id: string) => void;
+  data: ModalDataMap;
 }
 
-export function useModalState(): UseModalStateReturnType {
-  const [states, setStates] = useState<ModalStates>({
-    inputs: {},
-    sliders: {}
-  });
+type UseModalStateParams = {
+  onUpdate: (data: ModalDataMap) => void;
+  errorMgr: ErrorManager;
+}
 
-  function length(updatedStates: ModalStates): number {
-    let total: number = 0;
-    for (const x of Object.values(updatedStates)) {
-      total += Object.values(x).length;
-    }
+export function useModalState({ onUpdate, errorMgr }: UseModalStateParams): UseModalStateReturnType {
+  const [states, setStates] = useState<ModalDataMap>(new Map());
 
-    return total;
+  function length(updatedStates: ModalDataMap): number {
+    return updatedStates.size;
   }
 
-  function set(id: string, type: ModalStateKeys, data: ModalStateType): ModalStates {
-    const newChild = {
-      ...states[type],
-      [id]: data
-    };
+  function set(id: string, data: unknown) {
+    const updatedStates = new Map(states);
+    updatedStates.set(id, data);
+    setStates(updatedStates);
+    onUpdate(updatedStates);
+  }
 
-    const newStates = {
-      ...states,
-      [type]: newChild
-    };
+  function pushError(id: string, data: string) {
+    errorMgr.set(id, data);
+    onUpdate(states);
+  }
 
-    setStates(newStates);
-    return newStates;
+  function removeError(id: string) {
+    errorMgr.remove(id);
+    onUpdate(states);
   }
 
   return {
     data: states,
     set,
-    length,
+    pushError,
+    removeError,
+    length
   };
 }

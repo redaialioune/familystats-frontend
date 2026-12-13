@@ -1,14 +1,12 @@
 import Subtext from "@components/Subtext";
-import type { ModalStates, UseModalStateReturnType } from "@modals/State";
+import type { UseModalStateReturnType } from "@modals/State";
 import type { ModalData, ModalElement, ModalElementLeaf } from "@modals/ModalBuilder";
 import type { ErrorManager } from "@helpers/Error";
 import Text from "@components/Text";
 import InputElement from "./Input";
-import SliderElement from "./Slider";
-import TextAreaElement from "./Textarea";
+import TextAreaElement from "./TextArea";
 
 export type ModalElementProps = {
-  updateState: (updatedStates: ModalStates) => void;
   states: UseModalStateReturnType;
   errors: ErrorManager;
   data: ModalElement;
@@ -25,7 +23,6 @@ function Element({ ...props }: ModalElementProps) {
   const node: React.JSX.Element[] = [];
   const nodes: Partial<NodesRecord> = {
     "input": InputElement,
-    "slider": SliderElement,
     "textarea": TextAreaElement
   };
 

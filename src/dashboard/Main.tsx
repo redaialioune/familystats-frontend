@@ -16,12 +16,9 @@ function Dashboard() {
   const [members, setMembers] = useState<Member[]>([]);
   async function addMember() {
     const options = new ModalBuilder("Add Member")
-      .addTextInput("first", "The first name of the family member", "First Name", /^[A-Z][a-zA-Z]+$/)
-      .addTextInput("last", "The last name of the family member", "Last Name", /^[A-Z][a-zA-Z]+$/)
+      .addTextInput("first", "The first name of the family member", "First Name")
+      .addTextInput("last", "The last name of the family member", "Last Name")
       .addDateInput("born", "The date when the family member was born");
-
-    options.addErrorMessage("first", "First name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
-    options.addErrorMessage("last", "Last name should start with an uppercase letter and should only have alphabetical letters and no spaces.");
 
     const data = await PromptModal.show(options.get());
     if (data == undefined) {
