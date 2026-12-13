@@ -80,14 +80,14 @@ export class ModalBuilder {
     return this;
   }
 
-  public addNumberInput(id: string, name: string, description: string, placeholder?: string, defaultValue?: number): ModalBuilder {
+  public addNumberInput(id: string, name: string, description: string, defaultValue?: number): ModalBuilder {
     this.data.content.push({
       id: id,
       type: "input",
       input: "number",
       name: name,
       description: description,
-      placeholder: `${placeholder}...`,
+      placeholder: `${name}...`,
       defaultValue: defaultValue?.toString(),
     });
 
