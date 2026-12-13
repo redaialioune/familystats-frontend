@@ -17,12 +17,12 @@ export class ErrorManager {
 
   // DYNAMIC METHODS //
   public getCurrent(): string {
-    const data = Object.values(this.errors).find(x => x !== null);
+    const data = Array.from(this.errors.values()).find(x => x !== null);
     return data ? `ⓘ ${data}` : "";
   }
 
   public hasErrors(): boolean {
-    return Object.values(this.errors).some(x => x !== null);
+    return Array.from(this.errors.values()).some(x => x !== null);
   }
 
   public hasErrorsForId(id: string): boolean {
