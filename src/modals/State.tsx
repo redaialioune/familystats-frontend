@@ -35,6 +35,7 @@ export function useModalState({ onUpdate, errorMgr }: UseModalStateParams): UseM
   }
 
   function removeError(id: string) {
+    if (!errorMgr.hasErrorsForId(id)) return;
     errorMgr.remove(id);
     onUpdate(states);
   }

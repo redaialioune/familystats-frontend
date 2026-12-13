@@ -14,7 +14,6 @@ export type PromptModalProps = {
 }
 
 function PromptModal({ modalData, onClose }: PromptModalProps) {
-  const [disabled, setDisabled] = useState(true);
   const [errorText, setErrorText] = useState<string>();
   const errors = ErrorManager.getClass("PromptModal");
   const states = useModalState({
@@ -22,7 +21,7 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
     errorMgr: errors
   });
   
-  const disabledRef = useRef(disabled);
+  const continueBtn = useRef<HTMLButtonElement>(null);
   const statesRef = useRef(states);
 
   function getDisableState(updatedStates: ModalDataMap): boolean {
@@ -32,19 +31,19 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
   }
 
   function onStateUpdate(updatedStates: ModalDataMap) {
-    const shouldDisable = getDisableState(updatedStates);
+    if (continueBtn.current === null) return;
+    continueBtn.current.disabled = getDisableState(updatedStates);
     setErrorText(errors.getCurrent());
-    setDisabled(shouldDisable);
   }
 
   useEffect(() => {
     statesRef.current = states;
-    disabledRef.current = disabled;
-  }, [states, disabled]);
+  }, [states]);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
-      if (e.key == "Enter" && !disabledRef.current) {
+      if (continueBtn.current === null) return;
+      if (e.key == "Enter" && !continueBtn.current.disabled) {
         onClose(statesRef.current.data);
         return;
       }
@@ -71,7 +70,6 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         {modalData.content.map((data) => (
           <Element
             key={data.id}
-            id={data.id}
             data={data}
             states={states}
             type={data.type}
@@ -80,7 +78,7 @@ function PromptModal({ modalData, onClose }: PromptModalProps) {
         <span className="text-red-500 mt-1.5">{errorText}</span>
       </div>
       <div className="flex flex-row space-x-2 justify-end mr-2 mt-1 mb-3">
-        <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} disabled={disabled}>Continue</Button>
+        <Button style="accent" className="w-25 h-10" onClick={() => onClose(states.data)} disabled={true} ref={continueBtn}>Continue</Button>
         <Button style="accent" className="w-25 h-10" onClick={() => onClose()}>Cancel</Button>
       </div>
     </div>

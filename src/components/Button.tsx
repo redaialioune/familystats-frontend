@@ -1,8 +1,8 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { twMerge } from "tailwind-merge";
 
 export type ButtonStyle = "accent" | "dotted";
-export type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+export type ButtonProps = ComponentPropsWithRef<"button"> & {
   href?: string,
   style?: ButtonStyle;
 }

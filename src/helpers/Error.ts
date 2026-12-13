@@ -1,6 +1,6 @@
 export class ErrorManager {
   private static globalErrors: Record<string, ErrorManager> = {};
-  private errors: Record<string, (string | null)>;
+  private errors: Map<string, string>;
   
   // STATIC METHODS //
   static getClass(name: string): ErrorManager {
@@ -12,7 +12,7 @@ export class ErrorManager {
   }
 
   static reset(name: string) {
-    this.getClass(name).errors = {};
+    this.getClass(name).errors = new Map();
   }
 
   // DYNAMIC METHODS //
@@ -24,22 +24,20 @@ export class ErrorManager {
   public hasErrors(): boolean {
     return Object.values(this.errors).some(x => x !== null);
   }
+
+  public hasErrorsForId(id: string): boolean {
+    return this.errors.has(id);
+  }
   
   public set(id: string, error: string) {
-    this.errors[id] = error;
+    this.errors.set(id, error);
   }
 
   public remove(id: string) {
-    this.errors[id] = null;
-  }
-
-  public removeAll() {
-    for (const key of Object.keys(this.errors)) {
-      this.errors[key] = null;
-    }
+    this.errors.delete(id);
   }
 
   constructor() {
-    this.errors = {};
+    this.errors = new Map();
   }
 }

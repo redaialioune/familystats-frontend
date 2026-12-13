@@ -8,7 +8,6 @@ import TextAreaElement from "./TextArea";
 export type ModalElementProps = {
   states: UseModalStateReturnType;
   data: ModalElement;
-  id: string;
   type: ModalElementLeaf;
 }
 

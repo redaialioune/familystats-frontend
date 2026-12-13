@@ -2,23 +2,23 @@ import Input from "@components/Input";
 import type { ModalElementProps } from "./Element";
 import type { ModalElementBase, ModalInput } from "@modals/ModalBuilder";
 
-function InputElement({ states, id, data }: ModalElementProps) {
-  const inputData = data as ModalElementBase<ModalInput>;
+function InputElement({ states, data }: ModalElementProps) {
+  const input = data as ModalElementBase<ModalInput>;
   function handleChange(event: React.ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const value = event.target.value;
-    states.set(id, value);
+    states.set(input.id, value);
 
     if (value.trim() == "") {
       // TODO: create a new field called "name" for all modal elements
-      states.pushError(inputData.id, `Please fill out the '${inputData.id}' field.`);
+      states.pushError(input.id, `Please fill out the '${input.id}' field.`);
       return;
     }
 
-    states.removeError(inputData.id);
+    states.removeError(input.id);
   }
 
   return (
-    <Input onChange={handleChange} placeholder={inputData.placeholder} type={inputData.input} defaultValue={inputData.defaultValue} />
+    <Input onChange={handleChange} placeholder={input.placeholder} type={input.input} defaultValue={input.defaultValue} />
   );
 }
 
